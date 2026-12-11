@@ -1,0 +1,45 @@
+name: Import Shopify theme ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and validate theme
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          root = pathlib.Path.cwd()
+          archives = list(root.glob('*.zip'))
+          if len(archives) != 1:
+              raise SystemExit('Expected exactly one root ZIP')
+          archive = archives[0]
+          allowed = {'assets','blocks','config','layout','locales','sections','snippets','templates'}
+          with zipfile.ZipFile(archive) as z:
+              files = [i for i in z.infolist() if not i.is_dir()]
+              paths = [pathlib.PurePosixPath(i.filename) for i in files]
+              if pathlib.PurePosixPath('layout/theme.liquid') not in paths:
+                  raise SystemExit('Missing root layout/theme.liquid')
+              for p in paths:
+                  if p.is_absolute() or '..' in p.parts or p.parts[0] not in allowed:
+                      raise SystemExit(f'Unexpected path: {p}')
+              for i,p in zip(files,paths):
+                  dest = root.joinpath(*p.parts)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(i) as src, dest.open('wb') as dst:
+                      shutil.copyfileobj(src,dst)
+          archive.unlink()
+          PY
+      - name: Commit extracted theme
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Shopify theme ZIP"
+          git push origin HEAD:main
