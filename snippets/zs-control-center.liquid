@@ -559,7 +559,12 @@ body:has(#zs-command-display:not([hidden])) #zs-dock>.zs-control-center>a.zs-nav
 @media(max-width:749px){
 #zs-dock>.zs-control-center>.zs-control-more,#zs-dock .zs-more-grid>button{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:inherit;border:0;box-shadow:none;font:inherit;font-size:10px;line-height:1.2;padding:0;min-width:0;min-height:52px;border-radius:15px;flex:1}
 #zs-dock>.zs-control-center>.zs-control-more svg,#zs-dock .zs-more-grid svg{width:23px;height:23px}
-#zs-dock>.zs-control-center.zs-more-open{display:flex!important;flex-wrap:wrap!important;width:100%!important;height:auto!important;max-width:none!important;max-height:calc(100dvh - 40px);overflow:auto!important;gap:0!important}
+#zs-dock>.zs-control-center.zs-more-open{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important;height:auto!important;max-width:none!important;max-height:calc(100dvh - 40px);overflow:auto!important;gap:0!important}
+#zs-dock>.zs-control-center.zs-more-open>.zs-more-grid{grid-column:1/-1;grid-row:1;min-width:0}
+#zs-dock>.zs-control-center.zs-more-open>:is(a,.zs-control-more){width:100%!important;min-width:0!important;max-width:none!important;position:relative;grid-row:3}
+#zs-dock>.zs-control-center.zs-more-open>.zs-control-buy{grid-row:2;grid-column:1/-1}
+#zs-dock>.zs-control-center.zs-more-open>.zs-control-wish:not([hidden]){grid-row:2;grid-column:6}
+body.zs-wish-integrated #zs-dock>.zs-control-center.zs-more-open>.zs-control-buy{grid-column:1/6}
 #zs-dock .zs-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:0 0 100%;width:100%;padding:10px 4px 14px;border-bottom:1px solid #ffffff35;margin-bottom:6px;box-sizing:border-box;animation:zs-more-reveal .24s ease-out}
 #zs-dock .zs-more-grid[hidden]{display:none!important}
 #zs-dock .zs-more-grid>button{min-height:62px;font-size:12px;opacity:1;cursor:default}
