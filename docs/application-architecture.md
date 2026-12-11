@@ -8,3 +8,5 @@ Garden Space contains My Garden, Growing, Farm Feed, Community. Account administ
 Current limitations: growing data and photos device-local; no cross-device persistence or verified farm/customer authorization. Shopify inventory packaging integration and drying/pollination notifications pending. React CDN proof and native integration require production hardening. Dock active state, refresh and interaction behavior require regression testing. Do not deploy to live theme without approval.
 
 Development rule: read this document, growing-workflow.md and design-standard.md before changes. Evaluate shared mechanisms and all affected screens, not just screenshot symptoms. Update specifications when decisions change; distinguish implemented, proposed and verified. Commit to dev, validate syntax and relevant behavior, report remaining checks. Never claim browser validation from syntax checks alone.
+
+Garden Space Control Center defaults to a single circular grid toggle on mobile. Expand the existing native dock on demand; retract on destination selection or outside interaction. Returning to shopping restores native controls. Do not create a second navigation system.

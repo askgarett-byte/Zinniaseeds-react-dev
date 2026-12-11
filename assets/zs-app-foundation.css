@@ -98,3 +98,17 @@
 #zs-app-foundation .zs-space-shell .zs-growing-workspace.zs-botanical .zs-seed-primary{background:#527C50;color:#fff!important;box-shadow:0 2px 5px #28482626,inset 0 0 0 1px #28482630;}
 #zs-app-foundation .zs-space-shell .zs-growing-workspace.zs-botanical .zs-seed-primary:focus-visible{outline-color:#527C50;}
 #zs-app-foundation .zs-space-shell .zs-growing-workspace.zs-botanical .zs-seed-primary:disabled{opacity:.55;cursor:not-allowed;}
+
+/* Garden environment: retract the existing Control Center, not a second dock. */
+.zs-garden-dock-toggle{display:none}
+@media(max-width:749px){
+body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center{display:flex;flex-wrap:nowrap;gap:0;align-self:center}
+body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center>:is([data-zs-control-buy],[data-zs-control-wish]){display:none!important}
+body.zs-app-immersive[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center{width:56px!important;max-width:56px;height:56px;padding:4px;border-radius:50%;justify-content:center}
+body.zs-app-immersive[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center>a{display:none!important}
+body.zs-app-immersive[data-zs-garden-dock] .zs-garden-dock-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:white;cursor:pointer}
+body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center{width:100%;max-width:none}
+body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a>span{display:none}
+body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a::before{background:transparent!important}
+body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a[data-zs-control-you]::before{background:rgba(255,255,255,.22)!important}
+}
