@@ -1,5 +1,15 @@
 {% if request.design_mode or theme.role == "unpublished" %}
-<div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}"><p style="padding:16px;text-align:center">Application foundation: loading React…</p></div>
+<div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}" data-customer-key="{{ customer.id }}"><p style="padding:16px;text-align:center">Application foundation: loading React…</p></div>
+{% if customer %}
+<script type="application/json" id="zs-seed-purchases">[
+{% assign zs_first = true %}
+{% for order in customer.orders limit: 50 %}{% unless order.cancelled %}
+{% for item in order.line_items %}{% if item.product != blank %}
+{% unless zs_first %},{% endunless %}{% assign zs_first = false %}
+{"id":{{ item.product.id | append: '' | json }},"name":{{ item.product.title | json }},"url":{{ item.product.url | json }},"type":{{ item.product.type | json }},"image":{% if item.product.featured_image %}{{ item.product.featured_image | image_url: width: 360 | json }}{% else %}null{% endif %},"date":{{ order.created_at | date: '%Y-%m-%d' | json }}}
+{% endif %}{% endfor %}{% endunless %}{% endfor %}
+]</script>
+{% endif %}
 <template id="zs-app-feed-source">
 {% assign zs_feed = metaobjects.farm_feed_item.values | sort: 'farm_date' | reverse %}
 {% for item in zs_feed limit: 35 %}
