@@ -1,0 +1,3 @@
+<div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}"></div>
+{{ 'zs-app-foundation.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'zs-app-foundation.js' | asset_url }}"></script>
