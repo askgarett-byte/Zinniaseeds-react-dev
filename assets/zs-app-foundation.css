@@ -131,7 +131,7 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-react-garden :is(button[aria-label="Supply"],button[aria-label="Settings"]){background:#fff!important}
 #zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"]{gap:6px;padding:4px;background:#f3eef0}
 #zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"] button{background:#fff9;border:0}
-#zs-app-foundation .zs-space-shell .zs-react-garden nav[aria-label="Garden connections"] button[aria-pressed=true]{background:#80596a;color:#fff!important;font-weight:600;box-shadow:0 2px 4px #35272d20,inset 0 1px 1px #ffffff26}
+#zs-app-foundation .zs-space-shell .zs-react-garden nav[aria-label="Garden connections"] button[aria-pressed=true]{background:#80596a;color:#fff!important;font-weight:inherit;box-shadow:0 2px 4px #35272d20,inset 0 1px 1px #ffffff26}
 #zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"],nav[aria-label="Garden connections"] button):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
 #zs-app-foundation .zs-react-garden .zs-garden-tabs{margin-bottom:8px}
 #zs-app-foundation .zs-react-garden .zs-garden-grid{gap:12px;margin-top:8px}
