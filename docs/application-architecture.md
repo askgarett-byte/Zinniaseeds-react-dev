@@ -11,4 +11,4 @@ Development rule: read this document, growing-workflow.md and design-standard.md
 
 Garden Space Control Center defaults to a single circular menu toggle on mobile. Expand the existing native dock on demand; retract on destination selection or outside interaction. Returning to shopping restores native controls. Do not create a second navigation system.
 
-Expanded Garden Space Control Center also retracts on scrolling, and stays collapsed until the menu icon is explicitly tapped. No separate chevron control.
+Expanded Garden Space Control Center also retracts after 96 CSS pixels of vertical displacement in either direction from the position at expansion; smaller adjustments leave it open. It stays collapsed until the menu icon is explicitly tapped. No separate chevron control.

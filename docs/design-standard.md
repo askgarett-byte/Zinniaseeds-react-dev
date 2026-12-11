@@ -19,4 +19,4 @@ Garden Space mobile dock: centered 56px circular control with white three-line m
 
 Expanded Garden Space dock uses the full storefront width and labeled destinations; outside tap or destination selection retracts it. The menu icon is distinct from the Catalog grid.
 
-Expanded Garden Space Control Center also retracts on scrolling, and stays collapsed until the menu icon is explicitly tapped. No separate chevron control.
+Expanded Garden Space Control Center also retracts after 96 CSS pixels of vertical displacement in either direction from the position at expansion; smaller adjustments leave it open. It stays collapsed until the menu icon is explicitly tapped. No separate chevron control.
