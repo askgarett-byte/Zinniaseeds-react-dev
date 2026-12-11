@@ -127,9 +127,9 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 /* My Garden: quiet app-style profile controls, photographs remain the focus. */
 #zs-app-foundation .zs-space-shell .zs-space-switch{box-shadow:inset 0 1px 3px #35272d0b}
 #zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{box-shadow:var(--zs-control-lift)}
-#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"]){box-shadow:var(--zs-control-lift);transition:transform .12s ease,box-shadow .12s ease}
-#zs-app-foundation .zs-react-garden :is(button[aria-label="Supply"],button[aria-label="Settings"]){background:#fff!important}
-#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"]):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
+#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],.zs-garden-icon-control){box-shadow:var(--zs-control-lift);transition:transform .12s ease,box-shadow .12s ease}
+#zs-app-foundation .zs-react-garden .zs-garden-icon-control:not([aria-label="New entry"]){background:#fff!important}
+#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],.zs-garden-icon-control):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
 #zs-app-foundation .zs-react-garden .zs-garden-tabs{margin-bottom:8px}
 #zs-app-foundation .zs-react-garden .zs-garden-grid{gap:12px;margin-top:8px}
 #zs-app-foundation .zs-react-garden .zs-garden-grid article>img{display:block;border-radius:10px}
@@ -148,9 +148,7 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 
 /* Garden Space notification center */
 #zs-app-foundation .zs-notification-header{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px}
-#zs-app-foundation .zs-notification-bell{position:absolute;right:0;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#80596a;box-shadow:var(--zs-control-lift)}
 #zs-app-foundation .zs-notification-dot{display:block;width:8px;height:8px;border-radius:50%;background:#a94e74;flex-shrink:0}
-#zs-app-foundation .zs-notification-bell .zs-notification-dot{position:absolute;right:8px;top:7px;border:1px solid white}
 #zs-app-foundation .zs-notification-center{padding:12px 4px}
 #zs-app-foundation .zs-notification-heading{display:flex;align-items:center;gap:16px}
 #zs-app-foundation .zs-notification-heading h2{font-size:21px;font-weight:500;margin:8px 0}
@@ -164,3 +162,6 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-notification-title{font-weight:500;font-size:15px}
 #zs-app-foundation .zs-notification-copy p{margin:3px 0;font-size:14px;line-height:1.4}
 #zs-app-foundation .zs-notification-copy small{color:#806b74;font-size:12px}
+
+#zs-app-foundation .zs-react-garden button.zs-garden-icon-control{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:var(--zs-control-lift);line-height:1!important}
+#zs-app-foundation .zs-react-garden button.zs-garden-icon-control>svg{display:block!important;width:22px!important;height:22px!important;flex:none!important;margin:0!important;padding:0!important}
