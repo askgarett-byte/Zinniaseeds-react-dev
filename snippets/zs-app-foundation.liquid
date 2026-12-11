@@ -1,6 +1,7 @@
 {% if request.design_mode or theme.role == "unpublished" %}
 <div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}" data-customer-key="{{ customer.id }}"><p style="padding:16px;text-align:center">Application foundation: loading React…</p></div>
 {% if customer %}
+<script type="application/json" id="zs-order-history">[{% for order in customer.orders limit: 50 %}{% unless forloop.first %},{% endunless %}{"id":{{ order.id | append: "" | json }},"name":{{ order.name | json }},"date":{{ order.created_at | date: "%Y-%m-%d" | json }},"total":{{ order.total_price | money | json }},"status":{{ order.fulfillment_status_label | json }},"url":{{ order.customer_url | json }},"items":[{% for item in order.line_items %}{% unless forloop.first %},{% endunless %}{"name":{{ item.title | json }},"quantity":{{ item.quantity | json }}}{% endfor %}]}{% endfor %}]</script>
 <script type="application/json" id="zs-seed-purchases">[
 {% assign zs_first = true %}
 {% for order in customer.orders limit: 50 %}{% unless order.cancelled %}
