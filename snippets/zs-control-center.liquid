@@ -1,4 +1,4 @@
-<div id="zs-dock"><nav class="zs-control-center" aria-label="Storefront control center">
+<div id="zs-dock"><nav class="zs-control-center" aria-label="Storefront control center"><div class="zs-more-grid" id="zs-more-grid" hidden><button type="button" disabled aria-label="Notifications, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></button><button type="button" disabled aria-label="Supplies, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span>Supplies</span></button><button type="button" disabled aria-label="Growing, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 15C4 15 3 6 3 6s9 0 9 9M12 10c0-7 9-8 9-8s0 8-9 8"/></svg><span>Growing</span></button><button type="button" disabled aria-label="Community, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-4M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span>Community</span></button><button type="button" disabled aria-label="Saved, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4-8.8 10-8.8 10s-8.8-6-8.8-10A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.3Z"/></svg><span>Saved</span></button><button type="button" disabled aria-label="Orders, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM8 5V3h8v2M8 10h8M8 15h6"/></svg><span>Orders</span></button><button type="button" disabled aria-label="Achievements, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v9a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5M16 5h5v3a5 5 0 0 1-5 5M12 16v5M7 21h10"/></svg><span>Achievements</span></button><button type="button" disabled aria-label="Settings, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg><span>Settings</span></button><button type="button" disabled aria-label="Help, preview placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17h.01M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 4M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg><span>Help</span></button></div>
   {% if request.page_type == "product" %}<button type="button" class="zs-control-buy" hidden data-zs-control-buy>Add to cart</button>{% endif %}
   {% if request.page_type == "product" %}<button type="button" class="zs-control-wish" data-zs-control-wish aria-label="Add to wishlist" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4-8.8 10-8.8 10s-8.8-6-8.8-10A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.3Z"/></svg></button>{% endif %}
   <a href="{% if request.page_type == 'index' %}#{% else %}{{ routes.root_url }}{% endif %}" data-zs-control-home {% if request.page_type == 'index' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a>
@@ -7,7 +7,7 @@
   <a href="{{ routes.root_url }}#zs-saved-seeds" data-zs-control-saved><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 4-8.8 10-8.8 10s-8.8-6-8.8-10A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.3Z"/></svg><span>Saved</span></a>
   <a data-zs-control-you href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.storefront_login_url }}{% endif %}"><svg viewBox="0 0 24 24"><path d="M20 3c-8 0-15 3-15 10a7 7 0 0 0 7 7c7 0 10-7 8-17ZM3 21l12-12"/></svg><span>Garden Space</span>{% if customer %}<strong data-zs-workspace-unread hidden aria-hidden="true"></strong>{% endif %}</a>
   <a href="{{ routes.cart_url }}" data-zs-control-cart><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Cart</span><strong data-zs-cart-count-badge {% if cart.item_count == 0 %}hidden{% endif %} aria-hidden="true">{{ cart.item_count }}</strong></a>
-</nav>
+<button type="button" class="zs-control-more" aria-expanded="false" aria-controls="zs-more-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button></nav>
 <div id="zs-command-display" hidden aria-label="Command Center display">
 {% render "zs-you-drawer" %}
 {% render "zs-cart-panel" %}
@@ -554,3 +554,23 @@ body:has(#zs-command-display:not([hidden])) #zs-dock>.zs-control-center>a.zs-nav
 #zs-command-display>#zs-you-drawer .zs-you-top h2,#zs-command-display>#zs-cart-panel>header h2{grid-column:2;grid-row:1;margin:0;text-align:center;font-family:var(--font-heading-family);font-size:20px;font-weight:500;line-height:1.15;letter-spacing:-.025em}
 #zs-command-display>#zs-cart-panel>header [data-cart-close],#zs-command-display>#zs-you-drawer .zs-you-top .zs-you-close{position:static;grid-column:3;grid-row:1;justify-self:end;display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:34px;line-height:1}
 </style>
+
+<style>
+@media(max-width:749px){
+#zs-dock>.zs-control-center>.zs-control-more,#zs-dock .zs-more-grid>button{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:inherit;border:0;box-shadow:none;font:inherit;font-size:10px;line-height:1.2;padding:0;min-width:0;min-height:52px;border-radius:15px;flex:1}
+#zs-dock>.zs-control-center>.zs-control-more svg,#zs-dock .zs-more-grid svg{width:23px;height:23px}
+#zs-dock>.zs-control-center.zs-more-open{display:flex!important;flex-wrap:wrap!important;width:100%!important;height:auto!important;max-width:none!important;max-height:calc(100dvh - 40px);overflow:auto!important;gap:0!important}
+#zs-dock .zs-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:0 0 100%;width:100%;padding:10px 4px 14px;border-bottom:1px solid #ffffff35;margin-bottom:6px;box-sizing:border-box;animation:zs-more-reveal .24s ease-out}
+#zs-dock .zs-more-grid[hidden]{display:none!important}
+#zs-dock .zs-more-grid>button{min-height:62px;font-size:12px;opacity:1;cursor:default}
+#zs-dock>.zs-control-center>.zs-control-more[aria-expanded=true]{background:#ffffff30}
+body[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center:not(.zs-more-open)>.zs-control-more{display:none}
+body.zs-buy-integrated #zs-dock>.zs-control-center:not(.zs-more-open){grid-template-columns:repeat(6,minmax(0,1fr))}
+body.zs-buy-integrated #zs-dock>.zs-control-center.zs-more-open>.zs-control-buy{flex:0 0 100%}
+@keyframes zs-more-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#zs-dock .zs-more-grid{animation:none}}
+}
+</style>
+<script>
+(()=>{const nav=document.querySelector('#zs-dock>.zs-control-center'),button=nav?.querySelector('.zs-control-more'),grid=nav?.querySelector('.zs-more-grid');if(!button||!grid)return;function set(open){nav.classList.toggle('zs-more-open',open);button.setAttribute('aria-expanded',String(open));grid.hidden=!open;if(open)nav.classList.remove('zs-scroll-compact')}button.addEventListener('click',()=>set(grid.hidden));document.addEventListener('click',e=>{if(!grid.hidden&&(!nav.contains(e.target)||e.target.closest('#zs-dock>.zs-control-center>a')))set(false)},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!grid.hidden){set(false);button.focus()}});})();
+</script>
