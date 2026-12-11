@@ -139,3 +139,7 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-react-garden .zs-garden-grid details{margin-top:4px}
 #zs-app-foundation .zs-react-garden button:focus-visible{outline:2px solid #80596a;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#zs-app-foundation .zs-react-garden button{transition:none!important}}
+
+/* Growing record media: consistent frame, preserve the full photograph. */
+#zs-app-foundation .zs-growing-photo-card{margin:8px 0 16px;width:100%;max-width:440px;aspect-ratio:4/3;box-sizing:border-box;display:grid;place-items:center;overflow:hidden;background:#f6f2f4;border:1px solid #e6dce1;border-radius:14px;box-shadow:0 2px 5px #35272d12}
+#zs-app-foundation .zs-growing-photo-card img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
