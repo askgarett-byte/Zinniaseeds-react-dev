@@ -127,12 +127,9 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 /* My Garden: quiet app-style profile controls, photographs remain the focus. */
 #zs-app-foundation .zs-space-shell .zs-space-switch{box-shadow:inset 0 1px 3px #35272d0b}
 #zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{box-shadow:var(--zs-control-lift)}
-#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"],nav[aria-label="Garden connections"] button){box-shadow:var(--zs-control-lift);transition:transform .12s ease,box-shadow .12s ease}
+#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"]){box-shadow:var(--zs-control-lift);transition:transform .12s ease,box-shadow .12s ease}
 #zs-app-foundation .zs-react-garden :is(button[aria-label="Supply"],button[aria-label="Settings"]){background:#fff!important}
-#zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"]{gap:6px;padding:4px;background:#f3eef0}
-#zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"] button{background:#fff9;border:0}
-#zs-app-foundation .zs-space-shell .zs-react-garden nav[aria-label="Garden connections"] button[aria-pressed=true]{background:#80596a;color:#fff!important;font-weight:inherit;box-shadow:0 2px 4px #35272d20,inset 0 1px 1px #ffffff26}
-#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"],nav[aria-label="Garden connections"] button):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
+#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"]):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
 #zs-app-foundation .zs-react-garden .zs-garden-tabs{margin-bottom:8px}
 #zs-app-foundation .zs-react-garden .zs-garden-grid{gap:12px;margin-top:8px}
 #zs-app-foundation .zs-react-garden .zs-garden-grid article>img{display:block;border-radius:10px}
@@ -143,3 +140,8 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 /* Growing record media: consistent frame, preserve the full photograph. */
 #zs-app-foundation .zs-growing-photo-card{margin:8px 0 16px;width:100%;max-width:440px;aspect-ratio:4/3;box-sizing:border-box;display:grid;place-items:center;overflow:hidden;background:#f6f2f4;border:1px solid #e6dce1;border-radius:14px;box-shadow:0 2px 5px #35272d12}
 #zs-app-foundation .zs-growing-photo-card img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+
+#zs-app-foundation .zs-profile-connections{display:flex;align-items:center;gap:20px;width:100%;margin:0; padding:0}
+#zs-app-foundation .zs-profile-connections button{font:inherit;font-size:13px;color:inherit;background:transparent;border:0;border-radius:0;box-shadow:none;padding:5px 0;min-height:32px;min-width:44px;text-align:left}
+#zs-app-foundation .zs-profile-connections button span{font-weight:500}
+#zs-app-foundation .zs-profile-connections button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
