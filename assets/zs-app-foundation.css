@@ -84,13 +84,15 @@
 #zs-app-foundation .zs-growing-workspace .zs-botanical-status{font-size:15px;line-height:1.2}
 #zs-app-foundation .zs-growing-history :is(.zs-seed-event,.zs-seed-event p,p){font-size:15px;line-height:1.3}
 
+/* Shared app control elevation. */
+#zs-app-foundation .zs-space-shell{--zs-control-lift:0 2px 4px #35272d12,inset 0 0 0 1px #35272d12;--zs-control-pressed:inset 0 1px 3px #35272d20}
 /* Field utility button system: primary, secondary and quick actions. */
-#zs-app-foundation .zs-space-shell :is(.zs-seed-primary,.zs-seed-link,.zs-community-follow){box-sizing:border-box;min-height:44px;max-width:100%;border-radius:10px;padding:10px 14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;transition:transform .12s ease,box-shadow .12s ease;box-shadow:0 2px 4px #35272d12,inset 0 0 0 1px #35272d12}
+#zs-app-foundation .zs-space-shell :is(.zs-seed-primary,.zs-seed-link,.zs-community-follow){box-sizing:border-box;min-height:44px;max-width:100%;border-radius:10px;padding:10px 14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;transition:transform .12s ease,box-shadow .12s ease;box-shadow:var(--zs-control-lift)}
 #zs-app-foundation .zs-space-shell .zs-seed-primary{width:100%;font-weight:600}
 #zs-app-foundation .zs-space-shell .zs-seed-link{width:fit-content;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background-color:#f4eef0;margin:3px 4px 3px 0}
 #zs-app-foundation .zs-growing-workspace .zs-seed-link[style*="width: 100%"]{width:100%;justify-content:flex-start}
 #zs-app-foundation .zs-growing-workspace button[aria-label^="Record "]{border-radius:10px;box-shadow:0 2px 4px #35272d12,inset 0 0 0 1px #35272d12;transition:transform .12s ease,box-shadow .12s ease}
-#zs-app-foundation .zs-space-shell :is(.zs-seed-primary,.zs-seed-link,.zs-community-follow,button[aria-label^="Record "]):active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 1px 3px #35272d20}
+#zs-app-foundation .zs-space-shell :is(.zs-seed-primary,.zs-seed-link,.zs-community-follow,button[aria-label^="Record "]):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
 #zs-app-foundation .zs-space-shell :is(.zs-seed-primary,.zs-seed-link,.zs-community-follow):focus-visible{outline:2px solid #80596a;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#zs-app-foundation .zs-space-shell button{transition:none!important}}
 
@@ -121,3 +123,19 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 }
 
 @media(prefers-reduced-motion:reduce){body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center,body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center>a,body.zs-app-immersive[data-zs-garden-dock] .zs-garden-dock-toggle{transition:none!important}}
+
+/* My Garden: quiet app-style profile controls, photographs remain the focus. */
+#zs-app-foundation .zs-space-shell .zs-space-switch{box-shadow:inset 0 1px 3px #35272d0b}
+#zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{box-shadow:var(--zs-control-lift)}
+#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"],nav[aria-label="Garden connections"] button){box-shadow:var(--zs-control-lift);transition:transform .12s ease,box-shadow .12s ease}
+#zs-app-foundation .zs-react-garden :is(button[aria-label="Supply"],button[aria-label="Settings"]){background:#fff!important}
+#zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"]{gap:6px;padding:4px;background:#f3eef0}
+#zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"] button{background:#fff9;border:0}
+#zs-app-foundation .zs-react-garden nav[aria-label="Garden connections"] button[aria-pressed=true]{background:#fff}
+#zs-app-foundation .zs-react-garden :is(.zs-garden-awards button,button[aria-label="New entry"],button[aria-label="Supply"],button[aria-label="Settings"],nav[aria-label="Garden connections"] button):active:not(:disabled){transform:translateY(1px);box-shadow:var(--zs-control-pressed)}
+#zs-app-foundation .zs-react-garden .zs-garden-tabs{margin-bottom:8px}
+#zs-app-foundation .zs-react-garden .zs-garden-grid{gap:12px;margin-top:8px}
+#zs-app-foundation .zs-react-garden .zs-garden-grid article>img{display:block;border-radius:10px}
+#zs-app-foundation .zs-react-garden .zs-garden-grid details{margin-top:4px}
+#zs-app-foundation .zs-react-garden button:focus-visible{outline:2px solid #80596a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#zs-app-foundation .zs-react-garden button{transition:none!important}}
