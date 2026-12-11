@@ -15,10 +15,12 @@ Growing primary confirmation fern green #527C50 with white semibold text; full w
 ## Layout
 Root organizer: compact secondary tabs immediately below shared navigation, no duplicate title/back. Three-column file-style thumbnails, search rather than unnecessary filters. Detail screens have one chevron back; identity and metadata together, status visible, contextual actions, collapsed history. Photos become identity thumbnails when available. Keep content clear of floating dock. Apply changes across shared components and check every affected screen.
 
-Growing mobile dock: centered 56px circular control with white three-line menu icon and existing translucent mauve styling. Expanded dock exposes native destinations with full text labels; retract after selection or outside tap. Keep commerce-only product controls out of Garden Space.
+Growing mobile dock: native expanded dock on entry; after scrolling 96 CSS pixels, retract to a centered 56px circular control with white three-line menu icon and existing translucent mauve styling. Expanded dock exposes native destinations with full text labels; retract after selection or outside tap. Keep commerce-only product controls out of Garden Space.
 
 Expanded Growing dock uses the full storefront width and labeled destinations; outside tap or destination selection retracts it. The menu icon is distinct from the Catalog grid.
 
 Expanded Growing Control Center also retracts after 96 CSS pixels of vertical displacement in either direction from the position at expansion; smaller adjustments leave it open. It stays collapsed until the menu icon is explicitly tapped. No separate chevron control.
 
 The circular retractable dock and smooth 550ms close are exclusive to Growing. My Garden, Farm Feed, Community and shopping retain native Control Center behavior; leaving Growing removes its toggle and collapse state. Browser verification pending.
+
+Entering Growing or switching top tabs does not activate the retractable dock. First vertical displacement of 96 CSS pixels within Growing activates smooth retraction; outside taps before that first scroll do not activate it.
