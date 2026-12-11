@@ -1,0 +1,65 @@
+/* ZS Media collection modal: mobile-only quick-shopping layer. */
+.zs-collection-modal{display:none;font-family:var(--font-body-family)}
+@media(max-width:749px){
+ .zs-collection-modal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#7D5867;overflow:hidden;overscroll-behavior:none}
+ .zs-collection-modal[open]{display:block}.zs-collection-modal::backdrop{background:#fff}
+ .zs-collection-modal__shell{height:100dvh;display:flex;flex-direction:column;background:#fff;overflow:hidden;overscroll-behavior:none}
+ .zs-collection-modal__bar{flex:0 0 auto;min-height:44px;padding:max(6px,env(safe-area-inset-top)) 10px 6px;display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,1.7fr) minmax(64px,1fr);align-items:center;gap:4px;border-bottom:1px solid rgba(93,84,98,.14);background:#FFE9F2;z-index:3}
+ .zs-collection-modal__nav{border:0;background:transparent;color:#7D5867;font:inherit;font-size:12px;font-weight:600;padding:8px 2px;cursor:pointer;white-space:nowrap}
+ .zs-collection-modal__nav:focus,.zs-collection-modal__nav:focus-visible{outline:0!important;box-shadow:none!important}
+ .zs-collection-modal__back{text-align:left}.zs-collection-modal__next{text-align:right}.zs-collection-modal__nav:disabled{opacity:.28}
+ .zs-collection-modal__title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#7D5867;text-decoration:none;font-size:13px;font-weight:650;letter-spacing:.01em}
+ .zs-collection-modal__merch-region{flex:0 0 auto;box-sizing:border-box;background:#fff;border-bottom:1px solid #f0e7eb;z-index:2;overflow:hidden}
+ .zs-collection-modal__merch-heading{height:23px;box-sizing:border-box;padding:6px 10px 2px;font-size:11px;line-height:15px;font-weight:450;letter-spacing:.015em;color:#7D5867}
+ .zs-collection-modal__merch{height:139px;box-sizing:border-box;display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 10px 8px;background:#fff;overscroll-behavior-x:contain}
+ .zs-collection-modal__merch::-webkit-scrollbar{display:none}
+ .zs-collection-modal__merch-item{flex:0 0 94px;height:122px;border:0;background:transparent;padding:0;font:inherit;cursor:pointer;color:#7D5867;text-align:center}
+ .zs-collection-modal__merch-image-wrap{display:block;width:94px;height:81px;border:1px solid #eee5e9;border-radius:10px;overflow:hidden;background:#f7f2f4;box-sizing:border-box}
+ .zs-collection-modal__merch-image{width:100%;height:100%;display:block;object-fit:cover}
+ .zs-collection-modal__merch-item.is-explore .zs-collection-modal__merch-image-wrap{display:flex;align-items:center;justify-content:center;background:#FFE9F2;border-color:#e3cbd5}
+ .zs-collection-modal__merch-explore-label{font-size:12px;line-height:1.15;font-weight:650;color:#7D5867;text-align:center}
+ .zs-collection-modal__merch-title{display:-webkit-box;height:25px;margin-top:5px;font-size:10.5px;line-height:1.15;white-space:normal;overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:start}
+ .zs-collection-modal__merch-item.is-active .zs-collection-modal__merch-image-wrap{border-color:#cda8b7;box-shadow:0 0 0 2px #cda8b7}
+ .zs-collection-modal__merch-item.is-active .zs-collection-modal__merch-title{font-weight:650}
+ .zs-collection-modal__merch-item:focus,.zs-collection-modal__merch-item:focus-visible{outline:0;box-shadow:none}
+ .zs-collection-modal__explore-toggle{width:100%;min-height:34px;border:0;border-top:1px solid rgba(93,84,98,.14);background:#FFE9F2;color:#7D5867;font:inherit;display:flex;align-items:center;justify-content:center;padding:5px 10px;cursor:pointer}
+ .zs-collection-modal__explore-chevron{width:9px;height:9px;display:block;border-right:2px solid currentColor;border-bottom:2px solid currentColor;color:#7D5867;transform:rotate(45deg) translate(-2px,-2px);transform-origin:center}
+ .zs-collection-modal__explore-chevron.is-open{transform:rotate(225deg) translate(-2px,-2px)}
+ .zs-collection-modal__explore{border-top:1px solid #f0e7eb;background:#fff;padding:7px 0 8px}
+ .zs-collection-modal__explore-title{font-size:10.5px;font-weight:600;margin:0 10px 5px;color:#7D5867}
+ .zs-collection-modal__explore-options{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 10px 3px;overscroll-behavior-x:contain}
+ .zs-collection-modal__explore-options::-webkit-scrollbar{display:none}
+ .zs-collection-modal__pathway-item{flex:0 0 94px;height:110px;border:0;background:transparent;padding:0;font:inherit;cursor:pointer;color:#7D5867;text-align:center}
+ .zs-collection-modal__pathway-item:focus,.zs-collection-modal__pathway-item:focus-visible{outline:0;box-shadow:none}
+ .zs-collection-modal__products{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none;overscroll-behavior-x:none;padding:0 10px calc(18px + env(safe-area-inset-bottom));touch-action:pan-y;scroll-behavior:smooth}
+ .zs-collection-modal__chapter{scroll-margin-top:0}
+ .zs-collection-modal__chapter-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:13px 2px 8px;color:#7D5867}
+ .zs-collection-modal__chapter-title{font-size:13px;font-weight:650;letter-spacing:.01em}
+ .zs-collection-modal__chapter-count{font-size:10px;color:#9a858e;white-space:nowrap}
+ .zs-collection-modal__chapter-loading{padding:26px 2px;text-align:center;color:#806d74;font-size:12px}
+ .zs-collection-modal__card{height:240px;margin:0 0 10px;display:grid;grid-template-columns:54% minmax(0,1fr);border:1px solid #eee6e8;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(58,35,44,.035);box-sizing:border-box}
+ .zs-collection-modal__image-link{display:block;width:100%;height:240px;background:#faf7f8;overflow:hidden}
+ .zs-collection-modal__image{width:100%;height:240px;display:block;object-fit:cover;object-position:center}
+ .zs-collection-modal__info{min-width:0;height:240px;padding:13px 11px 11px;display:flex;flex-direction:column;box-sizing:border-box}
+ .zs-collection-modal__title-line{display:flex;align-items:baseline;gap:5px;min-width:0;line-height:1.22}
+ .zs-collection-modal__product-title{min-width:0;color:#7D5867;text-decoration:none;font-size:13px;font-weight:400;line-height:1.22;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .zs-collection-modal__seed-count{flex:0 0 auto;font-size:10.5px;font-weight:400;color:#7D5867;white-space:nowrap}
+ .zs-collection-modal__product-type{margin-top:4px;font-size:10.5px;line-height:1.2;font-weight:400;color:#8d7680}
+ .zs-collection-modal__exclusive{margin-top:4px;font-size:10.5px;line-height:1.2;font-weight:400;color:#76525f}
+ .zs-collection-modal__price{font-size:16px;font-weight:650;color:#7D5867;margin:7px 0 2px}
+ .zs-collection-modal__shipping{display:flex;align-items:center;gap:4px;font-size:10.5px;line-height:1.2;color:#7D5867;margin:auto 0 7px}
+ .zs-collection-modal__shipping-icon{width:13px;height:13px;flex:0 0 13px;display:block}
+ .zs-collection-modal__actions{display:flex;align-items:center;gap:6px}
+ .zs-collection-modal__add,.zs-collection-modal__remove{border-radius:18px;min-height:34px;font:inherit;font-size:11px;font-weight:650;padding:6px 9px;cursor:pointer}
+ .zs-collection-modal__add{flex:1;border:1px solid #7D5867;background:#7D5867;color:#fff}
+ .zs-collection-modal__remove{display:none;flex:0 0 auto;border:1px solid #ddd2d6;background:#fff;color:#7c6870}
+ .zs-collection-modal__card.is-in-cart .zs-collection-modal__add{background:#f7f2f4;color:#66575d;border-color:#ddd2d6}
+ .zs-collection-modal__card.is-in-cart .zs-collection-modal__remove{display:block}
+ .zs-collection-modal__add:disabled:not(.is-added){opacity:.45}
+ .zs-collection-modal__empty{padding:42px 20px;text-align:center;color:#806d74;font-size:14px}.zs-collection-modal__loading{padding:50px 20px;text-align:center;color:#806d74}
+}
+@media(min-width:750px){.zs-collection-modal{display:none!important}}
+/* Catalog shelf and product area: permit one-finger scroll, suppress browser pinch zoom. */
+@media(max-width:749px){
+ .zs-collection-modal__shell,.zs-collection-modal__merch-region,.zs-collection-modal__merch,.zs-collection-modal__explore-options,.zs-collection-modal__products{touch-action:pan-x pan-y}
+}

@@ -1,0 +1,59 @@
+{{ 'zs-collection-modal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-collection-modal.js' | asset_url }}" defer="defer"></script>
+
+<dialog class="zs-collection-modal" data-zs-collection-modal aria-label="Browse seed catalog">
+  <div class="zs-collection-modal__shell">
+    <header class="zs-collection-modal__bar">
+      <button type="button" class="zs-collection-modal__nav zs-collection-modal__back" data-zs-collection-back aria-label="Close catalog"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+      <a class="zs-collection-modal__title" data-zs-collection-title href="/collections/all">Collection</a>
+      <button type="button" class="zs-collection-modal__cart-toggle" data-zs-cart-toggle aria-label="View cart" aria-pressed="false"><span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span><span data-zs-cart-count>0</span><span class="zs-collection-modal__cart-close-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></span></button>
+    </header>
+
+    <section class="zs-collection-modal__merch-region">
+      <nav class="zs-collection-modal__merch" data-zs-collection-merch aria-label="Catalog progress"></nav>
+      <div class="zs-collection-modal__cart-workspace" data-zs-cart-workspace hidden></div>
+      <div class="zs-collection-modal__explore" data-zs-explore hidden><div class="zs-collection-modal__explore-title">Shop More Collections</div><div class="zs-collection-modal__explore-options" data-zs-explore-options></div></div>
+      <button type="button" class="zs-collection-modal__explore-toggle" data-zs-explore-toggle aria-expanded="false" aria-label="Open shopping pathways"><span class="zs-collection-modal__explore-chevron" data-zs-explore-chevron aria-hidden="true"></span></button>
+    </section>
+
+    {% assign featured_collection = collections["all"] %}{% paginate featured_collection.products by 250 %}{% for featured in featured_collection.products %}{% if featured.tags contains "catalog-featured" %}{% assign featured_handle = featured.handle %}
+      
+      <a hidden data-zs-featured-product data-zs-catalog-product data-handle="{{ featured_handle | escape }}" data-title="{{ featured.title | escape }}" data-label="Featured" data-image="{% if featured.featured_image %}{{ featured.featured_image | image_url: width: 400 }}{% endif %}" href="{{ routes.root_url }}products/{{ featured_handle | escape }}"></a>
+    {% break %}{% endif %}{% endfor %}{% endpaginate %}
+    <div data-zs-assigned-collections data-manual-mode="{{ section.settings.manual_mode }}" hidden aria-hidden="true">
+      {%- for assigned_collection in section.settings.manual_collections -%}
+        <a href="{{ assigned_collection.url }}" data-zs-assigned-collection data-title="{{ assigned_collection.title | escape }}" data-image="{% if assigned_collection.featured_image %}{{ assigned_collection.featured_image | image_url: width: 400 }}{% elsif assigned_collection.products.first.featured_image %}{{ assigned_collection.products.first.featured_image | image_url: width: 400 }}{% endif %}">{{ assigned_collection.title | escape }}</a>
+      {%- endfor -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'catalog_collection' -%}
+        {%- assign assigned_collection = block.settings.collection -%}
+        {%- if assigned_collection != blank -%}
+          <a href="{{ assigned_collection.url }}" data-zs-assigned-collection data-title="{{ block.settings.custom_title | default: assigned_collection.title | escape }}" data-image="{% if assigned_collection.featured_image %}{{ assigned_collection.featured_image | image_url: width: 400 }}{% elsif assigned_collection.products.first.featured_image %}{{ assigned_collection.products.first.featured_image | image_url: width: 400 }}{% endif %}">{{ block.settings.custom_title | default: assigned_collection.title | escape }}</a>
+        {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+
+
+      <div data-zs-explore-featured hidden>
+        {%- for chosen in section.settings.explore_collections -%}
+          <a href="{{ chosen.url }}" data-zs-explore-featured-entry data-title="{{ chosen.title | escape }}" data-image="{% if chosen.featured_image %}{{ chosen.featured_image | image_url: width: 400 }}{% elsif chosen.products.first.featured_image %}{{ chosen.products.first.featured_image | image_url: width: 400 }}{% endif %}">{{ chosen.title | escape }}</a>
+        {%- endfor -%}
+      </div>
+    <main class="zs-collection-modal__products" data-zs-collection-products></main>
+  </div>
+</dialog>
+
+{% if request.design_mode and section.settings.show_editor_overview %}
+  <div style="margin:16px auto;padding:20px;max-width:740px;border:1px solid #d8d8d8;border-radius:12px;background:#fff;color:#252525;font:14px/1.5 Arial,sans-serif;">
+    <strong>ZS Catalog Modal · Editor overview</strong>
+    <p>Top Shelf: choose collections on each ZS Media button. Explore More: choose shared collections below, once for every catalog entrance.</p>
+    <strong>Explore More selections</strong>
+    <ol>{% for chosen in section.settings.explore_collections %}<li>{{ chosen.title | escape }}</li>{% else %}<li>No collections selected yet</li>{% endfor %}</ol>
+  </div>
+{% endif %}
+
+{% schema %}
+{"name":"ZS Catalog Modal","settings":[{"type":"header","content":"Editor visibility"},{"type":"checkbox","id":"show_editor_overview","label":"Show catalog overview in editor","default":false,"info":"Show or hide the editor-only catalog configuration panel."},{"type":"header","content":"Catalog collections"},{"type":"checkbox","id":"manual_mode","label":"Manual collection mode","default":false,"info":"When enabled, manually chosen collections control the Collection Shelf and Explore More pathways. When disabled, existing automatic behavior remains."},{"type":"collection_list","id":"manual_collections","label":"Collection shelf · Choose collections","limit":20},{"type":"paragraph","content":"Collection Shelf: select and order collections above. Optional Catalog collection blocks can add custom titles."},{"type":"header","content":"Featured product"},{"type":"product_list","id":"featured_products","limit":1,"label":"Featured product"},{"type":"text","id":"featured_product_title","label":"Optional display title"},{"type":"text","id":"featured_product_label","label":"Highlight label","default":"Featured"},{"type":"header","content":"Explore More shelf"},{"type":"collection_list","id":"explore_collections","label":"Explore More · Collections","limit":20,"info":"Choose multiple collections in display order. Shared by all catalog buttons."},{"type":"paragraph","content":"Select collections here once. Each becomes a destination in Explore More."}],"blocks":[{"type":"catalog_collection","name":"Catalog collection","limit":20,"settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"text","id":"custom_title","label":"Optional display title","info":"Leave blank to use the collection name."}]}]}
+{% endschema %}

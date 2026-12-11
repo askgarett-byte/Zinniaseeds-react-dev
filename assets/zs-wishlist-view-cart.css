@@ -1,0 +1,12 @@
+.zs-wishlist-view-cart-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+  padding-bottom: 32px;
+}
+
+.zs-wishlist-view-cart-button {
+  width: min(100%, 520px);
+  min-height: 52px;
+  border-radius: 40px;
+}

@@ -1,0 +1,25 @@
+<script>
+(function(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const selector='.section-header .header__heading-logo-wrapper';
+ let animation, timer;
+ const overlays='dialog[open],cart-drawer.active,.menu-drawer-container[open]';
+ function pulse(){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+   if(reduced.matches||document.querySelector(overlays))return;
+   const logo=Array.from(document.querySelectorAll(selector)).find(el=>el.getBoundingClientRect().width>0);
+   if(!logo||!logo.animate)return;
+   animation?.cancel();
+   const base=getComputedStyle(logo).transform;
+   const transform=base==='none'?'':base+' ';
+   animation=logo.animate([{transform:transform+'scale(1)',offset:0},{transform:transform+'scale(1.06)',offset:.35},{transform:transform+'scale(.99)',offset:.72},{transform:transform+'scale(1)',offset:1}],{duration:650,easing:'ease-in-out'});
+  },100);
+ }
+ let covered=!!document.querySelector(overlays);
+ const observer=new MutationObserver(()=>{const next=!!document.querySelector(overlays);if(covered&&!next)pulse();covered=next;});
+ observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open','class']});
+ window.addEventListener('pageshow',pulse);
+ if(document.readyState==='complete')pulse();
+})();
+</script>

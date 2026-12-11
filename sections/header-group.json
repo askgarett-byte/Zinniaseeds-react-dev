@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_JaN3jn": {
+          "type": "announcement",
+          "settings": {
+            "text": "ZINNIASEEDS.COM",
+            "link": ""
+          }
+        },
+        "announcement_b3bwwr": {
+          "type": "announcement",
+          "settings": {
+            "text": "Fast, free shipping on U.S. orders $50+",
+            "link": "shopify://collections/all-seeds"
+          }
+        },
+        "announcement_eYKDJq": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "International Shipping Available · $75 USD Minimum Order",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_JaN3jn",
+        "announcement_b3bwwr",
+        "announcement_eYKDJq"
+      ],
+      "settings": {
+        "color_scheme": "scheme-c39022de-4d34-45bb-9668-8184f8824778",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": true,
+        "change_slides_speed": 10,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "magic_wishlist_wishlist_header_button_CrggW7": {
+          "type": "shopify://apps/magic-wishlist/blocks/wishlist-header-button/019b422a-85d2-7fa5-95fe-ffc817b2f1e2",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "magic_wishlist_wishlist_header_button_CrggW7"
+      ],
+      "settings": {
+        "logo_position": "top-left",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-2",
+        "menu_color_scheme": "",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "mobile_logo_position": "left",
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

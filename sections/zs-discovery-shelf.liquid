@@ -1,0 +1,82 @@
+<section class="zs-discovery zs-discovery--{{ section.settings.presentation }} page-width color-{{ section.settings.color_scheme }} gradient" {% if section.settings.wishlist %}id="zs-saved-seeds" data-zs-wishlist-shelf hidden{% endif %} data-shelf-id="{{ section.id }}" data-interest="{{ section.settings.interest | escape }}" data-shelf-kind="{{ section.settings.kind }}">
+  <div class="zs-discovery__heading">
+    <div><h2>{{ section.settings.heading | escape }}</h2>{% if section.settings.subtitle != blank %}<p>{{ section.settings.subtitle | escape }}</p>{% endif %}</div>
+    <div class="zs-discovery__controls"><button type="button" aria-label="Scroll {{ section.settings.heading | escape }} left" data-shelf-step="-1">&#8249;</button><button type="button" aria-label="Scroll {{ section.settings.heading | escape }} right" data-shelf-step="1">&#8250;</button></div>
+  </div>
+  <div class="zs-discovery__track" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+    {% for block in section.blocks %}
+      {% case block.type %}
+      {% when 'colorway' %}
+        {% assign c = block.settings.collection %}
+        {% if c != blank %}{% assign picture = c.image | default: c.products.first.featured_image %}<article class="zs-discovery__card" data-content-type="collection" data-content-id="{{ c.id }}"><a href="{{ c.url }}"><div class="zs-discovery__image">{% if picture != blank %}{{ picture | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,320,480', sizes: '(max-width: 749px) 42vw, 220px', fetchpriority: 'low' }}{% endif %}</div><h3>{{ c.title | escape }}</h3></a></article>{% endif %}
+      {% when 'farm_feed' %}
+        {% for item in metaobjects.farm_feed_item.values limit: 8 %}
+          {% assign media = item.media.value %}{% assign picture = media.preview_image %}{% if media.media_type == 'image' %}{% assign picture = media %}{% endif %}
+          {% if picture != blank %}<article class="zs-discovery__card" data-content-type="farm-feed"><a href="/pages/farm-feed?zs_farm_feed=1&amp;zs_farm_item={{ item.system.handle | default: item.handle | url_encode }}"><div class="zs-discovery__image">{{ picture | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,320,480', sizes: '(max-width: 749px) 42vw, 220px', fetchpriority: 'low' }}</div><h3>{{ item.internal_title.value | default: 'From the Farm' | escape }}</h3></a></article>{% endif %}
+        {% endfor %}
+        <article class="zs-discovery__card"><a href="/pages/farm-feed"><div class="zs-discovery__image" style="display:grid;place-items:center;background:#EBD3DC;color:#654451;font-size:2rem">Explore →</div><h3>Open Farm Feed</h3></a></article>
+      {% when 'collection' %}
+        {% assign c = block.settings.collection %}
+        {% if c != blank %}{% for p in c.products limit: block.settings.limit %}{% render 'zs-discovery-card', item: p, shelf_collection: c, kind: 'Seed selection', interest: section.settings.interest, presentation: section.settings.presentation %}{% endfor %}{% endif %}
+      {% when 'product' %}
+        {% if block.settings.product != blank %}{% render 'zs-discovery-card', item: block.settings.product, kind: 'Seed selection', interest: section.settings.interest, presentation: section.settings.presentation %}{% endif %}
+      {% when 'blog' %}
+        {% for article in block.settings.blog.articles limit: block.settings.limit %}{% render 'zs-discovery-card', item: article, kind: 'Bloom News', interest: section.settings.interest, presentation: section.settings.presentation %}{% endfor %}
+      {% when 'article' %}
+        {% if block.settings.article != blank %}{% render 'zs-discovery-card', item: block.settings.article, kind: 'Bloom News', interest: section.settings.interest, presentation: section.settings.presentation %}{% endif %}
+      {% when 'video' %}
+        {% if block.settings.video != blank %}<article class="zs-discovery__card" data-content-type="video" data-content-id="{{ block.settings.video.id }}" {{ block.shopify_attributes }}><div class="zs-discovery__image">{{ block.settings.video | video_tag: controls: true, preload: 'none', image_size: '480x' }}</div><span class="zs-discovery__eyebrow">Farm mini</span><h3>{{ block.settings.title | escape }}</h3>{% if block.settings.link != blank %}<a href="{{ block.settings.link }}">Explore more</a>{% endif %}</article>{% endif %}
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+{% if section.settings.wishlist %}<script src="{{ "zs-wishlist-shelf.js" | asset_url }}" defer="defer"></script>{% endif %}
+{% stylesheet %}
+.zs-discovery[hidden]{display:none!important}
+.zs-discovery{padding-top:26px;padding-bottom:12px}.zs-discovery__heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.zs-discovery__heading h2{margin:0;letter-spacing:-.025em;line-height:1.15}.zs-discovery__heading p{margin:5px 0 0;font-size:calc(var(--font-body-scale) * 1.4rem);line-height:1.4}.zs-discovery__eyebrow{display:block;font-size:calc(var(--font-body-scale) * 1.1rem);letter-spacing:.09em;text-transform:uppercase;color:inherit;opacity:.8;margin:8px 0 3px}.zs-discovery__track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,42vw,220px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(var(--color-foreground),.35) transparent}.zs-discovery__card{min-width:0;scroll-snap-align:start}.zs-discovery__card a{color:inherit;text-decoration:none;display:block}.zs-discovery__card a:focus-visible,.zs-discovery__controls button:focus-visible{outline:2px solid currentColor;outline-offset:3px}.zs-discovery__image{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:rgba(var(--color-foreground),.08)}.zs-discovery__image img,.zs-discovery__image video{width:100%;height:100%;object-fit:cover;display:block}.zs-discovery__card h3{margin:0 0 4px}.zs-discovery__controls{display:flex;gap:6px}.zs-discovery__controls button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:50%;width:34px;height:34px;font-size:25px;line-height:1;cursor:pointer}.zs-discovery__card a:hover h3{text-decoration:underline}@media(max-width:749px){.zs-discovery__controls{display:none}.zs-discovery{padding-top:20px}.zs-discovery__track{gap:10px}} 
+.zs-discovery{font-family:var(--font-body-family);font-style:var(--font-body-style);font-weight:var(--font-body-weight);color:rgb(var(--color-foreground))}.zs-discovery__heading h2,.zs-discovery__card h3{font-family:var(--font-heading-family);font-style:var(--font-heading-style);font-weight:var(--font-heading-weight);color:rgb(var(--color-foreground))}.zs-discovery__controls button{font-family:inherit}
+ .zs-discovery--editorial .zs-discovery__eyebrow{display:none}.zs-discovery--editorial h3{font-size:1.4rem;margin-top:7px}.zs-discovery--editorial .zs-discovery__track{grid-auto-columns:clamp(112px,30vw,190px)}.zs-discovery--resume .zs-discovery__track{grid-auto-columns:clamp(230px,68vw,360px)}.zs-discovery--resume .zs-discovery__image{aspect-ratio:16/9;border-radius:8px 8px 0 0}.zs-discovery--resume .zs-discovery__card,.zs-discovery--behind .zs-discovery__card{background:rgba(var(--color-foreground),.055);border-radius:8px;overflow:hidden}.zs-discovery--resume h3,.zs-discovery--behind h3{padding:8px 10px;margin:0;font-size:1.5rem}.zs-discovery--resume .zs-discovery__eyebrow,.zs-discovery--behind .zs-discovery__eyebrow{display:none}.zs-discovery__sample-progress{height:3px;background:rgba(var(--color-foreground),.15);margin:8px 10px}.zs-discovery__sample-progress span{display:block;width:45%;height:100%;background:#bd8585}.zs-discovery__footer{padding:10px;text-align:center;border-top:1px solid rgba(var(--color-foreground),.12);font-size:1.3rem}.zs-discovery--behind .zs-discovery__track{grid-auto-columns:clamp(120px,34vw,210px)}.zs-discovery--behind .zs-discovery__image{border-radius:8px 8px 0 0}.zs-discovery--behind .zs-discovery__footer{background:linear-gradient(110deg,rgba(189,133,133,.18),rgba(126,143,109,.18))}
+ .zs-discovery{padding-top:32px;padding-bottom:20px}.zs-discovery__card h3{font-size:1.4rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.zs-discovery--behind .zs-discovery__card>a,.zs-discovery--resume .zs-discovery__card>a{display:flex;flex-direction:column;height:100%}.zs-discovery--behind .zs-discovery__card h3,.zs-discovery--resume .zs-discovery__card h3{min-height:4.8rem;padding:8px 10px}.zs-discovery__footer{margin-top:auto}.zs-discovery .wishlist-heart-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:6px!important}.zs-discovery .wishlist-heart-btn svg{width:18px!important;height:18px!important}.zs-discovery__card a:hover h3{text-decoration:none}@media(max-width:749px){.zs-discovery{padding-top:26px;padding-bottom:18px}}
+ .zs-discovery.color-scheme-1{--color-foreground:125,88,103;color:rgb(var(--color-foreground))}
+ .zs-discovery__card .zs-discovery__eyebrow{display:none}.zs-discovery__card h3{margin-top:7px}.zs-discovery--behind .zs-discovery__card h3,.zs-discovery--resume .zs-discovery__card h3{margin-top:0}
+ .zs-discovery .wishlist-heart-btn{display:none!important}
+{% endstylesheet %}
+{% javascript %}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-shelf-step]');if(!b)return;var t=b.closest('.zs-discovery').querySelector('.zs-discovery__track');t.scrollBy({left:Number(b.dataset.shelfStep)*t.clientWidth*.8,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+{% endjavascript %}
+{% schema %}
+{"name":"ZS Discovery shelf","settings":[{"type":"select","id":"presentation","label":"Presentation style","options":[{"value":"classic","label":"Classic"},{"value":"editorial","label":"Editorial"},{"value":"resume","label":"Continue exploring (sample)"},{"value":"behind","label":"Behind the blooms"}],"default":"classic"},{"type":"checkbox","id":"wishlist","label":"Use customer wishlist","default":false},{"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-1"},{"type":"text","id":"heading","label":"Heading","default":"Discover something beautiful"},{"type":"text","id":"subtitle","label":"Subtitle"},{"type":"text","id":"interest","label":"Interest key","default":"discovery"},{"type":"select","id":"kind","label":"Shelf purpose","options":[{"value":"interest","label":"Interest"},{"value":"discovery","label":"Discovery"}],"default":"discovery"},{"type":"checkbox","id":"greeting","label":"Greet signed-in customers","default":false}],"blocks":[{"type":"colorway","name":"Colorway collection","settings":[{"type":"collection","id":"collection","label":"Collection"}]},{"type":"farm_feed","name":"Farm Feed previews","settings":[]},{"type":"collection","name":"Collection products","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"range","id":"limit","label":"Number of products","min":1,"max":12,"step":1,"default":5}]},{"type":"product","name":"Product","settings":[{"type":"product","id":"product","label":"Product"}]},{"type":"blog","name":"Blog articles","settings":[{"type":"blog","id":"blog","label":"Blog"},{"type":"range","id":"limit","label":"Number of articles","min":1,"max":8,"step":1,"default":4}]},{"type":"article","name":"Article","settings":[{"type":"article","id":"article","label":"Article"}]},{"type":"video","name":"Farm video","settings":[{"type":"video","id":"video","label":"Video"},{"type":"text","id":"title","label":"Title"},{"type":"url","id":"link","label":"Related link"}]}],"presets":[{"name":"ZS Discovery shelf"}]}
+{% endschema %}
+
+<style>
+.zs-discovery[data-interest="breeding"]{--color-background:235,211,220;--color-foreground:125,88,103;background:#EBD3DC!important;color:#7D5867}
+.zs-discovery[data-interest="breeding"] :is(h2,h3,p,a,span){color:#7D5867!important}
+.zs-discovery[data-interest="breeding"] .zs-discovery__card{background:rgba(125,88,103,.12)}
+</style>
+<style>
+.zs-discovery.zs-discovery--behind[data-interest="breeding"]{--gradient-background:#EBD3DC!important;--color-background:235,211,220!important;--color-foreground:125,88,103!important;background:#EBD3DC!important}
+.zs-discovery--behind[data-interest="breeding"] .zs-discovery__footer{background:rgba(125,88,103,.16);color:#7D5867!important}
+</style>
+<style>
+.zs-discovery.zs-discovery--behind[data-interest="breeding"]{padding-top:5px!important}
+</style>
+<style>
+.zs-discovery.zs-discovery--behind[data-interest="breeding"] .zs-discovery__heading p{margin-top:5px}
+</style>
+<style>
+/* Mobile shelf: three complete cards and a half-card discovery cue. */
+@media(max-width:749px){
+.zs-discovery .zs-discovery__track{gap:10px;grid-auto-columns:calc((100% - 30px) / 3.5)}
+}
+</style>
+<style>
+.zs-discovery[data-interest="cosmos"]{margin-top:12px}
+</style>
+
+<style>
+@media (hover:none) and (pointer:coarse){.zs-discovery__card > a:focus:not(:focus-visible){outline:none;box-shadow:none}}
+.zs-discovery.zs-touch-focus :focus,.zs-discovery.zs-touch-focus :focus-visible{outline:none!important;box-shadow:none!important}
+</style>
+<script>
+if(!window.__zsShelfFocus){window.__zsShelfFocus=true;document.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||e.pointerType==="mouse")document.querySelectorAll(".zs-discovery").forEach(s=>s.classList.add("zs-touch-focus"))},true);document.addEventListener("keydown",e=>{if(e.key==="Tab"||e.key.startsWith("Arrow"))document.querySelectorAll(".zs-discovery").forEach(s=>s.classList.remove("zs-touch-focus"))},true);}
+</script>

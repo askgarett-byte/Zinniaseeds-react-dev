@@ -1,0 +1,26 @@
+.zs-viewfinder__action-icons [data-zsv-like]{width:auto;min-width:32px;gap:3px;display:inline-flex;align-items:center;justify-content:center;color:#65565D}
+.zs-viewfinder__action-icons [data-zsv-like] svg{width:22px;height:22px;flex:none}
+.zs-viewfinder__action-icons [data-zsv-like][aria-pressed="true"]{color:#B56F83}
+.zs-viewfinder__action-icons [data-zsv-like][aria-pressed="true"] svg{fill:currentColor}
+.zs-viewfinder__action-icons [data-zsv-like] [data-zsv-like-count]{font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
+.zs-viewfinder__action-icons [data-zsv-like] [data-zsv-like-count][hidden]{display:none}
+.zs-viewfinder__action-icons [data-zsv-like]:disabled{opacity:.65;cursor:wait}
+/* Subtle left alignment; count only takes space when visible. */
+.zs-viewfinder__action-icons [data-zsv-like] svg{transform:translateX(-3px)}
+/* Fixed heart position with a reserved two-digit counter space. */
+.zs-viewfinder__action-icons [data-zsv-like]{position:relative;box-sizing:border-box;width:46px;min-width:46px;flex:0 0 46px;justify-content:flex-start;padding-left:5px;color:#65565D}
+.zs-viewfinder__action-icons [data-zsv-like] svg{transform:translateX(-3px)}
+.zs-viewfinder__action-icons [data-zsv-like][aria-pressed="true"]{color:#F9D9D9}
+.zs-viewfinder__action-icons [data-zsv-like] [data-zsv-like-count]{position:absolute;left:26px;top:50%;transform:translateY(-50%);min-width:2ch;text-align:left;white-space:nowrap}
+/* Explicitly paint the SVG path, overriding section-level icon fill rules. */
+.zs-viewfinder__action-icons [data-zsv-like][aria-pressed="false"] svg path{fill:none;stroke:#65565D}
+.zs-viewfinder__action-icons [data-zsv-like][aria-pressed="true"] svg path{fill:#F9D9D9;stroke:#65565D}
+/* Match the neighboring action glyph dimensions and stroke exactly. */
+.zs-viewfinder__action-icons [data-zsv-like] svg{width:23px;height:23px;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zs-viewfinder__action-icons [data-zsv-share]{position:relative;box-sizing:border-box;width:46px;min-width:46px;flex:0 0 46px;justify-content:flex-start;padding-left:5px}
+.zs-viewfinder__action-icons [data-zsv-share] svg{transform:translateX(-3px);flex:none}
+.zs-viewfinder__action-icons [data-zsv-share-count]{position:absolute;left:26px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1;font-variant-numeric:tabular-nums;color:#65565D;white-space:nowrap}
+.zs-viewfinder__action-icons [data-zsv-share-count][hidden]{display:none}
+.zs-viewfinder .zs-viewfinder__action-icons button[data-zsv-share]{position:relative;box-sizing:border-box;width:46px;min-width:46px;flex:0 0 46px;display:inline-flex;justify-content:flex-start;padding-left:5px;overflow:visible}
+.zs-viewfinder .zs-viewfinder__action-icons button[data-zsv-share] svg{width:23px;height:23px;transform:translateX(-3px)}
+.zs-viewfinder .zs-viewfinder__action-icons button[data-zsv-share] [data-zsv-share-count]:not([hidden]){display:block;position:absolute;left:26px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1;color:#65565D;min-width:2ch;text-align:left;white-space:nowrap}

@@ -1,0 +1,276 @@
+{% comment %}
+  ZSC Explore More Colors & Vibes
+  Native navigation section for starting a new product-discovery trail.
+{% endcomment %}
+
+<section class="zs-vibes color-{{ section.settings.color_scheme }} gradient" style="--zs-vibes-pad-top: {{ section.settings.padding_top }}px; --zs-vibes-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <div class="zs-vibes__header">
+      <h2 class="zs-vibes__heading">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p class="zs-vibes__subheading">{{ section.settings.subheading | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div class="zs-vibes__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign card_tag = 'div'
+          if block.settings.link != blank
+            assign card_tag = 'a'
+          endif
+        %}
+        <{{ card_tag }}
+          class="zs-vibes__card"
+          {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %}
+          style="--zs-vibe-wash: {{ block.settings.wash_color }};"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.image != blank %}
+            <span class="zs-vibes__image" aria-hidden="true">
+              {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '160, 240, 320, 500', sizes: '(max-width: 989px) 30vw, 15vw' }}
+            </span>
+          {% else %}
+            <span class="zs-vibes__image zs-vibes__image--empty" aria-hidden="true"></span>
+          {% endif %}
+          <span class="zs-vibes__label">{{ block.settings.label | escape }} <span class="zs-vibes__arrow" aria-hidden="true">→</span></span>
+        </{{ card_tag }}>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .zs-vibes {
+    padding: var(--zs-vibes-pad-top, 48px) 0 var(--zs-vibes-pad-bottom, 56px);
+  }
+
+  .zs-vibes__header {
+    text-align: center;
+    margin: 0 auto 3rem;
+  }
+
+  .zs-vibes__heading {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: var(--font-heading-weight);
+    font-size: clamp(2rem, 2.2vw, 3.2rem);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .zs-vibes__subheading {
+    margin: .8rem 0 0;
+    font-family: var(--font-body-family);
+    font-size: 1.6rem;
+    letter-spacing: .03em;
+    color: rgba(var(--color-foreground), .68);
+  }
+
+  .zs-vibes__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .zs-vibes__card {
+    --zs-vibe-wash: #fff8f6;
+    display: flex;
+    min-width: 0;
+    min-height: 30rem;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(var(--color-foreground), .12);
+    border-radius: 1.4rem;
+    background: linear-gradient(180deg, var(--zs-vibe-wash) 0%, rgb(var(--color-background)) 72%);
+    color: rgb(var(--color-foreground));
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 .5rem 1.4rem rgba(var(--color-foreground), .06);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  a.zs-vibes__card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--color-foreground), .24);
+    box-shadow: 0 .8rem 1.8rem rgba(var(--color-foreground), .10);
+  }
+
+  .zs-vibes__image {
+    display: block;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 23rem;
+    overflow: hidden;
+  }
+
+  .zs-vibes__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .zs-vibes__image--empty {
+    background: var(--zs-vibe-wash);
+  }
+
+  .zs-vibes__label {
+    display: flex;
+    width: 100%;
+    min-height: 6.8rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: 1.2rem .9rem;
+    background: #f9d9d9;
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: var(--font-heading-weight);
+    font-size: 1.65rem;
+    line-height: 1.15;
+  }
+
+  .zs-vibes__arrow {
+    flex: 0 0 auto;
+    font-family: var(--font-body-family);
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+
+  @media screen and (max-width: 989px) {
+    .zs-vibes {
+      padding: var(--zs-vibes-pad-top, 48px) 0 var(--zs-vibes-pad-bottom, 56px);
+    }
+
+    .zs-vibes__header {
+      margin-bottom: 2.2rem;
+    }
+
+    .zs-vibes__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .zs-vibes__card {
+      min-height: 22rem;
+      border-radius: 1rem;
+    }
+
+    .zs-vibes__image {
+      min-height: 16rem;
+    }
+
+    .zs-vibes__label {
+      min-height: 5.8rem;
+      padding: .9rem .45rem;
+      gap: .35rem;
+      font-size: 1.25rem;
+    }
+
+    .zs-vibes__arrow {
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+    }
+  }
+
+  @media screen and (max-width: 420px) {
+    .zs-vibes__grid {
+      gap: .6rem;
+    }
+
+    .zs-vibes__card {
+      min-height: 19.5rem;
+    }
+
+    .zs-vibes__image {
+      min-height: 13.8rem;
+    }
+
+    .zs-vibes__label {
+      min-height: 5.4rem;
+      font-size: 1.15rem;
+    }
+
+    .zs-vibes__arrow {
+      font-size: 1rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Explore colors & vibes",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore More Colors & Vibes"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "What catches your eye next?"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "vibe",
+      "name": "Color / vibe card",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Soft Pinks" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "color", "id": "wash_color", "label": "Card wash", "default": "#fff6f7" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explore colors & vibes",
+      "blocks": [
+        { "type": "vibe", "settings": { "label": "Soft Pinks", "wash_color": "#fff4f7" } },
+        { "type": "vibe", "settings": { "label": "Lavender & Lilac", "wash_color": "#f8f2fb" } },
+        { "type": "vibe", "settings": { "label": "Peach & Salmon", "wash_color": "#fff4ef" } },
+        { "type": "vibe", "settings": { "label": "Cream & White", "wash_color": "#fffaf0" } },
+        { "type": "vibe", "settings": { "label": "Moody Tones", "wash_color": "#f8f1f3" } },
+        { "type": "vibe", "settings": { "label": "Bright & Bold", "wash_color": "#fff5e9" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

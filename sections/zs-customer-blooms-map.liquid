@@ -1,0 +1,91 @@
+{{ 'zs-customer-blooms-map.css' | asset_url | stylesheet_tag }}
+<section class="zs-blooms" id="zs-blooms-{{ section.id }}" style="--zs-bloom-ink:{{ section.settings.ink }};--zs-bloom-blush:{{ section.settings.blush }};--zs-bloom-paper:{{ section.settings.paper }}" data-bloom-map>
+  <div class="zs-blooms__intro">
+    <p class="zs-blooms__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <div class="zs-blooms__description">{{ section.settings.intro }}</div>
+  </div>
+  <div class="zs-blooms__map-layout">
+    <div class="zs-blooms__map-panel">
+      <div class="zs-blooms__map-top"><h2>{{ section.settings.map_heading | escape }}</h2><span>{{ section.settings.map_hint | escape }}</span></div>
+      <div class="zs-blooms__map-stage">
+        <svg viewBox="0 0 760 480" role="img" aria-label="Map of the United States with state boundaries" preserveAspectRatio="xMidYMid meet" data-us-map></svg>
+        <svg viewBox="0 0 760 480" role="img" aria-label="Map of the United States with state boundaries" preserveAspectRatio="xMidYMid meet" data-us-map></svg>
+        <svg viewBox="0 0 760 480" role="img" aria-label="Map of the United States with state boundaries" preserveAspectRatio="xMidYMid meet" data-us-map></svg>
+        <svg viewBox="0 0 760 480" role="img" aria-label="Map of the United States with state boundaries" preserveAspectRatio="xMidYMid meet" data-us-map></svg>
+        <div class="zs-blooms__pins" data-bloom-pins></div>
+      </div>
+      <p class="zs-blooms__map-caption">{{ section.settings.map_caption | escape }}</p>
+    </div>
+    <div class="zs-blooms__gallery-panel">
+      <div class="zs-blooms__gallery-heading"><div><p>{{ section.settings.gallery_eyebrow | escape }}</p><h2 data-bloom-state>{{ section.settings.empty_title | escape }}</h2></div><span data-bloom-count></span></div>
+      <div class="zs-blooms__gallery" data-bloom-gallery></div>
+      <p class="zs-blooms__empty" data-bloom-empty>{{ section.settings.empty_text | escape }}</p>
+    </div>
+  </div>
+  <div class="zs-blooms__cta"><h2>Join our Garden Community.</h2><div>Create your own garden, share your flowers and let others follow along as your garden grows.</div><button type="button" class="zs-blooms__cta-button" data-join-garden>My Garden</button></div>
+  <script type="application/json" data-bloom-data>
+    [
+      {% assign bloom_first = true %}
+      {% for bloom in shop.metaobjects.customer_bloom.values %}
+        {% assign bloom_state = bloom.state.value | default: bloom.state %}
+        {% assign bloom_name = bloom.customer_name.value | default: bloom.customer_name %}
+        {% assign bloom_variety = bloom.flower_variety.value | default: bloom.flower_variety %}
+        {% assign bloom_story = bloom.customer_story.value | default: bloom.customer_story %}
+        {% assign bloom_featured = bloom.featured.value %}
+        {% assign bloom_image = bloom.flower_photo.value %}
+        {% if bloom_state != blank and bloom_image != blank and bloom_featured == true %}
+          {% unless bloom_first %},{% endunless %}
+          {"state":{{ bloom_state | json }},"name":{{ bloom_name | json }},"variety":{{ bloom_variety | json }},"story":{{ bloom_story | json }},"image":{{ bloom_image | image_url: width: 900 | json }},"thumb":{{ bloom_image | image_url: width: 160 | json }}}
+          {% assign bloom_first = false %}
+        {% endif %}
+      {% endfor %}
+      {% for block in section.blocks %}
+        {% if block.type == 'preview_bloom' %}
+          {% unless bloom_first %},{% endunless %}
+          {"state":{{ block.settings.state | json }},"name":{{ block.settings.name | json }},"variety":{{ block.settings.variety | json }},"story":{{ block.settings.story | json }},"image":{% if block.settings.photo != blank %}{{ block.settings.photo | image_url: width: 900 | json }}{% else %}null{% endif %},"thumb":{% if block.settings.photo != blank %}{{ block.settings.photo | image_url: width: 160 | json }}{% else %}null{% endif %},"demo":true}
+          {% assign bloom_first = false %}
+        {% endif %}
+      {% endfor %}
+    ]
+  </script>
+  <div class="zs-blooms__lightbox" data-bloom-lightbox hidden role="dialog" aria-modal="true" aria-label="Customer bloom photograph"><div class="zs-blooms__lightbox-inner"><header class="zs-garden-view-header"><strong>Garden Community</strong><button type="button" data-bloom-close aria-label="Close garden">×</button></header><div class="zs-garden-identity"><div><h3 data-bloom-large-name></h3><small data-bloom-garden-meta></small></div><div data-bloom-follow-slot></div></div><img data-bloom-large alt=""><div data-bloom-pagination></div><div class="zs-garden-caption"><p data-bloom-large-caption></p><small data-bloom-entry-date></small></div></div></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+<script src="{{ 'zs-customer-blooms-map.js' | asset_url }}" defer></script>
+<script>
+(function(){var b=document.querySelector('#zs-blooms-{{ section.id }} [data-join-garden]');if(!b)return;b.addEventListener('click',function(e){e.stopPropagation();var d=document.getElementById('zs-you-drawer'),nav=document.querySelector('#zs-dock [data-zs-control-you]');if(!d||!nav){location.href={{ routes.account_url | json }};return}if(d.hidden)nav.click();d.querySelector('[data-zs-my-garden]')?.click()})})();
+</script>
+{% schema %}
+{
+ "name":"Garden Community",
+ "tag":"section",
+ "settings":[
+  {"type":"text","id":"eyebrow","label":"Small heading","default":"ZINNIASEEDS.COM"},
+  {"type":"text","id":"heading","label":"Page and campaign title","default":"Garden Community"},
+  {"type":"richtext","id":"intro","label":"Introduction","default":"<p>Welcome to our Garden Community. Discover what fellow growers are growing, share your own flowers, and follow along as gardens across the country come to life.</p>"},
+  {"type":"text","id":"map_heading","label":"Map heading","default":"Where Our Flowers Grow"},
+  {"type":"text","id":"map_hint","label":"Map instruction","default":"Select a state to explore its gardens"},
+  {"type":"text","id":"map_caption","label":"Map footnote","default":"Discover where our flowers are growing and the people growing them."},
+  {"type":"text","id":"gallery_eyebrow","label":"Gallery small heading","default":"GARDEN COMMUNITY"},
+  {"type":"text","id":"empty_title","label":"Empty gallery heading","default":"Explore the map"},
+  {"type":"text","id":"empty_text","label":"Empty gallery message","default":"Select a state to discover its gardens."},
+  {"type":"color","id":"ink","label":"Text color","default":"#65565D"},
+  {"type":"color","id":"blush","label":"Blush color","default":"#F9D9D9"},
+  {"type":"color","id":"paper","label":"Background color","default":"#FFF9F9"}
+ ],
+ "blocks":[{"type":"preview_bloom","name":"Preview bloom (optional)","limit":12,"settings":[
+   {"type":"image_picker","id":"photo","label":"Customer photograph"},
+   {"type":"text","id":"name","label":"First name","default":"Garden friend"},
+   {"type":"select","id":"state","label":"State","options":[{"value":"TX","label":"Texas"},{"value":"CA","label":"California"},{"value":"FL","label":"Florida"},{"value":"NY","label":"New York"},{"value":"NC","label":"North Carolina"},{"value":"WA","label":"Washington"},{"value":"OR","label":"Oregon"},{"value":"CO","label":"Colorado"},{"value":"GA","label":"Georgia"},{"value":"IL","label":"Illinois"},{"value":"AZ","label":"Arizona"},{"value":"TN","label":"Tennessee"}],"default":"TX"},
+   {"type":"text","id":"variety","label":"Flower variety","default":"ZinniaSeeds blooms"},
+   {"type":"textarea","id":"story","label":"Optional story"}
+ ]}],
+ "presets":[{"name":"Garden Community","blocks":[{"type":"preview_bloom","settings":{"state":"TX","name":"Texas garden"}},{"type":"preview_bloom","settings":{"state":"CA","name":"California garden"}},{"type":"preview_bloom","settings":{"state":"FL","name":"Florida garden"}}]}]
+}
+{% endschema %}
+
+
+
+

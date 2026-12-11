@@ -1,0 +1,6 @@
+{%- layout none -%}
+{
+  "handle": {{ product.handle | json }},
+  "title": {{ product.title | json }},
+  "description_tab": {{ product.metafields.custom.description_tab.value | default: '' | json }}
+}

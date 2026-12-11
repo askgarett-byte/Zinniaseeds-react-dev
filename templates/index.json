@@ -1,0 +1,1016 @@
+{
+  "sections": {
+    "zs_media_iAbgmb": {
+      "type": "zs-media",
+      "blocks": {
+        "media_K3mUyU": {
+          "type": "media",
+          "settings": {
+            "desktop_image": "shopify://shop_images/FullSizeRender_9752386f-60f7-454c-b6a2-3b9cf65a6405.heic",
+            "mobile_image": "shopify://shop_images/IMG_9020_ad283958-7c3d-449f-af06-68c889f52f2e.jpg",
+            "autoplay_video": true,
+            "loop_video": true,
+            "video_controls": false,
+            "kicker": "",
+            "heading": "Flowers are our thing.",
+            "body": "",
+            "link": "",
+            "button_1_label": "Shop Seeds",
+            "button_1_action": "catalog",
+            "button_1_collections": [
+              "seed-fundraiser",
+              "breeders-zinnia-seeds"
+            ],
+            "button_1_products": [],
+            "button_1_link": "shopify://collections/all-seeds",
+            "button_2_label": "",
+            "button_2_action": "link",
+            "button_2_collections": [],
+            "button_2_products": [],
+            "button_2_link": ""
+          }
+        },
+        "media_secondary9348": {
+          "type": "media",
+          "settings": {
+            "desktop_image": "shopify://shop_images/IMG_9348.heic",
+            "mobile_image": "shopify://shop_images/IMG_9348.heic",
+            "autoplay_video": true,
+            "loop_video": true,
+            "video_controls": false,
+            "kicker": "",
+            "heading": "Flowers are our thing.",
+            "body": "",
+            "link": "",
+            "button_1_label": "Shop Seeds",
+            "button_1_action": "catalog",
+            "button_1_collections": [],
+            "button_1_products": [
+              "strawberry-cream-mix"
+            ],
+            "button_1_link": "shopify://products/strawberry-cream-mix",
+            "button_2_label": "",
+            "button_2_action": "link",
+            "button_2_collections": [],
+            "button_2_products": [],
+            "button_2_link": ""
+          }
+        },
+        "media_christmas": {
+          "type": "media",
+          "settings": {
+            "autoplay_video": false,
+            "loop_video": false,
+            "video_controls": true,
+            "kicker": "",
+            "heading": "12 Days of Christmas",
+            "body": "",
+            "link": "",
+            "button_1_label": "Shop Seeds",
+            "button_1_action": "catalog",
+            "button_1_collections": [],
+            "button_1_products": [
+              "12-days-of-christmas-seed-collection"
+            ],
+            "button_1_link": "shopify://products/12-days-of-christmas-seed-collection",
+            "button_2_label": "",
+            "button_2_action": "link",
+            "button_2_collections": [],
+            "button_2_products": [],
+            "button_2_link": "",
+            "video": "shopify://files/videos/b35a0f08683c4ab39948837f8e3112d7.mov"
+          }
+        }
+      },
+      "block_order": [
+        "media_christmas",
+        "media_K3mUyU",
+        "media_secondary9348"
+      ],
+      "name": "ZS Media",
+      "settings": {
+        "gap": 0,
+        "overlay_opacity": 0,
+        "heading_font": "heading",
+        "desktop_height": 600,
+        "desktop_side_padding": 0,
+        "desktop_content_position": "bottom-left",
+        "desktop_heading_size": 52,
+        "desktop_text_color": "#ffffff",
+        "desktop_button_bg": "#ffffff",
+        "desktop_button_text": "#7d5867",
+        "desktop_button_radius": 24,
+        "mobile_height": 600,
+        "mobile_side_padding": 0,
+        "mobile_content_position": "bottom-left",
+        "mobile_heading_size": 42,
+        "mobile_text_color": "#ffffff",
+        "mobile_button_bg": "#ffffff",
+        "mobile_button_text": "#7d5867",
+        "mobile_button_radius": 24,
+        "show_dots": true
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Flower Farmers · Zinnia Breeders · Gardeners</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ],
+      "custom_css": [
+        ".rich-text__text,.rich-text__text p {color: #7d5867;}"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 12,
+        "padding_bottom": 4
+      },
+      "disabled": true
+    },
+    "zs_media_iPrdaQ": {
+      "type": "zs-media",
+      "blocks": {
+        "media_FaGkJn": {
+          "type": "media",
+          "settings": {
+            "video": "shopify://files/videos/b35a0f08683c4ab39948837f8e3112d7.mov",
+            "autoplay_video": true,
+            "loop_video": true,
+            "video_controls": true,
+            "kicker": "",
+            "heading": "",
+            "body": "",
+            "link": "shopify://products/12-days-of-christmas-seed-collection",
+            "button_1_label": "Shop Seeds",
+            "button_1_action": "link",
+            "button_1_collections": [],
+            "button_1_products": [
+              "12-days-of-christmas-seed-collection"
+            ],
+            "button_1_link": "",
+            "button_2_label": "",
+            "button_2_action": "link",
+            "button_2_collections": [],
+            "button_2_products": [],
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "media_FaGkJn"
+      ],
+      "name": "ZS Media",
+      "settings": {
+        "gap": 0,
+        "overlay_opacity": 10,
+        "heading_font": "heading",
+        "desktop_height": 675,
+        "desktop_side_padding": 0,
+        "desktop_content_position": "bottom-left",
+        "desktop_heading_size": 56,
+        "desktop_text_color": "#c3c0c0",
+        "desktop_button_bg": "#ff0000",
+        "desktop_button_text": "#222222",
+        "desktop_button_radius": 24,
+        "mobile_height": 675,
+        "mobile_side_padding": 0,
+        "mobile_content_position": "bottom-left",
+        "mobile_heading_size": 42,
+        "mobile_text_color": "#ffffff",
+        "mobile_button_bg": "#ff0000",
+        "mobile_button_text": "#ffffff",
+        "mobile_button_radius": 24,
+        "show_dots": true
+      },
+      "disabled": true
+    },
+    "featured_product_VBydBK": {
+      "type": "featured-product",
+      "blocks": {
+        "text_Gd3fa4": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_kCFyYA": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_YKi9ME": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker_EGrQQp": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_GEDrdB": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "buy_buttons_bPQqaq": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_9WHkdn": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_Gd3fa4",
+        "title_kCFyYA",
+        "price_YKi9ME",
+        "variant_picker_EGrQQp",
+        "quantity_selector_GEDrdB",
+        "buy_buttons_bPQqaq",
+        "share_9WHkdn"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "12-days-of-christmas-seed-collection",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "disabled": true
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "zinnia-seeds"
+          }
+        },
+        "featured_collection_c9HXqH": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "snapdragons"
+          }
+        },
+        "featured_collection1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "breeders-zinnia-seeds"
+          }
+        },
+        "featured_collection_WPwe7J": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cosmos"
+          }
+        },
+        "featured_collection3": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "frontpage"
+          }
+        },
+        "featured_collection_KnpE6c": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "flower-seeds"
+          }
+        },
+        "featured_collection5": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "new-pre-order-zinnia-seeds-shipping-fall-2024"
+          }
+        },
+        "featured_collection_bKbbyF": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "seed-fundraiser"
+          }
+        },
+        "featured_collection_aBhTqk": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "printable"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection4",
+        "featured_collection_c9HXqH",
+        "featured_collection1",
+        "featured_collection_WPwe7J",
+        "featured_collection3",
+        "featured_collection_KnpE6c",
+        "featured_collection5",
+        "featured_collection_bKbbyF",
+        "featured_collection_aBhTqk"
+      ],
+      "settings": {
+        "title": "<em>Shop by Collections</em>",
+        "heading_size": "h2",
+        "image_ratio": "portrait",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-c39022de-4d34-45bb-9668-8184f8824778",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 16,
+        "padding_bottom": 0
+      },
+      "disabled": true
+    },
+    "collection_list_weUa44": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_wFijt9": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "soft-neutrals"
+          }
+        },
+        "featured_collection_LnPENr": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "fresh-lively"
+          }
+        },
+        "featured_collection_rwrE89": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "romantic-blush"
+          }
+        },
+        "featured_collection_AdU78n": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "moody-garden"
+          }
+        },
+        "featured_collection_fBB4gm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "peachy-sunset"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_wFijt9",
+        "featured_collection_LnPENr",
+        "featured_collection_rwrE89",
+        "featured_collection_AdU78n",
+        "featured_collection_fBB4gm"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "<em>Shop by Colorway</em>",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 6,
+        "color_scheme": "scheme-c39022de-4d34-45bb-9668-8184f8824778",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 4,
+        "padding_bottom": 16
+      },
+      "disabled": true
+    },
+    "zs_media_mgtVpe": {
+      "type": "zs-media",
+      "blocks": {
+        "media_x8Tfw6": {
+          "type": "media",
+          "settings": {
+            "video": "shopify://files/videos/d56b385349e846b4975681bcf459fc2f.mov",
+            "autoplay_video": true,
+            "loop_video": true,
+            "video_controls": false,
+            "kicker": "",
+            "heading": "Pink Petticoat&nbsp;",
+            "body": "<p>cosmos</p>",
+            "link": "",
+            "button_1_label": "Shop Seeds",
+            "button_1_action": "catalog",
+            "button_1_collections": [],
+            "button_1_products": [
+              "cosmos-fundraiser-mix"
+            ],
+            "button_1_link": "",
+            "button_2_label": "",
+            "button_2_action": "link",
+            "button_2_collections": [],
+            "button_2_products": [],
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "media_x8Tfw6"
+      ],
+      "name": "ZS Media",
+      "settings": {
+        "gap": 0,
+        "overlay_opacity": 10,
+        "heading_font": "heading",
+        "desktop_height": 600,
+        "desktop_side_padding": 0,
+        "desktop_content_position": "bottom-left",
+        "desktop_heading_size": 56,
+        "desktop_text_color": "#ffffff",
+        "desktop_button_bg": "#ffffff",
+        "desktop_button_text": "#222222",
+        "desktop_button_radius": 24,
+        "mobile_height": 650,
+        "mobile_side_padding": 0,
+        "mobile_content_position": "bottom-left",
+        "mobile_heading_size": 42,
+        "mobile_text_color": "#ffffff",
+        "mobile_button_bg": "#ffffff",
+        "mobile_button_text": "#222222",
+        "mobile_button_radius": 24,
+        "show_dots": true
+      },
+      "disabled": true
+    },
+    "image_with_text_9BRTWe": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_wCtx4T": {
+          "type": "heading",
+          "settings": {
+            "heading": "2026 Zinnia Seed Fundraiser Pack",
+            "heading_size": "h2"
+          }
+        },
+        "text_6rajpn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Grow something beautiful while helping support our flower breeding program. The 2026 Zinnia Seed Fundraiser Pack includes two exclusive farm-grown breeding selections: one from our pastel project and one from our pink project.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_q7Rf6p": {
+          "type": "button",
+          "settings": {
+            "button_label": "Learn More",
+            "button_link": "https://zinniaseeds.com/products/2026-zinnia-seed-fundraiser-pack",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_wCtx4T",
+        "text_6rajpn",
+        "button_q7Rf6p"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/IMG-5149.png",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "featured_collection1": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Bestsellers",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "zinnia-seeds",
+        "products_to_show": 10,
+        "columns_desktop": 5,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-2",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "bulk",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 52
+      }
+    },
+    "featured_collection_BNj7Bm": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "title": "<em>Unique Colors From our Farm</em>",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "seed-fundraiser",
+        "products_to_show": 20,
+        "columns_desktop": 2,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "color_scheme": "scheme-d93a4fb8-86bc-4e07-b364-b6139f9d1ef6",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_hf6ycU": {
+      "type": "rich-text",
+      "blocks": {
+        "text_gb3JRn": {
+          "type": "text",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_gb3JRn"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-d93a4fb8-86bc-4e07-b364-b6139f9d1ef6",
+        "full_width": true,
+        "padding_top": 28,
+        "padding_bottom": 4
+      }
+    },
+    "featured_collection2": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "New arrivals",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "",
+        "products_to_show": 6,
+        "columns_desktop": 5,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "bulk",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 52
+      }
+    },
+    "featured_blog_GPiNPm": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "<em>Bloom News</em>",
+        "heading_size": "h2",
+        "blog": "news",
+        "tag_filter": "",
+        "show_article_title": true,
+        "post_limit": 4,
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "show_view_all": false,
+        "padding_top": 16,
+        "padding_bottom": 0
+      },
+      "disabled": true
+    },
+    "1791982490de930f26": {
+      "type": "apps",
+      "blocks": {
+        "forms_inline_zqeYX7": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "1197427",
+            "text_color": "#7d5867",
+            "button_background_color": "#7d5867",
+            "button_label_color": "#ffffff",
+            "links_color": "#1878b9",
+            "errors_color": "#e02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_zqeYX7"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "rich_text_CngBBd": {
+      "type": "rich-text",
+      "blocks": {
+        "text_7G3a9Q": {
+          "type": "text",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_7G3a9Q"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-d93a4fb8-86bc-4e07-b364-b6139f9d1ef6",
+        "full_width": true,
+        "padding_top": 44,
+        "padding_bottom": 4
+      }
+    },
+    "slideshow_3PLCqe": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_qV8k79": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/IMG_1789.png",
+            "heading": "<em>Flower of the Week</em>",
+            "heading_size": "h1",
+            "subheading": "<a href=\"/products/cosmos-muted-breeding-project-cut-flowe-seed\" title=\"Cosmos Muted Breeding Project Cut Flower Seed\">“A developing collection of soft blush, dusty pastel, and neutral-toned cosmos from our breeding work.”&nbsp;</a>",
+            "button_label": "Explore the Project",
+            "link": "shopify://products/cosmos-muted-breeding-project-cut-flowe-seed",
+            "button_style_secondary": false,
+            "box_align": "middle-center",
+            "show_text_box": true,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "scheme-5",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_qV8k79"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "medium",
+        "slider_visual": "counter",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "1788816514394e818e": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_9c83321_z7zpGM": {
+          "type": "ai_gen_block_9c83321",
+          "settings": {
+            "title": "Before you continue",
+            "message": "<p>By taking advantage of a free shipping offer, you understand that the <strong>lowest-cost shipping method will be selected</strong> for your order. For packages weighing <strong>less than .5 ounces</strong>, the shipping method may not include tracking.  By continuing with your order, you agree to these free shipping terms.</p>",
+            "agree_label": "I Agree",
+            "cancel_label": "Cancel",
+            "desktop_width_percent": 100,
+            "modal_width": 560,
+            "background_color": "#ffffff",
+            "text_color": "#262626",
+            "button_color": "#797068",
+            "button_text_color": "#ffffff",
+            "border_color": "#d7d1cc",
+            "border_width": 1,
+            "corner_radius": 8,
+            "button_radius": 6,
+            "heading_font": "dm_sans_n5",
+            "body_font": "jost_n4"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_9c83321_z7zpGM"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "17888169891e9f8a97": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_f8c09ee_qjp48c": {
+          "type": "ai_gen_block_f8c09ee",
+          "settings": {
+            "heading": "Before you continue",
+            "message": "<p>Please review and acknowledge this notice before proceeding to checkout. By taking advantage of a free shipping offer, you understand that the <strong>lowest-cost shipping method will be selected</strong> for your order. For packages weighing <strong>less than .5 ounces</strong>, the shipping method may not include tracking. By continuing with your order, you agree to these free shipping terms.</p>",
+            "agree_label": "I Agree",
+            "cancel_label": "Cancel",
+            "desktop_width_percent": 100,
+            "modal_width": 560,
+            "background_color": "#ffffff",
+            "message_background": "#f4f4f4",
+            "text_color": "#262626",
+            "button_color": "#797068",
+            "button_text_color": "#ffffff",
+            "border_color": "#d6d0cb",
+            "focus_color": "#001128",
+            "corner_radius": 8,
+            "border_width": 1,
+            "button_radius": 6,
+            "button_border_width": 1
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_f8c09ee_qjp48c"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "zs_shelf_muted": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "heading": "Grow by Colorway",
+        "subtitle": "",
+        "interest": "colorways",
+        "kind": "interest",
+        "greeting": true,
+        "color_scheme": "scheme-1",
+        "presentation": "editorial"
+      },
+      "blocks": {
+        "soft-neutrals": {
+          "type": "colorway",
+          "settings": {
+            "collection": "soft-neutrals"
+          }
+        },
+        "romantic-blush": {
+          "type": "colorway",
+          "settings": {
+            "collection": "romantic-blush"
+          }
+        },
+        "peachy-sunset": {
+          "type": "colorway",
+          "settings": {
+            "collection": "peachy-sunset"
+          }
+        },
+        "moody-garden": {
+          "type": "colorway",
+          "settings": {
+            "collection": "moody-garden"
+          }
+        },
+        "fresh-lively": {
+          "type": "colorway",
+          "settings": {
+            "collection": "fresh-lively"
+          }
+        }
+      },
+      "block_order": [
+        "soft-neutrals",
+        "romantic-blush",
+        "peachy-sunset",
+        "moody-garden",
+        "fresh-lively"
+      ]
+    },
+    "zs_shelf_discover": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "heading": "For the Love of Zinnias",
+        "interest": "zinnias",
+        "kind": "discovery",
+        "color_scheme": "scheme-1",
+        "presentation": "editorial",
+        "subtitle": ""
+      },
+      "blocks": {
+        "items": {
+          "type": "collection",
+          "settings": {
+            "collection": "zinnia-seeds",
+            "limit": 8
+          }
+        }
+      },
+      "block_order": [
+        "items"
+      ]
+    },
+    "zs_shelf_breeding": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "heading": "From Our Breeding Projects",
+        "interest": "breeding",
+        "kind": "interest",
+        "color_scheme": "scheme-c39022de-4d34-45bb-9668-8184f8824778",
+        "presentation": "behind",
+        "subtitle": ""
+      },
+      "blocks": {
+        "breeding": {
+          "type": "collection",
+          "settings": {
+            "collection": "breeders-zinnia-seeds",
+            "limit": 6
+          }
+        },
+        "fund": {
+          "type": "product",
+          "settings": {
+            "product": "2026-zinnia-seed-fundraiser-pack"
+          }
+        }
+      },
+      "block_order": [
+        "breeding",
+        "fund"
+      ]
+    },
+    "zs_shelf_news": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "heading": "Meanwhile, on the Farm",
+        "interest": "farm-stories",
+        "kind": "discovery",
+        "color_scheme": "scheme-1",
+        "presentation": "editorial",
+        "subtitle": ""
+      },
+      "blocks": {
+        "feed": {
+          "type": "farm_feed",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "feed"
+      ]
+    },
+    "zs_shelf_wishlist": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "wishlist": true,
+        "heading": "Saved for Your Garden",
+        "interest": "wishlist",
+        "kind": "interest",
+        "color_scheme": "scheme-1",
+        "presentation": "editorial",
+        "subtitle": ""
+      }
+    },
+    "zs_shelf_cosmos": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "heading": "A Little Cosmos Magic",
+        "interest": "cosmos",
+        "kind": "discovery",
+        "color_scheme": "scheme-1",
+        "presentation": "editorial",
+        "subtitle": ""
+      },
+      "blocks": {
+        "items": {
+          "type": "collection",
+          "settings": {
+            "collection": "cosmos",
+            "limit": 8
+          }
+        }
+      },
+      "block_order": [
+        "items"
+      ]
+    },
+    "zs_shelf_snapdragons": {
+      "type": "zs-discovery-shelf",
+      "settings": {
+        "heading": "Snapdragons Worth Growing",
+        "interest": "snapdragons",
+        "kind": "discovery",
+        "color_scheme": "scheme-1",
+        "presentation": "editorial",
+        "subtitle": ""
+      },
+      "blocks": {
+        "items": {
+          "type": "collection",
+          "settings": {
+            "collection": "snapdragons",
+            "limit": 8
+          }
+        }
+      },
+      "block_order": [
+        "items"
+      ]
+    }
+  },
+  "order": [
+    "zs_media_iAbgmb",
+    "zs_shelf_muted",
+    "zs_shelf_discover",
+    "zs_shelf_breeding",
+    "zs_shelf_cosmos",
+    "zs_shelf_snapdragons",
+    "zs_shelf_news",
+    "zs_shelf_wishlist",
+    "rich_text",
+    "zs_media_iPrdaQ",
+    "featured_product_VBydBK",
+    "collection_list",
+    "collection_list_weUa44",
+    "zs_media_mgtVpe",
+    "image_with_text_9BRTWe",
+    "featured_collection1",
+    "featured_collection_BNj7Bm",
+    "rich_text_hf6ycU",
+    "featured_collection2",
+    "featured_blog_GPiNPm",
+    "1791982490de930f26",
+    "rich_text_CngBBd",
+    "slideshow_3PLCqe",
+    "1788816514394e818e",
+    "17888169891e9f8a97"
+  ]
+}

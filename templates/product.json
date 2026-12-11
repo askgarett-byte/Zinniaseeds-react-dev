@@ -1,0 +1,311 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1793810971015c7da8": {
+      "type": "apps",
+      "blocks": {
+        "magic_wishlist_back_in_stock_block_qkn3gj": {
+          "type": "shopify://apps/magic-wishlist/blocks/back-in-stock-block/019b422a-85d2-7fa5-95fe-ffc817b2f1e2",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "magic_wishlist_back_in_stock_block_qkn3gj"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "main": {
+      "type": "zs-product-native",
+      "blocks": {
+        "back": {
+          "type": "back",
+          "settings": {
+            "label": "← Back to results"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_compare_at": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "button_label": "Add to cart"
+          }
+        },
+        "service": {
+          "type": "service",
+          "settings": {
+            "text_1": "Fast shipping",
+            "text_2": "Free shipping on orders $50+"
+          }
+        },
+        "pairs": {
+          "type": "pairs",
+          "settings": {
+            "heading": "More Like This",
+            "product_source": "more_like_this",
+            "products": [
+              "2026-zinnia-seed-fundraiser-pack",
+              "blue-catmint-nepeta",
+              "bright-rose-strawflower-cut-flower-seeds",
+              "bulk-pack-strawberry-cream-mix-zinnia-seed-mix"
+            ],
+            "products_to_show": 6,
+            "card_size": "small",
+            "columns": 4,
+            "rows": 2,
+            "show_price": true,
+            "show_quick_add": true,
+            "add_label": "Add",
+            "collapsible": false,
+            "open_by_default": true,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "pairs_QwcYUd": {
+          "type": "pairs",
+          "settings": {
+            "heading": "Pairs well with",
+            "product_source": "pairs_well_with",
+            "products": [
+              "2026-zinnia-seed-fundraiser-pack",
+              "blue-catmint-nepeta",
+              "bright-rose-strawflower-cut-flower-seeds",
+              "bulk-pack-strawberry-cream-mix-zinnia-seed-mix"
+            ],
+            "products_to_show": 6,
+            "card_size": "small",
+            "columns": 4,
+            "rows": 2,
+            "show_price": true,
+            "show_quick_add": true,
+            "add_label": "Add",
+            "collapsible": false,
+            "open_by_default": true,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "quick_facts": {
+          "type": "quick_facts",
+          "settings": {
+            "heading": "Quick Facts",
+            "fact_flower": true,
+            "fact_color": true,
+            "fact_bloom_form": true,
+            "fact_days": true,
+            "fact_sun": true,
+            "fact_germination": true,
+            "fact_height": true,
+            "fact_packet": true,
+            "fact_category": true
+          }
+        },
+        "growing": {
+          "type": "growing",
+          "settings": {
+            "heading": "Growing Information",
+            "open_by_default": false,
+            "padding_top": 12,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "back",
+        "title",
+        "price",
+        "description",
+        "buy_buttons",
+        "service",
+        "pairs",
+        "pairs_QwcYUd",
+        "quick_facts",
+        "growing"
+      ],
+      "settings": {
+        "show_mobile_sticky": true,
+        "float_bg": "#7d5867",
+        "float_text": "#ffffff",
+        "float_border": "#7d5867",
+        "float_width": 65,
+        "float_height": 56,
+        "float_radius": 30,
+        "float_bottom": 30,
+        "float_side": 16,
+        "float_opacity": 90,
+        "float_blur": 2,
+        "float_shadow": false
+      }
+    },
+    "1793810601776c7ed3": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "color_vibes": {
+      "type": "zs-color-vibes",
+      "blocks": {
+        "pink": {
+          "type": "vibe",
+          "settings": {
+            "label": "Soft Pinks",
+            "link": "",
+            "wash_color": "#fff4f7"
+          }
+        },
+        "lavender": {
+          "type": "vibe",
+          "settings": {
+            "label": "Lavender & Lilac",
+            "link": "",
+            "wash_color": "#f8f2fb"
+          }
+        },
+        "peach": {
+          "type": "vibe",
+          "settings": {
+            "label": "Peach & Salmon",
+            "link": "",
+            "wash_color": "#fff4ef"
+          }
+        },
+        "cream": {
+          "type": "vibe",
+          "settings": {
+            "label": "Cream & White",
+            "link": "",
+            "wash_color": "#fffaf0"
+          }
+        },
+        "moody": {
+          "type": "vibe",
+          "settings": {
+            "label": "Moody Tones",
+            "link": "",
+            "wash_color": "#f8f1f3"
+          }
+        },
+        "bright": {
+          "type": "vibe",
+          "settings": {
+            "label": "Bright & Bold",
+            "link": "",
+            "wash_color": "#fff5e9"
+          }
+        }
+      },
+      "block_order": [
+        "pink",
+        "lavender",
+        "peach",
+        "cream",
+        "moody",
+        "bright"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Explore More Colors & Vibes",
+        "subheading": "What catches your eye next?",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 56
+      }
+    },
+    "zs_media_Exz4gQ": {
+      "type": "zs-media",
+      "blocks": {
+        "media_LcaXJV": {
+          "type": "media",
+          "settings": {
+            "video": "shopify://files/videos/d56b385349e846b4975681bcf459fc2f.mov",
+            "autoplay_video": true,
+            "loop_video": true,
+            "video_controls": false,
+            "kicker": "",
+            "heading": "",
+            "body": "",
+            "link": "",
+            "button_1_label": "",
+            "button_1_link": "",
+            "button_2_label": "",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "media_LcaXJV"
+      ],
+      "disabled": true,
+      "name": "ZS Media",
+      "settings": {
+        "gap": 0,
+        "overlay_opacity": 10,
+        "heading_font": "heading",
+        "desktop_height": 600,
+        "desktop_side_padding": 0,
+        "desktop_content_position": "bottom-left",
+        "desktop_heading_size": 56,
+        "desktop_text_color": "#ffffff",
+        "desktop_button_bg": "#ffffff",
+        "desktop_button_text": "#222222",
+        "desktop_button_radius": 24,
+        "mobile_height": 700,
+        "mobile_side_padding": 0,
+        "mobile_content_position": "bottom-left",
+        "mobile_heading_size": 42,
+        "mobile_text_color": "#ffffff",
+        "mobile_button_bg": "#ffffff",
+        "mobile_button_text": "#222222",
+        "mobile_button_radius": 24,
+        "show_dots": true
+      }
+    },
+    "1793797247a0b4aa5e": {
+      "type": "apps",
+      "blocks": {
+        "magic_wishlist_wishlist_button_block_6B8BWP": {
+          "type": "shopify://apps/magic-wishlist/blocks/wishlist-button-block/019b422a-85d2-7fa5-95fe-ffc817b2f1e2",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "magic_wishlist_wishlist_button_block_6B8BWP"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "1793810971015c7da8",
+    "main",
+    "1793810601776c7ed3",
+    "color_vibes",
+    "zs_media_Exz4gQ",
+    "1793797247a0b4aa5e"
+  ]
+}

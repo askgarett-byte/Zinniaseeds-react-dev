@@ -1,0 +1,19 @@
+<style>
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+.zs-touch-feedback{animation:zs-touch-tap .22s ease-out!important}
+@keyframes zs-touch-tap{0%,100%{scale:1}35%{scale:.94}}
+}
+</style>
+<script>
+(function(){
+ const mobile=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const selector='.zs-control-center a,[data-zs-control-buy],[data-zs-control-wish],.wishlist-heart-btn,[data-zs-modal-add],[data-zs-modal-up],[data-zs-modal-down],[data-zs-silent-add],.product-form__submit,quantity-input button';
+ document.addEventListener('click',function(e){
+  if(!mobile.matches||!e.isTrusted||!(e.target instanceof Element))return;
+  const el=e.target.closest(selector);if(!el||el.disabled||el.getAttribute('aria-disabled')==='true'||el.dataset.available==='false')return;
+  const buy=el.matches('[data-zs-control-buy],[data-zs-modal-add],[data-zs-silent-add],.product-form__submit');
+  if(typeof navigator.vibrate==='function'){try{navigator.vibrate(buy?18:9)}catch{}}
+  if(!reduced.matches){el.classList.remove('zs-touch-feedback');void el.offsetWidth;el.classList.add('zs-touch-feedback');setTimeout(()=>el.classList.remove('zs-touch-feedback'),240)}
+ },{capture:true,passive:true});
+})();
+</script>

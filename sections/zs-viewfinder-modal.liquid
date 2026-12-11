@@ -1,0 +1,1245 @@
+{% comment %}ZS Modal Feed: independent clone of original ZS Viewfinder. The original section is not modified.{% endcomment %}
+<dialog id="zs-farm-modal" class="zs-farm-modal" aria-label="Farm Feed" data-zs-farm-modal>
+ <div class="zs-farm-modal__shell">
+{% comment %}
+  ZS Studio — Viewfinder v2
+  Canonical source: Farm Feed Item metaobjects (farm_feed_item)
+  Expected fields: internal_title, media, kicker, farm_date, accessibility_text,
+  default_destination_type, default_destination, related_products, related_collections,
+  related_bloom_news.
+{% endcomment %}
+
+{%- liquid
+  assign feed_items = metaobjects.farm_feed_item.values
+  assign item_limit = section.settings.item_limit
+-%}
+
+{{ "zs-farm-feed-likes.css" | asset_url | stylesheet_tag }} <script src="{{ "zs-farm-feed-likes.js" | asset_url }}" defer></script>
+<section
+  id="ZS-Viewfinder-{{ section.id }}"
+  class="zs-viewfinder zs-viewfinder--viewport"
+  data-zs-viewfinder
+  data-update-url="false"
+  data-deep-link="false"
+  data-sort="{{ section.settings.sort_order }}"
+  data-end-stop="{{ section.settings.end_stop }}"
+  data-canonical-feed="/pages/farm-feed"
+  style="--zsv-inset:{{ section.settings.interface_inset }}px;--zsv-bg:{{ section.settings.background_color }};--zsv-mobile-extra-height:{{ section.settings.mobile_extra_height }}px;--zsv-end-bg:{{ section.settings.end_bg }};--zsv-end-text:{{ section.settings.end_text_color }};--zsv-end-padding:{{ section.settings.end_padding }}px;--zsv-end-title-size:{{ section.settings.end_title_size }}px;"
+>
+  <div class="zs-viewfinder__track" data-zsv-track tabindex="0" aria-label="Farm Feed">
+
+    {%- if feed_items == blank -%}
+      <article class="zs-viewfinder__item zs-viewfinder__empty">
+        <div>
+          <strong>ZS Viewfinder</strong>
+          <p>Create active Farm Feed Item entries to begin.</p>
+        </div>
+      </article>
+    {%- else -%}
+      {%- for item in feed_items limit: item_limit -%}
+        {%- liquid
+          assign media = item.media.value
+          assign item_handle = item.system.handle | default: item.handle
+          assign item_title = item.internal_title.value | default: item_handle
+          assign kicker = item.kicker.value
+          assign accessibility = item.accessibility_text.value | default: item_title
+          assign destination_type = item.default_destination_type.value | downcase
+          assign destination_link = item.default_destination.value
+          assign destination_url = destination_link.url | default: destination_link
+          assign destination_url_lower = destination_url | downcase
+          assign is_regular_page = false
+          if destination_url_lower contains '/pages/'
+            assign is_regular_page = true
+          endif
+          if destination_type == blank or destination_type == 'none'
+            if destination_url_lower contains '/blogs/'
+              assign destination_type = 'bloom news'
+            endif
+          endif
+          assign profile_type = 'farm'
+          assign profile_label = 'From the Farm'
+          assign kicker_lower = kicker | downcase
+          if destination_type == 'bloom news' or destination_type == 'blog' or destination_type == 'article' or destination_type == 'blog post'
+            assign profile_type = 'news'
+            assign profile_label = 'Bloom News'
+          elsif destination_type == 'product'
+            assign profile_type = 'shop'
+            assign profile_label = 'New & Restocked'
+          elsif kicker_lower contains 'breed' or kicker_lower contains 'cross' or kicker_lower contains 'pollinat' or kicker_lower contains 'seedling'
+            assign profile_type = 'breeding'
+            assign profile_label = 'Breeding Notes'
+          endif
+          assign chosen_profile = item.editorial_profile.value
+          case chosen_profile
+            when 'From the Farm'
+              assign profile_type = 'farm'
+              assign profile_label = 'From the Farm'
+            when 'Breeding Notes'
+              assign profile_type = 'breeding'
+              assign profile_label = 'Breeding Notes'
+            when 'Bloom News'
+              assign profile_type = 'news'
+              assign profile_label = 'Bloom News'
+            when 'New & Restocked'
+              assign profile_type = 'shop'
+              assign profile_label = 'New & Restocked'
+          endcase
+          assign quick_peek_action = item.quick_peek_action.value | downcase
+          assign farm_date = item.farm_date.value
+        -%}
+        <article
+          id="zsv-modal-{{ item_handle | escape }}"
+          class="zs-viewfinder__item"
+          data-zsv-item
+          data-handle="{{ item_handle | escape }}"
+          data-title="{{ item_title | escape }}"
+          data-summary="{{ kicker | strip_html | truncate: 145 | escape }}"
+          data-profile="{{ profile_label | escape }}"
+          data-quick-peek-action="{{ quick_peek_action | escape }}"
+          data-thumb="{% if media.media_type == 'image' %}{{ media | image_url: width: 550 }}{% elsif media.preview_image != blank %}{{ media.preview_image | image_url: width: 550 }}{% endif %}"
+          data-farm-date="{{ farm_date | date: '%s' }}"
+          aria-label="{{ accessibility | escape }}"
+        >
+          <div class="zs-viewfinder__media">
+            {%- if destination_url != blank and is_regular_page == false -%}
+              <button type="button" class="zs-farm-modal__source-trigger" data-zs-source-trigger aria-label="Open source card for {{ item_title | escape }}" title="Open source card"><svg viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" focusable="false"><path d="M21.5 13 L15.5 19 L21.5 25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            {%- endif -%}
+  <div class="zs-farm-modal__identity" aria-label="ZinniaSeeds.com Farm Feed">
+    <span class="zs-farm-modal__identity-avatar" aria-hidden="true">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 120 | image_tag: loading: 'eager', alt: '', width: 40, height: 40 }}
+      {%- else -%}
+        <span class="zs-farm-modal__identity-fallback">✿</span>
+      {%- endif -%}
+    </span>
+    <span class="zs-farm-modal__identity-copy"><strong>ZinniaSeeds.com</strong><span>Farm Feed</span></span>
+  </div>
+
+            {%- if media != blank -%}
+              {%- case media.media_type -%}
+                {%- when 'video' -%}
+                  {%- if media.preview_image != blank -%}
+                    <div class="zs-viewfinder__video-ambient" aria-hidden="true" style="background-image:url('{{ media.preview_image | image_url: width: 1000 }}')"></div>
+                  {%- endif -%}
+                  {{ media | video_tag: autoplay: false, loop: section.settings.loop_video, muted: true, controls: false, playsinline: true, preload: 'none', image_size: '1500x', class: 'zs-viewfinder__video', aria_label: accessibility }}
+
+                {%- when 'image' -%}
+                  {{ media | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750,1100,1500,2000,2400', sizes: '100vw', class: 'zs-viewfinder__image', alt: accessibility }}
+                {%- else -%}
+                  {%- if media.preview_image != blank -%}
+                    {{ media.preview_image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750,1100,1500,2000,2400', sizes: '100vw', class: 'zs-viewfinder__image', alt: accessibility }}
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'zs-viewfinder__image placeholder-svg' }}
+            {%- endif -%}
+          <div class="zs-viewfinder__viewer-controls">
+            {%- if media.media_type == 'video' and section.settings.show_sound_control -%}
+              <button class="zs-viewfinder__control zs-viewfinder__sound" type="button" data-zsv-sound aria-label="Sound off. Turn sound on" aria-pressed="false" title="Sound off">
+                <svg class="zsv-icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+                <svg class="zsv-icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+              </button>
+            {%- endif -%}
+            {%- if section.settings.show_focus_control -%}
+              <button class="zs-viewfinder__control" type="button" data-zsv-focus aria-label="Expand Viewfinder">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+              </button>
+            {%- endif -%}
+          </div>
+
+          </div>
+
+          <div class="zs-viewfinder__editorial" data-zsv-editorial>
+            {%- if media.media_type == 'video' -%}
+              <div class="zs-viewfinder__scrub" data-zsv-scrub>
+                <input class="zs-viewfinder__scrub-range" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video" disabled data-zsv-scrub-range>
+              </div>
+            {%- endif -%}
+            <div class="zs-viewfinder__editorial-copy">
+              <div class="zs-viewfinder__profile zs-viewfinder__profile--{{ profile_type }}" aria-label="{{ profile_label | escape }}">
+                <span class="zs-viewfinder__profile-avatar" aria-hidden="true">
+                  {%- case profile_type -%}
+                    {%- when 'news' -%}
+                      <svg viewBox="0 0 24 24"><path d="M12 6.5C9.4 4.9 6.5 4.3 3 5v14c3.5-.7 6.4-.1 9 1.5 2.6-1.6 5.5-2.2 9-1.5V5c-3.5-.7-6.4-.1-9 1.5Z"/><path d="M12 6.5v14"/></svg>
+                    {%- when 'shop' -%}
+                      <svg viewBox="0 0 24 24"><path d="M6.5 8.5h11l1 12h-13l1-12Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+                    {%- when 'breeding' -%}
+                      <svg viewBox="0 0 24 24"><path d="M12 21V11M12 15c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 11c0-4 3-7 8-7 0 5-3 8-8 8"/></svg>
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 16C6 16 4 12 4 8c5 0 8 2 8 8ZM12 12c0-5 3-8 8-8 0 5-3 8-8 8"/></svg>
+                  {%- endcase -%}
+                </span>
+                <span class="zs-viewfinder__profile-name">{{ profile_label }}</span>
+              </div>
+              {%- if section.settings.show_kicker and kicker != blank -%}
+                <div class="zs-viewfinder__kicker-wrap" data-zsv-kicker-wrap>
+                  <p class="zs-viewfinder__kicker" data-zsv-kicker>{{ kicker | escape }}</p>
+                  <button class="zs-viewfinder__more" type="button" data-zsv-more hidden aria-expanded="false">More</button>
+                </div>
+              {%- endif -%}
+              {%- if farm_date != blank -%}
+                <time class="zs-viewfinder__date" datetime="{{ farm_date | date: '%Y-%m-%dT%H:%M:%S%z' }}" data-zsv-date data-timestamp="{{ farm_date | date: '%s' }}">{{ farm_date | date: '%b %e, %Y' }}</time>
+              {%- endif -%}
+            </div>
+            <div class="zs-viewfinder__actions">
+              {%- if destination_url != blank -%}
+              <a class="zs-viewfinder__go" {% unless is_regular_page %}data-zsv-destination data-zsv-destination-type="{{ destination_type | escape }}"{% endunless %} href="{{ destination_url | escape }}" aria-label="Visit {{ destination_type | default: 'destination' | escape }} for {{ item_title | escape }}" title="Visit destination"><span>Visit</span></a>
+              {%- endif -%}
+              <div class="zs-viewfinder__action-icons">
+                <button class="zs-viewfinder__action zs-viewfinder__save" type="button" data-zsv-save aria-pressed="false" aria-label="Save {{ item_title | escape }}" title="Save for later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5V3.5Z"/></svg></button>
+                <button class="zs-viewfinder__action zs-viewfinder__like" type="button" data-zsv-like aria-pressed="false" aria-label="Like {{ item_title | escape }}" title="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span data-zsv-like-count hidden></span></button>
+                {%- if section.settings.show_share -%}
+                <button class="zs-viewfinder__action" type="button" data-zsv-share aria-label="Share {{ item_title | escape }}" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg><span data-zsv-share-count hidden></span></button>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if section.settings.show_end_card -%}
+      <article class="zs-viewfinder__end-card" data-zsv-end aria-label="End of Farm Feed">
+        <button type="button" class="zsv-end__menu-trigger" data-zsv-end-menu-open aria-label="Open Farm Feed navigation">← Swipe left for menu</button>
+        <div class="zsv-end__panel" aria-hidden="true"><button type="button" data-zsv-end-menu-close class="zsv-end__back">← Back to the garden</button><h3>Explore the Farm Feed</h3><button type="button" data-zsv-end-newest>Back to newest posts <span aria-hidden="true">→</span></button></div>
+        <div class="zs-viewfinder__end-content">
+          <div class="zsv-zinny-autumn-frame"><div class="zsv-zinny-circle zsv-zinny-circle--end" aria-label="Zinny the bee"><video muted loop playsinline preload="none" aria-label="Zinny the bee waving goodbye"><source src="https://cdn.shopify.com/videos/c/vp/a5e7c0a4c84b41158dfbebd864e15cfa/a5e7c0a4c84b41158dfbebd864e15cfa.SD-480p-0.9Mbps-101338082.mp4" type="video/mp4"></video></div></div>
+          <h2 class="zs-viewfinder__end-title">{{ section.settings.end_heading | escape }}</h2>
+          {%- if section.settings.end_message != blank -%}
+            <div class="zs-viewfinder__end-message">{{ section.settings.end_message | escape | newline_to_br }}</div>
+          {%- endif -%}
+          {%- if section.settings.end_link != blank and section.settings.end_link_label != blank -%}
+            <a class="zs-viewfinder__end-link" href="{{ section.settings.end_link }}">{{ section.settings.end_link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.show_focus_control -%}
+    <button class="zs-viewfinder__control zs-viewfinder__focus-close" type="button" data-zsv-focus-close aria-label="Close focused Viewfinder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  {%- endif -%}
+
+<script>
+(function(){
+ const root=document.getElementById('ZS-Viewfinder-{{ section.id }}');if(!root)return;
+ const circle=root.querySelector('.zsv-welcome__host .zsv-zinny-circle');if(!circle)return;
+ const modal=root.closest('[data-zs-farm-modal]');
+ const welcome=circle.closest('[data-zsv-welcome]');
+ let messageTimer=null;
+ function clearMessageTimer(){if(messageTimer!==null){clearTimeout(messageTimer);messageTimer=null}}
+ function reveal(){clearMessageTimer();welcome?.classList.remove('is-speaking');messageTimer=setTimeout(()=>{welcome?.classList.add('is-speaking');messageTimer=null},550)}
+ if(modal){const observer=new MutationObserver(()=>{if(modal.open)reveal();else{clearMessageTimer();welcome?.classList.remove('is-speaking')}});observer.observe(modal,{attributes:true,attributeFilter:['open']});if(modal.open)reveal()}
+ else{const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){reveal();observer.disconnect()}},{threshold:.3});observer.observe(circle)}
+})();
+</script>
+</section>
+
+{% stylesheet %}
+.zs-farm-modal__preview-actions.zs-quick-peek-shop{display:flex;gap:10px;flex-wrap:wrap}
+.zs-farm-modal__preview-actions.zs-quick-peek-shop button{flex:1 1 125px;min-height:44px;border-radius:9px;font-weight:600}
+.zs-farm-modal__preview-actions .zs-quick-peek-add{background:#7D5867;color:#fff;border:1px solid #7D5867}
+.zs-farm-modal__preview-actions .zs-quick-peek-add:disabled,.zs-farm-modal__preview-actions .zs-quick-peek-add:disabled:hover{background:#7D5867!important;background-color:#7D5867!important;color:#fff!important;border-color:#7D5867!important;opacity:1!important;box-shadow:none}
+.zs-farm-modal__preview-actions .zs-quick-peek-explore{background:#fff;color:#7D5867;border:1px solid #7D5867}
+
+/* Landscape video ambience: blurred poster colors fill letterboxing; video itself is never cropped. */
+.zs-viewfinder__media:has(.zs-viewfinder__video-ambient){background:#111}
+.zs-viewfinder__video-ambient{position:absolute;inset:-24px;z-index:0;background-position:center;background-size:cover;filter:blur(35px) brightness(.68);pointer-events:none}
+.zs-viewfinder__media:has(.zs-viewfinder__video-ambient) > .zs-viewfinder__video{position:relative;z-index:1;object-fit:cover}.zs-viewfinder__media:has(.zs-viewfinder__video-ambient.is-landscape) > .zs-viewfinder__video{object-fit:contain}.zs-viewfinder__video-ambient{display:none}.zs-viewfinder__video-ambient.is-landscape{display:block}
+/* Keep media controls anchored to the image, even when long captions expand. */
+.zs-viewfinder__media > .zs-viewfinder__destination{position:absolute;z-index:4;left:var(--zsv-inset);right:auto;top:auto;bottom:var(--zsv-inset);width:42px;height:42px}
+.zs-viewfinder__media > .zs-viewfinder__viewer-controls{position:absolute;z-index:4;right:var(--zsv-inset);left:auto;top:auto;bottom:var(--zsv-inset);width:auto;height:auto;display:flex;flex-direction:column}
+/* Video-only seek bar. The 24px hit area keeps the visible line discreet. */
+.zs-viewfinder__scrub{position:absolute;z-index:3;left:12px;right:12px;bottom:5px;height:24px;display:flex;align-items:center;touch-action:none}
+.zs-viewfinder__editorial > .zs-viewfinder__scrub{position:absolute;z-index:5;left:12px;right:12px;top:-12px;bottom:auto;width:auto;height:24px;min-height:0;display:flex;align-items:center;touch-action:none}
+.zs-viewfinder__scrub-range{display:block;width:100%;height:24px;margin:0;padding:0;border:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none;--zsv-progress:0%}
+.zs-viewfinder__scrub-range::-webkit-slider-runnable-track{height:3px;border-radius:10px;background:linear-gradient(to right,#fff 0%,#fff var(--zsv-progress),rgba(255,255,255,.45) var(--zsv-progress),rgba(255,255,255,.45) 100%)}
+.zs-viewfinder__scrub-range::-moz-range-track{height:3px;border-radius:10px;background:rgba(255,255,255,.45)}
+.zs-viewfinder__scrub-range::-moz-range-progress{height:3px;border-radius:10px;background:#fff}
+.zs-viewfinder__scrub-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;margin-top:-3.5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.zs-viewfinder__scrub-range::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#fff}
+.zs-viewfinder__scrub-range:disabled{opacity:.35;cursor:default}
+.zs-viewfinder__scrub-range:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Draft experiment: teal caterpillar centered on the actual seek thumb. */
+.zs-viewfinder__caterpillar{position:absolute;z-index:2;left:16.2px;top:50%;width:32.4px;height:21.6px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.zs-viewfinder__caterpillar svg{display:block;width:100%;height:100%;overflow:visible}
+.zs-viewfinder__caterpillar .zsv-caterpillar-body{transform-origin:center center;transform-box:fill-box}
+.zs-viewfinder__scrub.is-crawling .zsv-caterpillar-legs{animation:zsv-caterpillar-legs 2.8s ease-in-out infinite;transform-origin:center top;transform-box:fill-box}
+.zs-viewfinder__scrub.is-reverse .zs-viewfinder__caterpillar svg{transform:scaleX(-1)}
+.zs-viewfinder__scrub-range::-webkit-slider-thumb{width:32.4px;height:21.6px;margin-top:-9.3px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.zs-viewfinder__scrub-range::-moz-range-thumb{width:32.4px;height:21.6px;border:0;border-radius:0;background:transparent;box-shadow:none}
+/* Keep the body still: only a tiny leg wiggle while the playhead glides. */
+@keyframes zsv-caterpillar-legs{
+  0%,100%{transform:translateY(0) skewX(0deg)}
+  35%{transform:translateY(.35px) skewX(2deg)}
+  65%{transform:translateY(-.25px) skewX(-1.5deg)}
+}
+@media(prefers-reduced-motion:reduce){.zs-viewfinder__scrub.is-crawling .zsv-caterpillar-legs{animation:none}}
+
+.zs-viewfinder{position:relative;z-index:0;width:100%;background:var(--zsv-bg,#111);overflow:hidden}.zs-viewfinder__track{position:relative;z-index:0;width:100%;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}.zs-viewfinder__track::-webkit-scrollbar{display:none}.zs-viewfinder--below-header .zs-viewfinder__track{height:calc(100svh - var(--header-height,0px))}.zs-viewfinder--below-header .zs-viewfinder__media{height:calc(100svh - var(--header-height,0px) - 98px);min-height:calc(100svh - var(--header-height,0px) - 98px)}.zs-viewfinder--viewport .zs-viewfinder__track{height:100svh}.zs-viewfinder--viewport .zs-viewfinder__media{height:calc(100svh - 98px);min-height:calc(100svh - 98px)}.zs-viewfinder--portrait .zs-viewfinder__track{height:min(100svh,calc(100vw * 16 / 9))}.zs-viewfinder--natural .zs-viewfinder__track{height:min(85svh,900px)}.zs-viewfinder__item{position:relative;width:100%;min-height:100%;overflow:visible;background:var(--zsv-bg,#111)}.zs-viewfinder__media{position:relative;width:100%;height:100%;min-height:100%;overflow:hidden;background:var(--zsv-bg,#111)}.zs-viewfinder__media>*,.zs-viewfinder__image,.zs-viewfinder__video{display:block;width:100%;height:100%}.zs-viewfinder__image,.zs-viewfinder__video{object-fit:cover}.zs-viewfinder__video{cursor:pointer}.zs-viewfinder__control{display:flex;width:42px;height:42px;align-items:center;justify-content:center;border:0;border-radius:999px;background:rgba(20,20,20,.42);color:#fff;box-shadow:0 1px 8px rgba(0,0,0,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;text-decoration:none;transition:background .18s ease,transform .18s ease,opacity .12s linear}.zs-viewfinder__control:hover{background:rgba(20,20,20,.62);transform:scale(1.03)}.zs-viewfinder__control:focus-visible,.zs-viewfinder__action:focus-visible,.zs-viewfinder__more:focus-visible{outline:2px solid currentColor;outline-offset:2px}.zs-viewfinder__control svg,.zs-viewfinder__action svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.zs-viewfinder__sound .zsv-icon-sound-on{display:none}.zs-viewfinder__sound[aria-pressed="true"] .zsv-icon-sound-off{display:none}.zs-viewfinder__sound[aria-pressed="true"] .zsv-icon-sound-on{display:block}.zs-viewfinder__destination{position:absolute;z-index:2;left:var(--zsv-inset);bottom:calc(var(--zsv-editorial-height,98px) + var(--zsv-inset));opacity:1}.zs-viewfinder__viewer-controls{position:absolute;z-index:2;right:var(--zsv-inset);bottom:calc(var(--zsv-editorial-height,98px) + var(--zsv-inset));display:flex;flex-direction:column;gap:10px}.zs-viewfinder__editorial{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:end;min-height:98px;padding:9px var(--zsv-inset) 9px;background:#fff;color:#3F2C34;border-bottom:1px solid rgba(0,0,0,.08)}.zs-viewfinder__editorial-copy{min-width:0;align-self:start;padding-right:76px}.zs-viewfinder__kicker-wrap{position:relative}.zs-viewfinder__kicker{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0;font-family:var(--font-body-family);font-size:1.45rem;line-height:1.35;font-weight:400;color:#4F3741}.zs-viewfinder__kicker-wrap.is-expanded .zs-viewfinder__kicker{display:block;overflow:visible}.zs-viewfinder__more{margin:4px 0 0;padding:0;border:0;background:transparent;color:#555;font:inherit;font-size:1.25rem;text-decoration:underline;cursor:pointer}.zs-viewfinder__date{display:block;margin-top:5px;color:rgba(63,44,52,.85);font-size:1.2rem;line-height:1.2;font-weight:400}.zs-viewfinder__actions{position:absolute;top:16px;right:12px;z-index:2;display:flex;align-items:center;justify-content:center}.zs-viewfinder__action,.zs-viewfinder__action-placeholder{width:28px;height:28px;flex:0 0 28px}.zs-viewfinder__action{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:transparent;color:#3F2C34;cursor:pointer}.zs-viewfinder__action[data-zsv-share]{color:#65565D}.zs-viewfinder__action:hover{background:transparent;opacity:.65}.zs-viewfinder__action svg{width:23px;height:23px}.zs-viewfinder__action-placeholder{display:none}.zs-viewfinder__actions{gap:4px}.zs-viewfinder__save{color:#65565D}.zs-viewfinder__save[aria-pressed="true"] svg{fill:currentColor}.zs-viewfinder__save[aria-pressed="true"]{color:#65565D}.zs-viewfinder__empty{display:grid;place-items:center;min-height:420px;color:#fff;text-align:center;padding:40px}.zs-viewfinder__empty strong{font-size:2.4rem}.zs-viewfinder__empty p{opacity:.7}.zs-viewfinder__toast{position:absolute;z-index:3;left:50%;bottom:calc(var(--zsv-inset) + 54px);transform:translateX(-50%);padding:8px 12px;border-radius:999px;background:rgba(20,20,20,.72);color:#fff;font-size:1.3rem;pointer-events:none;animation:zsv-toast 1.7s ease both}.zs-viewfinder__focus-close{display:none;position:fixed;z-index:10002;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}.zs-viewfinder.is-focused{position:absolute;z-index:9999;left:0;right:0;top:var(--zsv-focus-top,0px);min-height:100dvh;background:#000;overflow:visible}.zs-viewfinder.is-focused .zs-viewfinder__track{position:sticky;top:0;height:100dvh!important;max-width:480px;margin:0 auto;overflow-y:auto}.zs-viewfinder.is-focused .zs-viewfinder__media{height:calc(100dvh - 98px)!important;min-height:calc(100dvh - 98px)!important}.zs-viewfinder.is-focused .zs-viewfinder__focus-close{display:flex}.zs-viewfinder.is-focused [data-zsv-focus]{display:none}body.zsv-focus-open{overflow-x:hidden!important}@keyframes zsv-toast{0%{opacity:0;transform:translate(-50%,8px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+/* V4.4: extend the mobile viewing window without altering the footer or desktop layout. */
+@media(max-width:749px){
+  .zs-viewfinder--below-header .zs-viewfinder__track{height:calc(100svh - var(--header-height,0px) + var(--zsv-mobile-extra-height,0px))}
+  .zs-viewfinder--below-header .zs-viewfinder__media{height:calc(100svh - var(--header-height,0px) - 98px + var(--zsv-mobile-extra-height,0px));min-height:calc(100svh - var(--header-height,0px) - 98px + var(--zsv-mobile-extra-height,0px))}
+  .zs-viewfinder--viewport .zs-viewfinder__track{height:calc(100svh + var(--zsv-mobile-extra-height,0px))}
+  .zs-viewfinder--viewport .zs-viewfinder__media{height:calc(100svh - 98px + var(--zsv-mobile-extra-height,0px));min-height:calc(100svh - 98px + var(--zsv-mobile-extra-height,0px))}
+}
+@media(max-width:749px){.zs-viewfinder [data-zsv-focus]{display:none!important}.zs-viewfinder__control{width:40px;height:40px}.zs-viewfinder.is-focused .zs-viewfinder__track{max-width:none}}
+@media(min-width:750px){.zs-viewfinder{background:transparent}.zs-viewfinder__track{max-width:480px;margin-inline:auto;background:var(--zsv-bg,#111);cursor:grab;user-select:none}.zs-viewfinder__track.is-dragging{cursor:grabbing;scroll-behavior:auto}.zs-viewfinder.is-focused{background:#000}.zs-viewfinder.is-focused }
+@media(prefers-reduced-motion:reduce){.zs-viewfinder__track{scroll-behavior:auto}.zs-viewfinder__control{transition:none}}
+
+/* V4.5: intentional final feed slide. A real inner scroll boundary, not a fixed footer. */
+.zs-viewfinder__end-card{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:var(--zsv-end-height,100%);min-height:var(--zsv-end-height,100%);padding:var(--zsv-end-padding,32px);background:var(--zsv-end-bg,#f9d9d9);color:var(--zsv-end-text,#523b43);text-align:center;scroll-snap-align:start;overflow:hidden}
+.zs-viewfinder__end-content{width:100%;max-width:430px;margin:auto}
+.zs-viewfinder__end-image{display:block;width:auto;max-width:100%;max-height:min(40vh,300px);object-fit:contain;margin:0 auto 20px}
+.zs-viewfinder__end-flower{display:block;font-size:84px;line-height:1.1;margin-bottom:18px}
+.zs-viewfinder__end-title{margin:0 0 12px;font-size:var(--zsv-end-title-size,30px);line-height:1.15;color:inherit}
+.zs-viewfinder__end-message{font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.zs-viewfinder__end-link{display:inline-block;margin-top:22px;padding:12px 22px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-size:14px}
+.zs-viewfinder__end-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.zs-viewfinder[data-end-stop="hard"] .zs-viewfinder__track{overscroll-behavior-y:none}
+.zs-viewfinder[data-end-stop="soft"] .zs-viewfinder__track{overscroll-behavior-y:contain}
+.zs-viewfinder[data-end-stop="pass"] .zs-viewfinder__track{overscroll-behavior-y:auto}
+
+
+.zs-viewfinder__profile{display:flex;align-items:center;gap:8px;margin:0 0 -2px;min-height:29px;color:#65565D;font-size:1.15rem;line-height:1.2;font-weight:600;letter-spacing:.01em}
+.zs-viewfinder__profile-avatar{display:flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#F4EAD8;color:#827349}
+.zs-viewfinder__profile--news .zs-viewfinder__profile-avatar{background:#E9E5F1;color:#75658B}
+.zs-viewfinder__profile--shop .zs-viewfinder__profile-avatar{background:#F6E2E5;color:#A66B79}
+.zs-viewfinder__profile--breeding .zs-viewfinder__profile-avatar{background:#F2E5E9;color:#9D6581}
+.zs-viewfinder__profile-avatar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.zs-viewfinder__kicker-wrap,.zs-viewfinder__date{margin-left:36px}
+
+/* Editorial actions: Go appears to the left; Save and Share stay anchored to the right. */
+.zs-viewfinder__editorial-copy{padding-right:164px}
+.zs-viewfinder__actions{position:absolute;top:9px;right:12px;width:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px}
+.zs-viewfinder__action-icons{display:flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto}
+/* Optical alignment: nudge only the Share glyph slightly toward Save. */
+.zs-viewfinder__action[data-zsv-share] svg{transform:translateX(-9px)}
+.zs-viewfinder__go{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:0;height:28px;padding:3px 10px;border:0;border-radius:7px;background:#F6E2E5;color:#A66B79;text-decoration:none;font-family:var(--font-body-family);font-size:1.3rem;line-height:1;font-weight:500;letter-spacing:0;white-space:nowrap;cursor:pointer}
+.zs-viewfinder__go span{display:block;line-height:1}
+.zs-viewfinder__go svg{display:block;flex:0 0 15px;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zs-viewfinder__go:hover{background:#EFD4D9;color:#945866}
+.zs-viewfinder__go:focus-visible{outline:2px solid #65565D;outline-offset:3px}
+@media(max-width:380px){.zs-viewfinder__editorial-copy{padding-right:157px}.zs-viewfinder__actions{right:9px;gap:5px}.zs-viewfinder__action-icons{gap:5px}.zs-viewfinder__go{padding-inline:4px}}
+/* Unified editorial color: profile bubbles and Visit share one pink; action symbols share its darker ink. */
+/* Align the feed's Visit pill and all editorial profile avatars with the header Farm Feed button. */
+.zs-viewfinder__go{background:#ffeaf3;color:#7a5866}
+.zs-viewfinder__go:hover{background:#f7dce8;color:#7a5866}
+.zs-viewfinder__profile-avatar,
+.zs-viewfinder__profile--news .zs-viewfinder__profile-avatar,
+.zs-viewfinder__profile--shop .zs-viewfinder__profile-avatar,
+.zs-viewfinder__profile--breeding .zs-viewfinder__profile-avatar{background:#ffeaf3;color:#7a5866}
+
+.zs-viewfinder__profile-avatar,
+.zs-viewfinder__profile--news .zs-viewfinder__profile-avatar,
+.zs-viewfinder__profile--shop .zs-viewfinder__profile-avatar,
+.zs-viewfinder__profile--breeding .zs-viewfinder__profile-avatar{background:#F6E2E5;color:#A66B79}
+.zs-viewfinder__action{color:#3F2C34}
+.zs-viewfinder__action[data-zsv-share]{color:#65565D}
+/* Keep collapsed captions compact: More sits on the final visible text line, not a new row. */
+.zs-viewfinder__kicker-wrap:not(.is-expanded) .zs-viewfinder__more:not([hidden]){position:absolute;right:0;bottom:0;margin:0;line-height:1.35;background:#fff}
+.zs-viewfinder__kicker-wrap:not(.is-expanded):has(.zs-viewfinder__more:not([hidden])) .zs-viewfinder__kicker{padding-right:43px}
+{% endstylesheet %}
+
+<script>
+(function(){
+  function init(root){
+    if(root.dataset.zsvReady)return;root.dataset.zsvReady='1';
+    var track=root.querySelector('[data-zsv-track]');if(!track)return;
+    var items=[].slice.call(root.querySelectorAll('[data-zsv-item]'));if(!items.length)return;
+    root.dataset.desktopSnap='{{ section.settings.desktop_snap }}';
+    var sort=root.dataset.sort;
+    if(sort==='newest'||sort==='oldest'){
+      items.sort(function(a,b){var av=parseInt(a.dataset.farmDate||'0',10),bv=parseInt(b.dataset.farmDate||'0',10);return sort==='newest'?bv-av:av-bv});
+      items.forEach(function(item){track.appendChild(item)});
+      items=[].slice.call(root.querySelectorAll('[data-zsv-item]'));
+    }
+    var endCard=track.querySelector('[data-zsv-end]');if(endCard)track.appendChild(endCard);
+    function sizeEndCard(){if(endCard)root.style.setProperty('--zsv-end-height',track.clientHeight+'px')}
+    sizeEndCard();if(window.ResizeObserver){var endSizeObserver=new ResizeObserver(sizeEndCard);endSizeObserver.observe(track)}else window.addEventListener('resize',sizeEndCard);
+    var soundOn=false,active=null;
+    function canonical(handle){var u=new URL("/pages/farm-feed",location.origin);u.searchParams.set("zs_farm_feed","1");if(handle)u.searchParams.set("zs_farm_item",handle);var preview=new URL(location.href).searchParams.get("preview_theme_id");if(preview)u.searchParams.set("preview_theme_id",preview);return u.href}
+    function setSound(video,button){if(video)video.muted=!soundOn;if(button){button.setAttribute('aria-pressed',soundOn?'true':'false');button.setAttribute('aria-label',soundOn?'Sound on. Turn sound off':'Sound off. Turn sound on');button.setAttribute('title',soundOn?'Sound on':'Sound off')}}
+    function relativeDate(el){
+      var stamp=parseInt(el.dataset.timestamp||'0',10)*1000;if(!stamp)return;
+      var now=new Date(),then=new Date(stamp),diff=Math.max(0,now-then),days=Math.floor(diff/86400000);
+      if(days===0)el.textContent='Today';
+      else if(days===1)el.textContent='Yesterday';
+      else if(days<7)el.textContent=days+' days ago';
+      else if(days<30){var weeks=Math.floor(days/7);el.textContent=weeks+(weeks===1?' week ago':' weeks ago')}
+      else el.textContent=then.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+    }
+    function activate(item){
+      if(!root.closest('dialog')?.open||!item)return;if(active===item){return;}active=item;
+      items.forEach(function(other){var v=other.querySelector('video');if(!v)return;if(other===item){setSound(v,other.querySelector('[data-zsv-sound]'));if('{{ section.settings.autoplay_video }}'==='true'){var p=v.play();if(p&&p.catch)p.catch(function(){v.dataset.zsvPlayBlocked='true'})}}else{v.pause()}});
+      if(root.dataset.updateUrl==='true'){var h=item.dataset.handle;if(h&&location.hash.slice(1)!==h)history.replaceState(history.state,'','#'+encodeURIComponent(h))}
+    }
+    document.addEventListener('visibilitychange',function(){if(document.hidden){items.forEach(function(i){var v=i.querySelector('video');if(v)v.pause()})}else if(active&&root.closest('dialog')?.open){var v=active.querySelector('video');if(v&&'{{ section.settings.autoplay_video }}'==='true'){v.muted=!soundOn;var attempt=v.play();if(attempt&&attempt.catch)attempt.catch(function(){})}}});
+    var desktopMq=window.matchMedia('(min-width: 750px)');
+    /* Desktop drag arbitration: horizontal gestures belong to the modal preview;
+       vertical gestures scroll the feed. Never capture horizontal mouse motion. */
+    var drag=null,suppressClick=false;
+    track.addEventListener('pointerdown',function(e){
+      if(!desktopMq.matches||e.pointerType!=='mouse'||e.button!==0||
+         e.target.closest('a,button,input,textarea,select,[data-zsv-scrub],[data-zsv-welcome],[data-zsv-end]'))return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:track.scrollTop,axis:null};
+    });
+    track.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.axis){
+        if(Math.hypot(dx,dy)<7)return;
+        drag.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y';
+        if(drag.axis==='x')return;
+        track.classList.add('is-dragging');
+      }
+      if(drag.axis!=='y')return;
+      track.scrollTop=drag.scroll-dy;
+      suppressClick=true;
+    });
+    function endDrag(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      if(drag.axis==='y')suppressClick=true;
+      drag=null;track.classList.remove('is-dragging');
+    }
+    track.addEventListener('pointerup',endDrag);
+    track.addEventListener('pointercancel',endDrag);
+    track.addEventListener('click',function(e){
+      if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}
+    },true);
+    var observer=new IntersectionObserver(function(entries){var best=null;entries.forEach(function(entry){if(entry.isIntersecting&&(!best||entry.intersectionRatio>best.intersectionRatio))best=entry});if(best&&best.intersectionRatio>=.55)activate(best.target)},{root:track,threshold:[.25,.55,.75,.9]});items.forEach(function(item){observer.observe(item)});
+    if(endCard){var endObserver=new IntersectionObserver(function(entries){if(entries[0].isIntersecting&&entries[0].intersectionRatio>=.55){active=null;items.forEach(function(item){var v=item.querySelector('video');if(v)v.pause()})}},{root:track,threshold:[.55]});endObserver.observe(endCard)}
+    items.forEach(function(item){
+      var date=item.querySelector('[data-zsv-date]');if(date)relativeDate(date);
+      var wrap=item.querySelector('[data-zsv-kicker-wrap]'),more=item.querySelector('[data-zsv-more]');
+      if(wrap&&more){var kicker=wrap.querySelector('[data-zsv-kicker]');requestAnimationFrame(function(){if(kicker&&kicker.scrollHeight>kicker.clientHeight+2)more.hidden=false});more.addEventListener('click',function(){var open=wrap.classList.toggle('is-expanded');more.textContent=open?'Less':'More';more.setAttribute('aria-expanded',open?'true':'false')})}
+      var video=item.querySelector('video');if(video){video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a,button'))return;if(video.paused){video.play().catch(function(){})}else video.pause()})}
+      if(video){
+        var ambient=item.querySelector('.zs-viewfinder__video-ambient');
+        if(ambient){
+          function updateVideoOrientation(){
+            ambient.classList.toggle('is-landscape',video.videoWidth>video.videoHeight&&video.videoHeight>0);
+          }
+          video.addEventListener('loadedmetadata',updateVideoOrientation);
+          video.addEventListener('resize',updateVideoOrientation);
+          updateVideoOrientation();
+        }
+      }
+      var seek=item.querySelector('[data-zsv-scrub-range]');
+      if(video&&seek){
+        var seeking=false;
+        var scrub=seek.closest('[data-zsv-scrub]');
+        var glideFrame=null;
+        function glideTick(){
+          glideFrame=null;
+          if(video.paused||video.ended||seeking)return;
+          showProgress();
+          glideFrame=requestAnimationFrame(glideTick);
+        }
+        function updateCrawl(){
+          if(!scrub)return;
+          var playing=!video.paused&&!video.ended&&!seeking;
+          scrub.classList.toggle('is-crawling',playing);
+          if(!playing&&glideFrame!==null){cancelAnimationFrame(glideFrame);glideFrame=null;}
+          if(playing&&glideFrame===null)glideFrame=requestAnimationFrame(glideTick);
+        }
+        video.addEventListener('play',updateCrawl);
+        video.addEventListener('pause',updateCrawl);
+        video.addEventListener('ended',updateCrawl);
+        function durationReady(){return Number.isFinite(video.duration)&&video.duration>0;}
+        function showProgress(){
+          if(!durationReady()){seek.disabled=true;return;}
+          seek.disabled=false;
+          if(!seeking){
+            var value=Math.max(0,Math.min(1,video.currentTime/video.duration))*1000;
+            seek.value=String(value);
+            seek.style.setProperty('--zsv-progress',(value/10)+'%');
+          }
+        }
+        function seekToValue(){
+          if(!durationReady())return;
+          var target=(Number(seek.value)/1000)*video.duration;
+          if(Number.isFinite(target))video.currentTime=target;
+          seek.style.setProperty('--zsv-progress',(Number(seek.value)/10)+'%');
+        }
+        seek.addEventListener('pointerdown',function(e){seeking=true;updateCrawl();e.stopPropagation();});
+        seek.addEventListener('pointerup',function(e){seekToValue();seeking=false;updateCrawl();e.stopPropagation();});
+        seek.addEventListener('pointercancel',function(){seeking=false;showProgress();updateCrawl();});
+        seek.addEventListener('input',function(){seekToValue();});
+        seek.addEventListener('change',function(){seekToValue();seeking=false;updateCrawl();});
+        ['loadedmetadata','durationchange','timeupdate','seeked','ended'].forEach(function(name){video.addEventListener(name,showProgress);});
+        showProgress();
+        window.addEventListener('resize',function(){});
+      }
+      var sound=item.querySelector('[data-zsv-sound]');if(sound)sound.addEventListener('click',function(){soundOn=!soundOn;items.forEach(function(i){setSound(i.querySelector('video'),i.querySelector('[data-zsv-sound]'))})});
+      var share=item.querySelector('[data-zsv-share]');if(share)share.addEventListener('click',async function(){
+        var url=canonical(item.dataset.handle),title='From the Farm 🌸';
+        // Send one linked message. File attachments split into separate iMessage bubbles and can hide the URL.
+        var message='Thought you might like this!';
+        try{
+          if(navigator.share){await navigator.share({text:message+' '+url})}
+          else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message+' '+url);toast(item,'Post link copied')}
+          else if(await copyLink(url)){toast(item,'Link copied')}
+          else toast(item,'Share unavailable');
+        }catch(e){if(e&&e.name!=='AbortError'){if(await copyLink(url))toast(item,'Link copied');else toast(item,'Share unavailable')}}
+      });
+      var save=item.querySelector('[data-zsv-save]');
+      if(save){
+        var storageKey='zsFarmFeedSavesV1',handle=item.dataset.handle;
+        function readSaves(){try{var v=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+        function updateSave(){var on=readSaves().some(function(x){return x.handle===handle});save.setAttribute('aria-pressed',on?'true':'false');save.setAttribute('aria-label',(on?'Remove saved ':'Save ')+(item.dataset.title||'post'));save.title=on?'Remove from saved':'Save for later'}
+        updateSave();
+        save.addEventListener('click',function(){
+          var records=readSaves(),idx=records.findIndex(function(x){return x.handle===handle});
+          if(idx>=0){records.splice(idx,1)}else{
+            records.unshift({handle:handle,title:item.dataset.title||'Farm Feed post',summary:item.dataset.summary||'',profile:item.dataset.profile||'From the Farm',thumb:item.dataset.thumb||'',url:canonical(handle),savedAt:Date.now()});
+          }
+          try{localStorage.setItem(storageKey,JSON.stringify(records));updateSave();toast(item,idx>=0?'Removed from saved':'Saved from the Farm')}catch(e){toast(item,'Unable to save on this browser')}
+        });
+        window.addEventListener('storage',updateSave);
+      }
+      var focus=item.querySelector('[data-zsv-focus]');if(focus)focus.addEventListener('click',function(){enterFocus(item)});
+    });
+    async function copyLink(url){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);return true}}catch(e){}try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}}
+    function enterFocus(item){if(!window.matchMedia('(min-width: 750px)').matches||root.classList.contains('is-focused'))return;root._zsvPageY=window.scrollY;root.style.setProperty('--zsv-focus-top',window.scrollY+'px');root.classList.add('is-focused');document.body.classList.add('zsv-focus-open');requestAnimationFrame(function(){window.scrollTo(0,root._zsvPageY);activate(item);track.focus({preventScroll:true})})}
+    function exitFocus(){if(!root.classList.contains('is-focused'))return;root.classList.remove('is-focused');document.body.classList.remove('zsv-focus-open');root.style.removeProperty('--zsv-focus-top');var y=root._zsvPageY;if(typeof y==='number')requestAnimationFrame(function(){window.scrollTo(0,y)})}
+    var close=root.querySelector('[data-zsv-focus-close]');if(close)close.addEventListener('click',exitFocus);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-focused'))exitFocus()});
+    function toast(item,msg){var old=item.querySelector('.zs-viewfinder__toast');if(old)old.remove();var el=document.createElement('span');el.className='zs-viewfinder__toast';el.textContent=msg;item.appendChild(el);setTimeout(function(){el.remove()},1800)}
+    track.addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='PageDown'&&e.key!=='PageUp')return;e.preventDefault();var idx=Math.max(0,items.indexOf(active));idx+=(e.key==='ArrowDown'||e.key==='PageDown')?1:-1;idx=Math.max(0,Math.min(items.length-1+(endCard?1:0),idx));(idx===items.length?endCard:items[idx]).scrollIntoView({behavior:'smooth',block:'start'})});
+    if(root.dataset.deepLink==='true'&&location.hash){var wanted=decodeURIComponent(location.hash.slice(1));var target=items.find(function(i){return i.dataset.handle===wanted});if(target)requestAnimationFrame(function(){target.scrollIntoView({block:'start'});activate(target)})}
+    else activate(items[0]);
+  }
+  document.querySelectorAll('[data-zs-viewfinder]').forEach(init);
+  document.addEventListener('shopify:section:load',function(e){e.target.querySelectorAll('[data-zs-viewfinder]').forEach(init)});
+})();
+</script>
+
+<style>
+/* ZS inchworm: fold in the center, lift, then extend. Pose is tied to video position. */
+.zs-viewfinder__caterpillar{--zsv-fold:0}
+.zs-viewfinder__caterpillar .zsv-caterpillar-body{
+  transform-origin:50% 85%;
+  transform-box:fill-box;
+  transform:translateY(calc(-3.6px * var(--zsv-fold))) scaleX(calc(1 - .23 * var(--zsv-fold))) scaleY(calc(1 + .13 * var(--zsv-fold)));
+}
+.zs-viewfinder__scrub.is-crawling .zsv-caterpillar-legs{animation:none}
+.zs-viewfinder__caterpillar .zsv-caterpillar-legs{
+  transform-origin:center top;transform-box:fill-box;
+  transform:translateY(calc(-1.2px * var(--zsv-fold))) scaleX(calc(1 - .12 * var(--zsv-fold)));
+}
+
+/* Enlarged original scrubber caterpillar: end-of-feed cameo. */
+.zs-viewfinder__end-card{position:relative;isolation:isolate}
+.zs-viewfinder__end-crawler{position:absolute;z-index:1;left:0;bottom:clamp(18px,9%,100px);width:clamp(175px,58vw,290px);pointer-events:none;will-change:transform;animation:zsv-end-crawl 19s ease-in-out infinite}
+.zs-viewfinder__end-crawler svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 3px rgba(69,82,76,.13))}
+.zs-viewfinder__end-crawler .zsv-caterpillar-legs{transform-origin:center;animation:zsv-end-legs 2s ease-in-out infinite}
+.zs-viewfinder__end-crawler .zsv-caterpillar-body{transform-origin:50% 75%;transform-box:fill-box;animation:zsv-end-inch 2s ease-in-out infinite}
+.zs-viewfinder__end-front-eyes{opacity:0;transform-origin:47px 15px}
+.zs-viewfinder__end-crawler .zs-viewfinder__end-front-eyes{animation:zsv-end-front 19s linear infinite}
+.zs-viewfinder__end-crawler .zs-viewfinder__end-side-eye{animation:zsv-end-side 19s linear infinite}
+.zs-viewfinder__end-content{position:relative;z-index:2}
+@keyframes zsv-end-crawl{0%{transform:translateX(-110%)}32%{transform:translateX(calc(50vw - 50%))}35%,53%{transform:translateX(calc(50vw - 50%))}88%,100%{transform:translateX(calc(100vw + 10%))}}
+@keyframes zsv-end-front{0%,34%,54%,100%{opacity:0}38%,50%{opacity:1}}
+@keyframes zsv-end-side{0%,34%,54%,100%{opacity:1}38%,50%{opacity:0}}
+@keyframes zsv-end-inch{0%,100%{transform:translateY(0) scaleX(1) scaleY(1)}20%{transform:translateY(-1px) scaleX(.94) scaleY(1.08)}45%{transform:translateY(-3px) scaleX(.77) scaleY(1.27)}65%{transform:translateY(-1.5px) scaleX(.88) scaleY(1.13)}85%{transform:translateY(0) scaleX(1.04) scaleY(.98)}}
+@keyframes zsv-end-legs{0%,100%{transform:translateY(0) skewX(0deg)}25%{transform:translateY(-.7px) skewX(-4deg)}45%{transform:translateY(-1.4px) skewX(5deg)}70%{transform:translateY(.5px) skewX(-3deg)}85%{transform:translateY(0) skewX(0deg)}}
+@media(min-width:750px){.zs-viewfinder__end-crawler{width:290px;bottom:8%}}
+@media(prefers-reduced-motion:reduce){.zs-viewfinder__end-crawler,.zs-viewfinder__end-crawler .zsv-caterpillar-legs,.zs-viewfinder__end-crawler .zsv-caterpillar-body,.zs-viewfinder__end-crawler .zs-viewfinder__end-front-eyes,.zs-viewfinder__end-crawler .zs-viewfinder__end-side-eye{animation:none!important}.zs-viewfinder__end-crawler{left:50%;transform:translateX(-50%)}.zs-viewfinder__end-front-eyes{opacity:0}}
+
+/* Interactive caterpillar: animate body only while travelling. */
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler{animation:none;left:0;bottom:clamp(65px,14%,140px);transition:none;z-index:3}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler svg{transition:transform .22s ease}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler:not(.is-moving) .zsv-caterpillar-body,.zs-viewfinder__end-card .zs-viewfinder__end-crawler:not(.is-moving) .zsv-caterpillar-legs{animation:none;transform:none}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler:not(.is-looking) .zs-viewfinder__end-front-eyes{animation:none;opacity:0}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler:not(.is-looking) .zs-viewfinder__end-side-eye{animation:none;opacity:1}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-looking .zs-viewfinder__end-front-eyes{animation:none;opacity:1}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-looking .zs-viewfinder__end-side-eye{animation:none;opacity:0}
+.zs-viewfinder__crawler-controls{position:absolute;z-index:5;left:50%;bottom:clamp(12px,5%,45px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(76%,330px);color:inherit;opacity:.9;touch-action:pan-y}
+.zs-viewfinder__crawler-controls input{width:100%;min-width:0;accent-color:#5baea5;cursor:grab;touch-action:none}
+.zs-viewfinder__crawler-controls input:active{cursor:grabbing}
+.zs-viewfinder__crawler-controls span{font-size:24px;line-height:1}
+@media(prefers-reduced-motion:reduce){.zs-viewfinder__end-card .zs-viewfinder__end-crawler{animation:none!important}}
+
+/* Caterpillar itself is the control: tap for a greeting, drag to inch. */
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler{left:0;bottom:clamp(24px,9%,100px);cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:8px;animation:none!important}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler:active{cursor:grabbing}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler:focus-visible{outline:2px solid #559e98;border-radius:30px}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-greeting svg{animation:zsv-end-hello .9s ease-in-out both}
+.zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-greeting .zsv-caterpillar-body,.zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-greeting .zsv-caterpillar-legs{animation:none}
+@keyframes zsv-end-hello{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -10px;rotate:-7deg}55%{translate:0 -4px;rotate:6deg}75%{translate:0 -8px;rotate:-3deg}}
+@media(prefers-reduced-motion:reduce){.zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-greeting svg{animation:none}}
+
+/* Natural, intermittent blink and restrained idle motion for the welcome caterpillar. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar .zsv-caterpillar-eyelids ellipse{animation:zsv-natural-blink 8.7s infinite;transform-box:fill-box;transform-origin:center}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar .zsv-caterpillar-head{transform-origin:132px 55px;animation:zsv-natural-head 7.8s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar .zsv-caterpillar-body{transform-origin:center;animation:zsv-natural-breathe 5.2s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-head{animation:zsv-natural-hello .65s ease-in-out}
+@keyframes zsv-natural-blink{0%,18%,19.5%,20.5%,57%,58.5%,59.4%,100%{ry:0}18.5%,58%{ry:9}}
+@keyframes zsv-natural-head{0%,32%,100%{transform:rotate(0)}42%,49%{transform:rotate(-2.5deg)}56%{transform:rotate(0)}}
+@keyframes zsv-natural-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes zsv-natural-hello{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar .zsv-caterpillar-eyelids ellipse,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar .zsv-caterpillar-head,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar .zsv-caterpillar-body{animation:none!important}}
+
+/* Watercolor character: original artwork stays intact; independent eyelid layer adds life. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar{width:270px;max-width:88%;line-height:0}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-art{display:block;position:relative;width:100%;animation:zsv-watercolor-idle 6.8s ease-in-out infinite;transform-origin:55% 78%}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-art img{display:block;width:100%;height:auto}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-blink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-lids{opacity:0;animation:zsv-watercolor-blink 7.3s steps(1,end) infinite}
+@keyframes zsv-watercolor-blink{0%,20%,22%,23%,60%,62%,63%,100%{opacity:0}21%,61%{opacity:1}}
+@keyframes zsv-watercolor-idle{0%,30%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-2px) rotate(-1deg)}60%{transform:translateY(0) rotate(0)}}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-art{animation:zsv-watercolor-greet .7s ease-in-out}
+@keyframes zsv-watercolor-greet{0%,100%{transform:rotate(0) translateY(0)}28%{transform:rotate(-4deg) translateY(-8px)}65%{transform:rotate(3deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-art,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-lids{animation:none!important}}
+
+/* Three independently moving painted layers: rear, middle, head. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar{width:320px;max-width:92%;line-height:0}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-rig{display:block;position:relative;width:100%;aspect-ratio:1920/819;isolation:isolate}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-part,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-eyes{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-ground{position:absolute;left:8%;right:5%;bottom:7%;height:12%;border-radius:50%;background:rgba(73,53,48,.23);filter:blur(9px);transform:scaleY(.55)}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-rear{transform-origin:30% 70%;animation:zsv-rig-rear 6.3s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-middle{transform-origin:51% 65%;animation:zsv-rig-middle 6.3s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-front{transform-origin:77% 65%;animation:zsv-rig-head 6.3s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-eyes{transform-origin:77% 65%;animation:zsv-rig-head 6.3s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-eye-close{opacity:0;animation:zsv-rig-blink 8.9s steps(1,end) infinite}
+@keyframes zsv-rig-rear{0%,27%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(2px) rotate(-1.3deg)}57%{transform:translateY(0) rotate(0)}}
+@keyframes zsv-rig-middle{0%,27%,100%{transform:translateY(0) rotate(0)}43%{transform:translateY(-2px) rotate(1deg)}61%{transform:translateY(0) rotate(0)}}
+@keyframes zsv-rig-head{0%,30%,100%{transform:translateY(0) rotate(0)}47%{transform:translateY(-3px) rotate(-2deg)}62%{transform:translateY(0) rotate(0)}}
+@keyframes zsv-rig-blink{0%,17%,19%,20%,54%,56%,57%,100%{opacity:0}18%,55%{opacity:1}}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-rear{animation:zsv-rig-tap-rear .75s ease-in-out}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-middle{animation:zsv-rig-tap-middle .75s ease-in-out}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-front,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-eyes{animation:zsv-rig-tap-head .75s ease-in-out}
+@keyframes zsv-rig-tap-rear{0%,100%{transform:rotate(0)}35%{transform:rotate(3deg) translateY(-2px)}}
+@keyframes zsv-rig-tap-middle{0%,100%{transform:rotate(0)}45%{transform:rotate(-4deg) translateY(-5px)}}
+@keyframes zsv-rig-tap-head{0%,100%{transform:rotate(0)}35%{transform:rotate(-7deg) translateY(-10px)}68%{transform:rotate(4deg) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-part,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-eyes,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-eye-close{animation:none!important}}
+
+/* Seam safety: antennae cross layer boundaries in source artwork. Keep painted layers rigidly aligned. */
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-rear,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-middle,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-front,#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-eyes{animation:none!important;transform:none!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-rig{transform-origin:55% 80%;animation:zsv-safe-idle 7.4s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting .zsv-caterpillar-rig{animation:zsv-safe-tap .7s ease-in-out}
+@keyframes zsv-safe-idle{0%,32%,100%{transform:translateY(0)}47%{transform:translateY(-2px)}}
+@keyframes zsv-safe-tap{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-7px) rotate(-2deg)}70%{transform:translateY(-2px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-caterpillar-rig{animation:none!important}}
+
+/* End-card cameo uses exactly the same complete watercolor character as welcome. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler{width:clamp(210px,74vw,365px);line-height:0}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler .zsv-caterpillar-rig{width:100%;display:block;position:relative;aspect-ratio:1920/819;animation:zsv-safe-idle 7.4s ease-in-out infinite;transform-origin:55% 80%}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler .zsv-caterpillar-part,#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler .zsv-caterpillar-eyes{animation:none!important;transform:none!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler.is-greeting .zsv-caterpillar-rig{animation:zsv-safe-tap .7s ease-in-out}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler .zsv-caterpillar-eye-close{animation:zsv-rig-blink 8.9s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler .zsv-caterpillar-rig,#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler .zsv-caterpillar-eye-close{animation:none!important}}
+
+/* Closing caterpillar stays centered and still until tapped; horizontal swipes belong to the menu. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler{left:50%;transform:translateX(-50%)!important;animation:none!important;touch-action:pan-y;cursor:pointer;user-select:none}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler .zsv-caterpillar-rig{animation:none!important;transform:none!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler.is-greeting .zsv-caterpillar-rig{animation:zsv-safe-tap .7s ease-in-out!important}
+
+/* Video scrubber: miniature version of the complete watercolor character. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub .zs-viewfinder__caterpillar{width:46px;height:24px;left:23px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.32))}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub .zsv-caterpillar-rig{display:block;width:100%;height:100%;aspect-ratio:auto;position:relative;animation:none!important;transform:none!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub .zsv-caterpillar-part,#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub .zsv-caterpillar-eyes{animation:none!important;transform:none!important;position:absolute;inset:0;width:100%;height:100%}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub .zsv-caterpillar-ground{filter:blur(2px)}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub.is-reverse .zsv-caterpillar-rig{transform:scaleX(-1)!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub-range::-webkit-slider-thumb{width:46px;height:24px;margin-top:-10.5px}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub-range::-moz-range-thumb{width:46px;height:24px}
+
+/* Plush round-window host: only the welcome character changes. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.zsv-welcome__plush{width:clamp(190px,64vw,280px);max-width:90%;line-height:0;touch-action:pan-y}
+#ZS-Viewfinder-{{ section.id }} .zsv-plush-window{position:relative;display:block;width:100%;aspect-ratio:1;transform-origin:50% 75%}
+#ZS-Viewfinder-{{ section.id }} .zsv-plush-window__art{display:block;width:100%;height:100%;object-fit:contain}
+#ZS-Viewfinder-{{ section.id }} .zsv-plush-window__blink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#ZS-Viewfinder-{{ section.id }} .zsv-plush-window__eyelids{opacity:0;animation:zsv-plush-blink 5.2s steps(1,end) infinite}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__welcome.is-speaking .zsv-plush-window{animation:zsv-plush-talk 3.1s ease-in-out infinite}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush.is-greeting .zsv-plush-window{animation:zsv-safe-tap .7s ease-in-out!important}
+@keyframes zsv-plush-blink{0%,6%,9%,47%,50%,100%{opacity:0}7%,8%,48%,49%{opacity:1}}
+@keyframes zsv-plush-talk{0%,100%{transform:translateY(0) rotate(0deg)}30%{transform:translateY(-2px) rotate(-.8deg)}65%{transform:translateY(1px) rotate(.8deg)}}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-plush-window,#ZS-Viewfinder-{{ section.id }} .zsv-plush-window__eyelids{animation:none!important}}
+
+/* Welcome mascot stays completely still. Only the eyelids blink. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__welcome.is-speaking .zsv-plush-window,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush.is-greeting .zsv-plush-window,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush .zsv-plush-window{animation:none!important;transform:none!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush .zsv-plush-window__blink{view-transition-name:none}
+
+/* Final welcome behavior: no tap bounce or body movement; blink is the only motion. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush .zsv-plush-window{animation:none!important;transform:none!important;cursor:default}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush .zsv-plush-window__art{width:100%;height:100%;object-fit:contain}
+
+/* Closing page: use the same fixed plush garden window and blink as the welcome page. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler{width:clamp(190px,64vw,280px);height:auto;aspect-ratio:1/1;left:50%;transform:translateX(-50%)!important;animation:none!important;touch-action:pan-y;cursor:default;line-height:0}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler .zsv-plush-window{position:relative;display:block;width:100%;height:auto;aspect-ratio:1/1;animation:none!important;transform:none!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler .zsv-plush-window__art{display:block;width:100%;height:100%;object-fit:contain}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler .zsv-plush-window__blink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler .zsv-plush-window__eyelids{opacity:0;animation:zsv-plush-blink 5.2s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler .zsv-plush-window__eyelids{animation:none!important}}
+
+/* End card composition: keep flower and message above the stationary caterpillar. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-content{position:relative;z-index:2;align-self:flex-start;margin:clamp(34px,10vh,100px) auto 0;max-width:430px}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler{z-index:1;bottom:clamp(45px,10vh,105px);width:clamp(190px,55vw,265px)}
+@media(max-width:749px){#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-content{margin-top:clamp(38px,9vh,85px)}#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card .zs-viewfinder__end-crawler{bottom:clamp(45px,9vh,95px);width:min(55vw,255px)}}
+
+/* Mascot is decorative: let horizontal swipes pass through to welcome/end cards. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush *,
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler,
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler *{pointer-events:none!important;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+
+/* Farm Feed hand-painted whitewashed plank signs, scoped to the welcome screen. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading{
+  position:relative;isolation:isolate;display:block;box-sizing:border-box;
+  width:max-content;max-width:calc(100% - 28px);margin:14px auto 18px;
+  padding:12px clamp(25px,7vw,45px);border:2px solid #c9a991;border-radius:9px 12px 10px 8px;
+  background:repeating-linear-gradient(178deg,transparent 0 12px,rgba(150,108,83,.09) 13px,transparent 15px 25px),
+  linear-gradient(180deg,#f9f4eb 0%,#f3e9dc 46%,#fffaf1 55%,#eee0d1 100%);
+  box-shadow:0 4px 0 #c6a48c,0 7px 12px rgba(89,52,51,.15),inset 0 2px 0 rgba(255,255,255,.85);
+  color:#865365;font-family:Georgia,'Times New Roman',serif;font-weight:700;
+  font-size:clamp(25px,7vw,40px);line-height:1.1;letter-spacing:.035em;text-transform:uppercase;text-align:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.55)
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:before,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:after{
+  content:'';position:absolute;top:50%;width:6px;height:6px;border-radius:50%;
+  background:#ad8668;border:1px solid #765d4c;box-shadow:inset 1px 1px 1px #e7d4b8;transform:translateY(-50%)
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:before{left:10px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:after{right:10px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions{
+  display:flex;flex-direction:column;align-items:center;gap:12px
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{
+  position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:min(88%,315px);min-height:43px;padding:8px 18px;
+  border:1px solid #c5a58f;border-radius:7px 9px 8px 7px;
+  background:repeating-linear-gradient(177deg,transparent 0 9px,rgba(145,108,80,.09) 10px,transparent 12px 22px),
+  linear-gradient(#fffaf3,#f4e9dc 52%,#fff9f0);
+  color:#865365;box-shadow:0 3px 0 #d0b29b,0 5px 9px rgba(92,58,54,.13);
+  font-size:clamp(13px,3.6vw,16px);font-weight:600;line-height:1.3;text-align:center;
+  white-space:normal;cursor:pointer
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:before,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:after{
+  content:'';position:absolute;top:50%;width:5px;height:5px;border-radius:50%;background:#b18d6e;
+  box-shadow:inset 1px 1px #72594b;transform:translateY(-50%)
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:before{left:8px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:after{right:8px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button span{font-size:1.45em;line-height:1;color:inherit}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:focus-visible{outline:3px solid #865365;outline-offset:4px}
+
+/* Real photographed/illustrated plank artwork replaces the CSS imitation. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading{display:block;width:min(100%,460px);max-width:100%;height:auto;margin:0 auto 10px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;line-height:0;font-size:0}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:before,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:after{display:none!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading img{display:block;width:100%;height:auto;object-fit:contain}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions{gap:8px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{display:block;width:min(88%,315px);height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:0;line-height:0}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:before,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:after{display:none!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+
+/* Return welcome title and directions to simple text, no wood signs. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading{
+ display:block;width:auto;max-width:100%;height:auto;margin:0 auto 12px;padding:0;
+ border:0;border-radius:0;background:none;box-shadow:none;
+ color:#563e48;font-family:inherit;font-weight:500;font-size:clamp(30px,7vw,44px);
+ line-height:1.2;letter-spacing:normal;text-transform:none;text-align:center;text-shadow:none
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:before,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading:after{display:none!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions{display:flex;flex-direction:column;align-items:center;gap:18px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{
+ display:flex;align-items:center;justify-content:center;gap:10px;width:auto;height:auto;min-height:0;
+ padding:5px 10px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;
+ color:#694d5b;font-family:inherit;font-size:clamp(14px,3.7vw,17px);
+ font-weight:400;line-height:1.4;text-align:center;white-space:nowrap;cursor:pointer
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:before,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button:after{display:none!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button span{font-size:1.4em;line-height:1;color:inherit}
+
+/* Welcome swipe/scroll instructions: 50% larger lettering and arrows. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{
+ font-size:clamp(21px,5.55vw,25.5px)!important;
+ line-height:1.35!important;
+ white-space:normal!important;
+ gap:12px!important;
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button span{
+ font-size:1.4em!important;
+ line-height:1!important;
+ flex-shrink:0;
+}
+
+/* Welcome instructions: 25% smaller than prior size, aligned arrow and wording. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{
+ display:grid!important;grid-template-columns:32px 1fr!important;align-items:center!important;
+ width:min(92%,310px)!important;gap:12px!important;
+ font-size:clamp(15.75px,4.1625vw,19.125px)!important;
+ text-align:left!important;white-space:nowrap!important;
+ padding:5px 8px!important;line-height:1.35!important;
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button span{
+ display:block!important;width:32px!important;text-align:center!important;
+ font-size:1.4em!important;line-height:1!important;
+}
+
+/* Fixed two-column instruction alignment: both phrases start at the same x coordinate. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions{align-items:center!important}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:42px minmax(0,1fr)!important;column-gap:12px!important;
+ align-items:center!important;justify-content:initial!important;
+ width:min(92%,330px)!important;max-width:330px!important;
+ padding:5px 8px!important;text-align:left!important;
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button .zsv-instruction-arrow{
+ display:block!important;width:42px!important;text-align:center!important;
+ grid-column:1!important;font-size:1.4em!important;line-height:1!important;
+}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button .zsv-instruction-label{
+ display:block!important;width:auto!important;grid-column:2!important;
+ font-size:1em!important;line-height:1.35!important;text-align:left!important;
+ white-space:nowrap!important;
+}
+
+/* Existing store logo above the welcome brand name. */
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__logo{display:flex;align-items:center;justify-content:center;margin:0 auto 8px;line-height:0}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__logo img{display:block;width:clamp(42px,10vw,60px);height:auto;max-height:62px;object-fit:contain}
+
+/* Welcome menu uses the same two-panel horizontal carousel motion as other feed cards. */
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__front{
+ transform:translate3d(0,0,0);
+ transition:transform .32s ease;
+ will-change:transform;
+}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel{
+ transform:translate3d(100%,0,0);
+ transition:transform .32s ease;
+}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome].is-menu-open .zsv-welcome__front{
+ transform:translate3d(-100%,0,0);
+}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome].is-menu-open .zsv-welcome__panel{
+ transform:translate3d(0,0,0);
+}
+@media(prefers-reduced-motion:reduce){
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__front,
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel{transition:none!important}
+}
+
+/* Welcome is anchored; only the menu overlays and tracks horizontal dragging. */
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__front,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome].is-menu-open .zsv-welcome__front{
+ transform:none!important;
+}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel{
+ touch-action:pan-y;
+}
+
+/* White overlay menu contrasts with the anchored blush welcome card. */
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel{
+ background:#fff!important;color:#523B43!important;
+ box-shadow:-8px 0 24px rgba(82,59,67,.10);
+}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel h3,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel button{color:#523B43}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel button:not(.zsv-welcome__back){
+ background:#F9D9D9;
+}
+
+/* Final card: white overlay and mauve type, matching the welcome menu. */
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel{
+ background:#fff!important;color:#523B43!important;
+ box-shadow:-8px 0 24px rgba(82,59,67,.10);
+ touch-action:pan-y;
+}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel h3,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel button{color:#523B43}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel button:not(.zsv-end__back){
+ background:#F9D9D9;border-color:transparent;
+}
+
+@media(hover:hover) and (pointer:fine){
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-welcome],
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-end]{cursor:grab;user-select:none;-webkit-user-select:none}
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-welcome]:active,
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-end]:active{cursor:grabbing}
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] button,
+ #ZS-Viewfinder-{{ section.id }} [data-zsv-end] button{cursor:pointer}
+}
+</style>
+
+ </div>
+ <div class="zs-farm-modal__preview" data-zs-preview hidden aria-label="Destination preview">
+   <div class="zs-farm-modal__preview-identity" aria-label="ZinniaSeeds.com Farm Feed">
+     <span class="zs-farm-modal__preview-avatar" aria-hidden="true">
+       {%- if settings.logo != blank -%}
+         {{ settings.logo | image_url: width: 120 | image_tag: loading: 'eager', alt: '', width: 40, height: 40 }}
+       {%- else -%}
+         <span class="zs-farm-modal__identity-fallback">✿</span>
+       {%- endif -%}
+     </span>
+     <span class="zs-farm-modal__preview-identity-copy"><strong>ZinniaSeeds.com</strong><span>Farm Feed</span></span>
+   </div>
+   <button class="zs-farm-modal__back" type="button" data-zs-preview-back aria-label="Back to video">‹ Back to feed</button>
+   <div class="zs-farm-modal__preview-content" data-zs-preview-content></div>
+ </div>
+</dialog>
+{{ 'zs-viewfinder-modal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-viewfinder-modal.js' | asset_url }}" defer="defer"></script>
+
+<script>
+(function(){
+ function setup(card){
+  if(card.dataset.zsvCrawlerReady)return;
+  card.dataset.zsvCrawlerReady='1';
+ }
+ function init(){document.querySelectorAll('.zs-viewfinder__end-card').forEach(setup)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ document.addEventListener('shopify:section:load',init);
+})();
+</script>
+<style>
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__welcome{position:relative;flex:0 0 100%;height:100%;min-height:100%;scroll-snap-align:start;overflow:hidden;background:#F9D9D9;color:#523B43;isolation:isolate}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__front{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(30px,7vh,70px) 22px 34px;transition:transform .32s ease}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__brand{font-size:11px;letter-spacing:.19em;color:#926C79}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading{font-size:clamp(30px,7vw,44px);font-weight:500;line-height:1.15;margin:12px 0;color:#523B43}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__host{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(100%,390px);margin:auto 0}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__bubble{position:relative;background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 5px 20px #8c5d6814;display:flex;flex-direction:column;gap:10px;font-size:clamp(14px,3.6vw,17px);line-height:1.5;text-align:left}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__bubble{opacity:0;transform:translateY(12px) scale(.97);transition:opacity .38s ease,transform .48s cubic-bezier(.2,.8,.2,1)}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__welcome.is-speaking .zsv-welcome__bubble{opacity:1;transform:translateY(0) scale(1)}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__bubble:after{content:"";position:absolute;bottom:-13px;left:65%;border-left:14px solid transparent;border-right:14px solid transparent;border-top:15px solid white}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__bubble strong{font-size:1.12em}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar{width:195px;max-width:75%;cursor:pointer;touch-action:pan-y;outline-offset:5px;transform-origin:center}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar svg{display:block;width:100%;height:auto}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting{animation:zsv-welcome-hello .65s ease-in-out}
+@keyframes zsv-welcome-hello{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-7deg) translateY(-12px)}65%{transform:rotate(6deg) translateY(-5px)}}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions{display:flex;flex-direction:column;gap:9px;align-items:center}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button{border:0;background:transparent;color:#70525B;font:inherit;font-size:13px;padding:8px 14px;cursor:pointer}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button span{font-size:20px;vertical-align:middle;margin-right:6px}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel{position:absolute;inset:0;background:#F9D9D9;transform:translateX(100%);transition:transform .32s ease;z-index:2;padding:clamp(35px,8vh,75px) 26px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__welcome.is-menu-open .zsv-welcome__panel{transform:translateX(0)}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel h3{font-size:clamp(24px,6vw,34px);margin:35px 0 12px;color:#523B43}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel button{background:#fff;border:0;border-radius:14px;padding:18px;text-align:left;color:#523B43;font:inherit;cursor:pointer}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel button:not(.zsv-welcome__back){display:flex;justify-content:space-between}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel .zsv-welcome__back{background:transparent;padding:8px 0}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel{transition:none}#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar.is-greeting{animation:none}}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end]{position:relative;isolation:isolate}
+#ZS-Viewfinder-{{ section.id }} .zsv-end__menu-trigger{position:absolute;bottom:clamp(18px,5vh,44px);left:50%;transform:translateX(-50%);z-index:4;border:0;background:transparent;color:var(--zsv-end-text,#523b43);font:inherit;font-size:13px;white-space:nowrap;padding:12px;cursor:pointer}
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel{position:absolute;inset:0;z-index:8;box-sizing:border-box;background:var(--zsv-end-bg,#f9d9d9);color:var(--zsv-end-text,#523b43);transform:translateX(100%);transition:transform .32s ease;padding:clamp(35px,8vh,75px) 26px;display:flex;flex-direction:column;gap:16px;text-align:left}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end].is-menu-open .zsv-end__panel{transform:translateX(0)}
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel button{font:inherit;cursor:pointer;border:1px solid #cba9b5;background:#fff8fb;border-radius:12px;padding:16px;text-align:left;color:#523b43}
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel .zsv-end__back{border:0;background:transparent;padding:8px 0}
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel h3{font-size:25px;margin:18px 0 8px}
+@media(prefers-reduced-motion:reduce){#ZS-Viewfinder-{{ section.id }} .zsv-end__panel{transition:none}}
+/* Keep navigation on a fixed horizontal plane inside its own frame. */
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome],#ZS-Viewfinder-{{ section.id }} [data-zsv-end]{width:100%;min-width:100%;max-width:100%;box-sizing:border-box;contain:layout paint;overflow:hidden}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__front,#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel,#ZS-Viewfinder-{{ section.id }} .zsv-end__panel{width:100%;max-width:100%;left:0;right:0;box-sizing:border-box}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel,#ZS-Viewfinder-{{ section.id }} .zsv-end__panel{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;will-change:transform}
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__front{overflow-x:hidden}
+
+/* Clean rollback: mascots removed; restore the original scrubber dot. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__caterpillar,
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-crawler,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__caterpillar,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__plush,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-bee]{display:none!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub-range::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:10px!important;height:10px!important;margin-top:-3.5px!important;border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.4)!important}
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__scrub-range::-moz-range-thumb{width:10px!important;height:10px!important;border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:none!important}
+</style>
+<script>
+(function(){
+ function init(){
+  /* Menu shortcuts are teleports, not animated scrolls. */
+  function zsvInstantJump(track,target){
+   if(!track||!target)return;
+   var oldBehavior=track.style.scrollBehavior,oldSnap=track.style.scrollSnapType;
+   track.style.setProperty('scroll-behavior','auto','important');
+   track.style.setProperty('scroll-snap-type','none','important');
+   var top=target.getBoundingClientRect().top-track.getBoundingClientRect().top+track.scrollTop;
+   track.scrollTop=Math.max(0,top);
+   requestAnimationFrame(function(){requestAnimationFrame(function(){
+    if(oldBehavior)track.style.scrollBehavior=oldBehavior;else track.style.removeProperty('scroll-behavior');
+    if(oldSnap)track.style.scrollSnapType=oldSnap;else track.style.removeProperty('scroll-snap-type');
+   })});
+  }
+  document.querySelectorAll('#ZS-Viewfinder-{{ section.id }} [data-zsv-end]').forEach(function(card){
+   if(card.dataset.zsvEndMenuReady)return;card.dataset.zsvEndMenuReady='1';
+   var track=card.closest('[data-zsv-track]'),panel=card.querySelector('.zsv-end__panel');
+   function menu(open){card.classList.toggle('is-menu-open',open);panel.setAttribute('aria-hidden',String(!open))}
+   card.querySelector('[data-zsv-end-menu-open]').addEventListener('click',function(){menu(true)});
+   card.querySelector('[data-zsv-end-menu-close]').addEventListener('click',function(){menu(false)});
+   function jump(target){menu(false);if(target)zsvInstantJump(track,target)}
+   card.querySelector('[data-zsv-end-newest]').addEventListener('click',function(){jump(track.querySelector('[data-zsv-item]'))});
+   /* End-card menu mirrors welcome: overlay tracks the finger at 1.5x distance. */
+   var swipe=null;
+   function resetSwipe(){panel.style.transition='';panel.style.transform='';swipe=null}
+   card.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1||e.target.closest('button,a,input,textarea,select'))return;
+    var t=e.touches[0];swipe={x:t.clientX,y:t.clientY,wasOpen:card.classList.contains('is-menu-open'),axis:null,progress:0};
+   },{passive:true});
+   card.addEventListener('touchmove',function(e){
+    if(!swipe||e.touches.length!==1)return;
+    var t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+    if(!swipe.axis){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;swipe.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'}
+    if(swipe.axis!=='x')return;
+    var width=card.getBoundingClientRect().width||1;
+    swipe.progress=Math.max(0,Math.min(1,(swipe.wasOpen?1:0)-dx*1.5/width));
+    panel.style.transition='none';
+    panel.style.transform='translate3d('+((1-swipe.progress)*100)+'%,0,0)';
+    if(e.cancelable)e.preventDefault();
+   },{passive:false});
+   card.addEventListener('touchend',function(e){
+    if(!swipe)return;
+    var state=swipe;
+    if(state.axis==='x'){
+     var dx=(e.changedTouches.length?e.changedTouches[0].clientX:state.x)-state.x;
+     var next=Math.abs(dx)>45?dx<0:state.progress>.5;
+     card.classList.toggle('is-menu-open',next);
+     panel.setAttribute('aria-hidden',String(!next));
+     panel.style.transition='transform .32s ease';
+     panel.style.transform='translate3d('+(next?'0':'100%')+',0,0)';
+     panel.addEventListener('transitionend',function done(){panel.removeEventListener('transitionend',done);panel.style.transition='';panel.style.transform=''}, {once:true});
+    }
+    swipe=null;
+   },{passive:true});
+   card.addEventListener('touchcancel',resetSwipe,{passive:true});
+   /* Desktop mouse parity: overlay tracks drag 1.5x, vertical dragging scrolls. */
+   (function(){
+    var drag=null,swallowClick=false;
+    card.addEventListener('dragstart',function(e){if(e.target.closest('img,svg'))e.preventDefault()});
+    card.addEventListener('pointerdown',function(e){
+     if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a,input,select,textarea'))return;
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:track.scrollTop,wasOpen:card.classList.contains('is-menu-open'),axis:null,progress:card.classList.contains('is-menu-open')?1:0};
+     card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener('pointermove',function(e){
+     if(!drag||e.pointerId!==drag.id)return;
+     var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+     if(!drag.axis){if(Math.hypot(dx,dy)<7)return;drag.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'}
+     if(drag.axis==='y'){track.scrollTop=drag.scroll-dy;return}
+     var width=card.getBoundingClientRect().width||1;
+     drag.progress=Math.max(0,Math.min(1,(drag.wasOpen?1:0)-dx*1.5/width));
+     panel.style.transition='none';
+     panel.style.transform='translate3d('+((1-drag.progress)*100)+'%,0,0)';
+    });
+    function finish(e){
+     if(!drag||e.pointerId!==drag.id)return;
+     var d=drag;drag=null;
+     try{card.releasePointerCapture(e.pointerId)}catch(err){}
+     if(!d.axis)return;
+     swallowClick=true;
+     if(d.axis==='x'){
+      var dx=e.clientX-d.x;
+      var next=e.type==='pointercancel'?d.wasOpen:(Math.abs(dx)>45?dx<0:d.progress>.5);
+      card.classList.toggle('is-menu-open',next);
+      panel.setAttribute('aria-hidden',String(!next));
+      panel.style.transition='transform .32s ease';
+      panel.style.transform='translate3d('+(next?'0':'100%')+',0,0)';
+      panel.addEventListener('transitionend',function done(){panel.removeEventListener('transitionend',done);panel.style.transition='';panel.style.transform=''}, {once:true});
+     }
+    }
+    card.addEventListener('pointerup',finish);
+    card.addEventListener('pointercancel',finish);
+    card.addEventListener('click',function(e){if(swallowClick){e.preventDefault();e.stopImmediatePropagation();swallowClick=false}},true);
+   })();
+
+  });
+  document.querySelectorAll('#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome]').forEach(function(card){
+   if(card.dataset.zsvWelcomeReady)return;card.dataset.zsvWelcomeReady='1';
+   var track=card.closest('[data-zsv-track]'),panel=card.querySelector('.zsv-welcome__panel');
+   var speakingTimer=null;function startSpeaking(){if(card.querySelector('.zsv-zinny-circle'))return;if(card.classList.contains('is-speaking')||speakingTimer)return;speakingTimer=setTimeout(function(){card.classList.add('is-speaking');speakingTimer=null},0)}
+   var modal=card.closest('[data-zs-farm-modal]');
+   if(modal){var mo=new MutationObserver(function(){if(modal.open&&track.scrollTop<card.offsetHeight*.55)startSpeaking()});mo.observe(modal,{attributes:true,attributeFilter:['open']});if(modal.open)startSpeaking()}
+   else{var io=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting&&e.intersectionRatio>.5})){startSpeaking();io.disconnect()}},{root:track,threshold:[.5,.6]});io.observe(card)}
+   function menu(open){card.classList.toggle('is-menu-open',open);panel.setAttribute('aria-hidden',String(!open));}
+   card.querySelector('[data-zsv-welcome-menu-open]').addEventListener('click',function(){menu(true)});
+   card.querySelector('[data-zsv-welcome-menu-close]').addEventListener('click',function(){menu(false)});
+   function jump(which){menu(false);var posts=Array.from(track.querySelectorAll('[data-zsv-item]'));if(!posts.length)return;posts.sort(function(a,b){return Number(a.dataset.farmDate||0)-Number(b.dataset.farmDate||0)});var target=which==='oldest'?posts[0]:posts[posts.length-1];zsvInstantJump(track,target);}
+   card.querySelectorAll('[data-zsv-welcome-jump]').forEach(function(b){b.addEventListener('click',function(){jump(b.dataset.zsvWelcomeJump)})});
+   card.querySelector('[data-zsv-welcome-explore]').addEventListener('click',function(){var first=track.querySelector('[data-zsv-item]');if(first)zsvInstantJump(track,first)});
+   /* Welcome menu: 1.5x finger-following overlay, with a stationary welcome card. */
+   var swipe=null;
+   function clearSwipe(){panel.style.transition='';panel.style.transform='';swipe=null}
+   card.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1||e.target.closest('button,a,input,textarea,select'))return;
+    var t=e.touches[0];swipe={x:t.clientX,y:t.clientY,wasOpen:card.classList.contains('is-menu-open'),axis:null,progress:0};
+   },{passive:true});
+   card.addEventListener('touchmove',function(e){
+    if(!swipe||e.touches.length!==1)return;
+    var t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+    if(!swipe.axis){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;swipe.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'}
+    if(swipe.axis!=='x')return;
+    var width=card.getBoundingClientRect().width||1;
+    swipe.progress=Math.max(0,Math.min(1,(swipe.wasOpen?1:0)-dx*1.5/width));
+    panel.style.transition='none';
+    panel.style.transform='translate3d('+((1-swipe.progress)*100)+'%,0,0)';
+    if(e.cancelable)e.preventDefault();
+   },{passive:false});
+   card.addEventListener('touchend',function(e){
+    if(!swipe)return;
+    var state=swipe;
+    if(state.axis==='x'){
+     var dx=(e.changedTouches.length?e.changedTouches[0].clientX:state.x)-state.x;
+     var next=Math.abs(dx)>45?dx<0:state.progress>.5;
+     card.classList.toggle('is-menu-open',next);
+     panel.setAttribute('aria-hidden',String(!next));
+     panel.style.transition='transform .32s ease';
+     panel.style.transform='translate3d('+(next?'0':'100%')+',0,0)';
+     panel.addEventListener('transitionend',function done(){panel.removeEventListener('transitionend',done);panel.style.transition='';panel.style.transform=''}, {once:true});
+    }
+    swipe=null;
+   },{passive:true});
+   card.addEventListener('touchcancel',clearSwipe,{passive:true});
+   /* Desktop mouse parity: overlay tracks drag 1.5x, vertical dragging scrolls. */
+   (function(){
+    var drag=null,swallowClick=false;
+    card.addEventListener('dragstart',function(e){if(e.target.closest('img,svg'))e.preventDefault()});
+    card.addEventListener('pointerdown',function(e){
+     if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a,input,select,textarea'))return;
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:track.scrollTop,wasOpen:card.classList.contains('is-menu-open'),axis:null,progress:card.classList.contains('is-menu-open')?1:0};
+     card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener('pointermove',function(e){
+     if(!drag||e.pointerId!==drag.id)return;
+     var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+     if(!drag.axis){if(Math.hypot(dx,dy)<7)return;drag.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'}
+     if(drag.axis==='y'){track.scrollTop=drag.scroll-dy;return}
+     var width=card.getBoundingClientRect().width||1;
+     drag.progress=Math.max(0,Math.min(1,(drag.wasOpen?1:0)-dx*1.5/width));
+     panel.style.transition='none';
+     panel.style.transform='translate3d('+((1-drag.progress)*100)+'%,0,0)';
+    });
+    function finish(e){
+     if(!drag||e.pointerId!==drag.id)return;
+     var d=drag;drag=null;
+     try{card.releasePointerCapture(e.pointerId)}catch(err){}
+     if(!d.axis)return;
+     swallowClick=true;
+     if(d.axis==='x'){
+      var dx=e.clientX-d.x;
+      var next=e.type==='pointercancel'?d.wasOpen:(Math.abs(dx)>45?dx<0:d.progress>.5);
+      card.classList.toggle('is-menu-open',next);
+      panel.setAttribute('aria-hidden',String(!next));
+      panel.style.transition='transform .32s ease';
+      panel.style.transform='translate3d('+(next?'0':'100%')+',0,0)';
+      panel.addEventListener('transitionend',function done(){panel.removeEventListener('transitionend',done);panel.style.transition='';panel.style.transform=''}, {once:true});
+     }
+    }
+    card.addEventListener('pointerup',finish);
+    card.addEventListener('pointercancel',finish);
+    card.addEventListener('click',function(e){if(swallowClick){e.preventDefault();e.stopImmediatePropagation();swallowClick=false}},true);
+   })();
+
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ document.addEventListener('shopify:section:load',init);
+})();
+</script>
+<style>
+#ZS-Viewfinder-{{ section.id }} .zsv-zinny-circle{width:clamp(145px,43vw,190px);height:clamp(145px,43vw,190px);aspect-ratio:1;border-radius:50%;overflow:hidden;flex-shrink:0;margin:2px auto 0;position:relative;isolation:isolate}
+
+#ZS-Viewfinder-{{ section.id }} .zsv-zinny-autumn-frame{position:relative;width:clamp(175px,52vw,230px);height:clamp(175px,52vw,230px);margin:2px auto 10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#ZS-Viewfinder-{{ section.id }} .zsv-zinny-autumn-frame .zsv-zinny-circle{margin:0;width:82%;height:82%}
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-zinny-autumn-frame::after{content:"";position:absolute;inset:-4%;background:url("https://cdn.shopify.com/s/files/1/0669/9001/4781/files/zinny-autumn-wreath.png?v=1794652086") center/contain no-repeat;pointer-events:none;z-index:2}
+#ZS-Viewfinder-{{ section.id }} .zsv-zinny-circle video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:50%;pointer-events:none}
+
+/* Farm Feed welcome and end cards: match Add to Cart mauve, with white lettering. */
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__welcome,
+#ZS-Viewfinder-{{ section.id }} .zs-viewfinder__end-card { background:#7D5867; color:#FFFFFF; }
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__brand,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__heading,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__instructions button,
+#ZS-Viewfinder-{{ section.id }} .zsv-end__menu-trigger { color:#FFFFFF; }
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__bubble { background:#FFFFFF; color:#7D5867; }
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__bubble:after { border-top-color:#FFFFFF; }
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel,
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel { background:#7D5867; color:#FFFFFF; }
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel h3,
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel h3,
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel .zsv-welcome__back,
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel .zsv-end__back { color:#FFFFFF; }
+#ZS-Viewfinder-{{ section.id }} .zsv-welcome__panel button:not(.zsv-welcome__back),
+#ZS-Viewfinder-{{ section.id }} .zsv-end__panel button:not(.zsv-end__back) { background:#FFFFFF; color:#7D5867; }
+
+/* Farm Feed navigation menus: mauve cards/buttons with white labels. */
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel { background:#FFE9F2!important; color:#7D5867!important; }
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel h3,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel h3 { color:#7D5867!important; }
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel button:not(.zsv-welcome__back),
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel button:not(.zsv-end__back) { background:#7D5867!important; color:#FFFFFF!important; border-color:#7D5867!important; }
+#ZS-Viewfinder-{{ section.id }} [data-zsv-welcome] .zsv-welcome__panel .zsv-welcome__back,
+#ZS-Viewfinder-{{ section.id }} [data-zsv-end] .zsv-end__panel .zsv-end__back { color:#7D5867!important; }
+</style>
+{% schema %}
+{
+  "name":"ZS Modal Feed",
+  "tag":"section",
+  "class":"section",
+  "settings":[
+    {"type":"header","content":"Content"},
+    {"type":"paragraph","content":"Reads active Farm Feed Item metaobjects. Media and Internal title should be required in the metaobject definition."},
+    {"type":"range","id":"item_limit","label":"Maximum items","min":2,"max":50,"step":1,"default":35},
+    {"type":"select","id":"sort_order","label":"Feed order","default":"newest","options":[{"value":"newest","label":"Newest Farm date first"},{"value":"oldest","label":"Oldest Farm date first"},{"value":"shopify","label":"Shopify order"}]},
+    {"type":"url","id":"canonical_feed_url","label":"Canonical Farm Feed page","info":"Used by Share. Set this to the Farm Feed page so shared links open the feed at the exact item."},
+    {"type":"header","content":"Display"},
+    {"type":"select","id":"display_mode","label":"Viewfinder height","default":"below-header","options":[{"value":"below-header","label":"Full screen below header"},{"value":"viewport","label":"Full viewport"},{"value":"portrait","label":"Portrait 9:16"},{"value":"natural","label":"Natural / contained"}]},
+    {"type":"range","id":"mobile_extra_height","label":"Mobile Viewfinder extra height","min":0,"max":160,"step":10,"unit":"px","default":60,"info":"Extends the mobile Viewfinder viewing window toward and beneath Safari bottom controls. Applies to Full screen below header and Full viewport modes only."},
+    {"type":"checkbox","id":"desktop_snap","label":"Snap one item at a time on desktop","default":true},
+    {"type":"range","id":"interface_inset","label":"Interface inset","min":12,"max":48,"step":2,"unit":"px","default":20},
+    {"type":"color","id":"background_color","label":"Media background","default":"#111111"},
+    {"type":"header","content":"End of Feed Easter Egg"},
+    {"type":"checkbox","id":"show_end_card","label":"Show final end card","default":true},
+    {"type":"select","id":"end_stop","label":"Scroll boundary at feed ends","default":"hard","options":[{"value":"hard","label":"Hard stop (no scroll chaining)"},{"value":"soft","label":"Contain scroll (allow bounce)"},{"value":"pass","label":"Allow scroll through to page"}],"info":"Hard stop keeps extra swipes inside Viewfinder. Test on real iPhone Safari outside Theme Editor."},
+    {"type":"image_picker","id":"end_image","label":"End card image / bouquet"},
+    {"type":"color","id":"end_bg","label":"End card background","default":"#F9D9D9"},
+    {"type":"color","id":"end_text_color","label":"End card text","default":"#523B43"},
+    {"type":"text","id":"end_heading","label":"End card heading","default":"Well, that's all for now."},
+    {"type":"textarea","id":"end_message","label":"End card message","default":"You found the bottom of the farm. Come back soon. There's always something new growing."},
+    {"type":"range","id":"end_title_size","label":"Heading size","min":20,"max":48,"step":2,"unit":"px","default":30},
+    {"type":"range","id":"end_padding","label":"End card padding","min":12,"max":64,"step":4,"unit":"px","default":32},
+    {"type":"text","id":"end_link_label","label":"Optional button text"},
+    {"type":"url","id":"end_link","label":"Optional button destination"},
+    {"type":"header","content":"Media"},
+    {"type":"checkbox","id":"autoplay_video","label":"Autoplay active video","default":true},
+    {"type":"checkbox","id":"loop_video","label":"Loop video","default":true},
+    {"type":"checkbox","id":"show_sound_control","label":"Show sound control on videos","default":true},
+    {"type":"header","content":"Interface"},
+    {"type":"checkbox","id":"show_destination","label":"Show default destination icon","default":true},
+    {"type":"checkbox","id":"show_kicker","label":"Show kicker when present","default":true},
+    {"type":"checkbox","id":"show_share","label":"Show share control","default":true},
+    {"type":"checkbox","id":"show_focus_control","label":"Show expand / Focus View control","default":false,"info":"Keeps Viewfinder embedded in the page until the visitor chooses an immersive focused view."},
+    {"type":"header","content":"Wayfinding"},
+    {"type":"checkbox","id":"deep_link","label":"Open exact item from URL hash","default":false},
+    {"type":"checkbox","id":"update_url","label":"Update URL as feed moves","default":false},
+    {"type":"paragraph","content":"Video tap plays or pauses. Destination travel stays on the small destination icon so media interaction and navigation do not compete."}
+  ],
+  "presets":[{"name":"ZS Modal Feed"}]
+}
+{% endschema %}
+
+<style>
+.zsv-welcome__bee,.zsv-end__bee{position:relative;display:block}
+.zsv-bee-window{position:relative;display:block;width:min(72vw,390px);aspect-ratio:1/1}
+.zsv-bee-master{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.zsv-eye{position:absolute;z-index:2;height:auto;opacity:0;pointer-events:none;will-change:opacity}
+.zsv-eye--left{left:43.1%;top:31.2%;width:23.2%;transform:rotate(8deg)}
+.zsv-eye--right{left:69.0%;top:21.4%;width:20.0%;transform:rotate(13deg)}
+.zsv-bee-window.is-blinking .zsv-eye--half{animation:zsvHalfEye 900ms ease-in-out both}
+.zsv-bee-window.is-blinking .zsv-eye--closed{animation:zsvClosedEye 900ms ease-in-out both}
+@keyframes zsvHalfEye{0%,5%{opacity:0}20%,34%{opacity:.96}44%,57%{opacity:.16}68%,82%{opacity:.96}96%,100%{opacity:0}}
+@keyframes zsvClosedEye{0%,30%{opacity:0}45%,58%{opacity:1}74%,100%{opacity:0}}
+.zsv-end__bee .zsv-bee-window{margin-inline:auto}
+@media(max-width:749px){.zsv-bee-window{width:min(76vw,360px)}}
+@media(prefers-reduced-motion:reduce){.zsv-bee-window.is-blinking .zsv-eye{animation:none!important}}
+</style>
+<script>
+(()=>{const root=document.currentScript?.closest('.zs-viewfinder')||document;const bees=[...root.querySelectorAll('[data-zsv-bee] .zsv-bee-window')];if(!bees.length)return;
+ const blink=bee=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;bee.classList.remove('is-blinking');void bee.offsetWidth;bee.classList.add('is-blinking');setTimeout(()=>bee.classList.remove('is-blinking'),940)};
+ const schedule=bee=>setTimeout(()=>{blink(bee);schedule(bee)},3200+Math.random()*2800);
+ bees.forEach((bee,i)=>{setTimeout(()=>{blink(bee);schedule(bee)},1200+i*350)});
+})();
+</script>

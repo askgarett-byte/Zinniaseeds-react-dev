@@ -1,0 +1,325 @@
+/* ZS Media collection modal: mobile-only quick-shopping layer. */
+.zs-collection-modal{display:none;font-family:var(--font-body-family)}
+@media(max-width:749px){
+ .zs-collection-modal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#654451;overflow:hidden;overscroll-behavior:none}
+ .zs-collection-modal[open]{display:block}.zs-collection-modal::backdrop{background:#fff}
+ .zs-collection-modal__shell{height:100dvh;display:flex;flex-direction:column;background:#fff;overflow:hidden;overscroll-behavior:none}
+ .zs-collection-modal__bar{flex:0 0 auto;min-height:44px;padding:max(6px,env(safe-area-inset-top)) 10px 6px;display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,1.7fr) minmax(64px,1fr);align-items:center;gap:4px;border-bottom:1px solid rgba(93,84,98,.14);background:#FFE9F2;z-index:3}
+ .zs-collection-modal__nav{border:0;background:transparent;color:#654451;font:inherit;font-size:15px;font-weight:400;padding:8px 2px;cursor:pointer;white-space:nowrap}
+ .zs-collection-modal__nav:focus,.zs-collection-modal__nav:focus-visible{outline:0!important;box-shadow:none!important}
+ .zs-collection-modal__back{text-align:left}.zs-collection-modal__next{text-align:right}.zs-collection-modal__nav:disabled{opacity:.28}
+ .zs-collection-modal__title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#654451;text-decoration:none;font-size:16.25px;font-weight:450;letter-spacing:.01em}
+ .zs-collection-modal__merch-region{flex:0 0 auto;box-sizing:border-box;background:#fff;border-bottom:1px solid #f0e7eb;z-index:2;overflow:hidden}
+ .zs-collection-modal__merch-heading{height:23px;box-sizing:border-box;padding:6px 10px 2px;font-size:13.75px;line-height:15px;font-weight:450;letter-spacing:.015em;color:#654451}
+ .zs-collection-modal__merch{height:139px;box-sizing:border-box;display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 10px 8px;background:#fff;overscroll-behavior-x:contain}
+ .zs-collection-modal__merch::-webkit-scrollbar{display:none}
+ .zs-collection-modal__merch-item{flex:0 0 94px;height:122px;border:0;background:transparent;padding:0;font:inherit;cursor:pointer;color:#654451;text-align:center}
+ .zs-collection-modal__merch-image-wrap{display:block;width:94px;height:81px;border:1px solid #eee5e9;border-radius:10px;overflow:hidden;background:#f7f2f4;box-sizing:border-box}
+ .zs-collection-modal__merch-image{width:100%;height:100%;display:block;object-fit:cover}
+ .zs-collection-modal__merch-item.is-explore .zs-collection-modal__merch-image-wrap{display:flex;align-items:center;justify-content:center;background:#FFE9F2;border-color:#e3cbd5}
+ .zs-collection-modal__merch-explore-label{font-size:15px;line-height:1.15;font-weight:450;color:#654451;text-align:center}
+ .zs-collection-modal__merch-title{display:-webkit-box;height:25px;margin-top:5px;font-size:13.13px;line-height:1.15;white-space:normal;overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:start}
+ .zs-collection-modal__merch-item.is-active .zs-collection-modal__merch-image-wrap{border-color:#cda8b7;box-shadow:0 0 0 2px #cda8b7}
+ .zs-collection-modal__merch-item.is-active .zs-collection-modal__merch-title{font-weight:450}
+ .zs-collection-modal__merch-item:focus,.zs-collection-modal__merch-item:focus-visible{outline:0;box-shadow:none}
+ .zs-collection-modal__explore-toggle{width:100%;min-height:34px;border:0;border-top:1px solid rgba(93,84,98,.14);background:#FFE9F2;color:#654451;font:inherit;display:flex;align-items:center;justify-content:center;padding:5px 10px;cursor:pointer}
+ .zs-collection-modal__explore-chevron{width:9px;height:9px;display:block;border-right:2px solid currentColor;border-bottom:2px solid currentColor;color:#654451;transform:rotate(45deg) translate(-2px,-2px);transform-origin:center}
+ .zs-collection-modal__explore-chevron.is-open{transform:rotate(225deg) translate(-2px,-2px)}
+ .zs-collection-modal__explore{border-top:1px solid #f0e7eb;background:#fff;padding:7px 0 8px}
+ .zs-collection-modal__explore-title{font-size:13.13px;font-weight:400;margin:0 10px 5px;color:#654451}
+ .zs-collection-modal__explore-options{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 10px 3px;overscroll-behavior-x:contain}
+ .zs-collection-modal__explore-options::-webkit-scrollbar{display:none}
+ .zs-collection-modal__pathway-item{flex:0 0 94px;height:110px;border:0;background:transparent;padding:0;font:inherit;cursor:pointer;color:#654451;text-align:center}
+ .zs-collection-modal__pathway-item:focus,.zs-collection-modal__pathway-item:focus-visible{outline:0;box-shadow:none}
+ .zs-collection-modal__products{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none;overscroll-behavior-x:none;padding:0 10px calc(18px + env(safe-area-inset-bottom));touch-action:pan-y;scroll-behavior:smooth}
+ .zs-collection-modal__chapter{scroll-margin-top:0}
+ .zs-collection-modal__chapter-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:13px 2px 8px;color:#654451}
+ .zs-collection-modal__chapter-title{font-size:16.25px;font-weight:450;letter-spacing:.01em}
+ .zs-collection-modal__chapter-count{font-size:12.5px;color:#654451;white-space:nowrap}
+ .zs-collection-modal__chapter-loading{padding:26px 2px;text-align:center;color:#654451;font-size:15px}
+ .zs-collection-modal__card{height:240px;margin:0 0 10px;display:grid;grid-template-columns:54% minmax(0,1fr);border:1px solid #eee6e8;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(58,35,44,.035);box-sizing:border-box}
+ .zs-collection-modal__image-link{display:block;width:100%;height:240px;background:#faf7f8;overflow:hidden}
+ .zs-collection-modal__image{width:100%;height:240px;display:block;object-fit:cover;object-position:center}
+ .zs-collection-modal__info{min-width:0;height:240px;padding:13px 11px 11px;display:flex;flex-direction:column;box-sizing:border-box}
+ .zs-collection-modal__title-line{display:flex;align-items:baseline;gap:5px;min-width:0;line-height:1.22}
+ .zs-collection-modal__product-title{min-width:0;color:#654451;text-decoration:none;font-size:16.25px;font-weight:400;line-height:1.22;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .zs-collection-modal__seed-count{flex:0 0 auto;font-size:13.13px;font-weight:400;color:#654451;white-space:nowrap}
+ .zs-collection-modal__product-type{margin-top:4px;font-size:13.13px;line-height:1.2;font-weight:400;color:#654451}
+ .zs-collection-modal__exclusive{margin-top:4px;font-size:13.13px;line-height:1.2;font-weight:400;color:#654451}
+ .zs-collection-modal__price{font-size:20px;font-weight:450;color:#654451;margin:7px 0 2px}
+ .zs-collection-modal__shipping{display:flex;align-items:center;justify-content:center;text-align:center;gap:4px;font-size:13.13px;line-height:1.2;color:#654451;margin:auto 0 7px}
+ .zs-collection-modal__shipping-icon{width:13px;height:13px;flex:0 0 13px;display:block}
+ .zs-collection-modal__actions{display:flex;align-items:center;gap:6px}
+ .zs-collection-modal__add,.zs-collection-modal__remove{border-radius:18px;min-height:34px;font:inherit;font-size:13.75px;font-weight:450;padding:6px 9px;cursor:pointer}
+ .zs-collection-modal__add{flex:1;border:1px solid #7D5867;background:#7D5867;color:#fff}
+ .zs-collection-modal__remove{display:none;flex:0 0 auto;border:1px solid #ddd2d6;background:#fff;color:#654451}
+ .zs-collection-modal__card.is-in-cart .zs-collection-modal__add{background:#f7f2f4;color:#654451;border-color:#ddd2d6}
+ .zs-collection-modal__card.is-in-cart .zs-collection-modal__remove{display:block}
+ .zs-collection-modal__add:disabled:not(.is-added){opacity:.45}
+ .zs-collection-modal__empty{padding:42px 20px;text-align:center;color:#654451;font-size:17.5px}.zs-collection-modal__loading{padding:50px 20px;text-align:center;color:#654451}
+}
+@media(min-width:750px){.zs-collection-modal{display:none!important}}
+/* Catalog shelf and product area: permit one-finger scroll, suppress browser pinch zoom. */
+@media(max-width:749px){
+ .zs-collection-modal__shell,.zs-collection-modal__merch-region,.zs-collection-modal__merch,.zs-collection-modal__explore-options,.zs-collection-modal__products{touch-action:pan-x pan-y}
+}
+
+/* Catalog Cart Workspace: reuse the Top Shelf area without interrupting product browsing */
+.zs-collection-modal__cart-toggle{border:0;background:#fff;color:#654451;font:400 14px inherit;cursor:pointer;padding:7px 11px;border-radius:20px;white-space:nowrap}
+.zs-collection-modal__cart-toggle[aria-pressed=true]{background:#ffe9f2}
+.zs-collection-modal__cart-workspace{padding:8px 10px 10px;background:#fff;color:#654451}
+.zs-collection-modal__cart-workspace[hidden],.zs-collection-modal__merch[hidden]{display:none!important}
+.zs-collection-modal__cart-head{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:8px}
+.zs-collection-modal__cart-items{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}
+.zs-collection-modal__cart-item{flex:0 0 105px;min-width:0;font-size:13.75px;line-height:1.2}
+.zs-collection-modal__cart-item .zs-collection-modal__merch-image-wrap{width:90px;height:66px}
+.zs-collection-modal__cart-item-name{display:block;overflow-wrap:anywhere;min-height:32px}
+.zs-collection-modal__cart-item-name small{display:block;font-size:12.5px;opacity:.8}
+.zs-collection-modal__cart-item button{border:1px solid #e4d3db;border-radius:12px;background:white;color:#654451;min-width:30px;min-height:26px;cursor:pointer}
+.zs-collection-modal__cart-checkout{display:block;text-align:center;background:#7d5867;color:white;text-decoration:none;border-radius:7px;padding:8px;font-size:15px;margin-top:8px}
+.zs-collection-modal__cart-empty{font-size:15px;margin:8px 0}
+
+.zs-collection-modal__cart-toggle{display:inline-flex;justify-self:end;align-items:center;justify-content:center;gap:4px;background:transparent;color:#654451;font-family:inherit;font-size:15px}
+.zs-collection-modal__cart-toggle .svg-wrapper{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center}
+.zs-collection-modal__cart-toggle .svg-wrapper svg{width:100%;height:100%;fill:currentColor}
+
+
+
+.zs-collection-modal__cart-toggle{position:relative;min-height:36px;min-width:58px;transition:background-color .15s ease;border-radius:20px}
+.zs-collection-modal__cart-toggle.is-cart-open{background:#f9d9d9;padding-right:19px}
+.zs-collection-modal__cart-close-mark{display:none;position:absolute;right:5px;top:1px;font-size:20px;font-weight:700;line-height:1;color:#654451}
+.zs-collection-modal__cart-toggle.is-cart-open .zs-collection-modal__cart-close-mark{display:block}
+.zs-collection-modal__cart-toggle:focus-visible{outline:2px solid #7d5867;outline-offset:2px}
+
+/* Clean two-state cart toggle: bag when closed, X when open */
+.zs-collection-modal__cart-toggle,.zs-collection-modal__cart-toggle.is-cart-open{background:transparent!important;border-radius:0;padding:7px 10px!important;min-width:48px;min-height:36px;gap:4px;transition:none}
+.zs-collection-modal__cart-close-mark{display:none!important}
+.zs-collection-modal__cart-close-icon{display:none;width:21px;height:21px;align-items:center;justify-content:center}
+.zs-collection-modal__cart-close-icon svg{width:21px;height:21px;display:block}
+.zs-collection-modal__cart-toggle.is-cart-open .svg-wrapper,.zs-collection-modal__cart-toggle.is-cart-open [data-zs-cart-count]{display:none!important}
+.zs-collection-modal__cart-toggle.is-cart-open .zs-collection-modal__cart-close-icon{display:inline-flex}
+
+/* Cart bag: 25% larger, with the native cart drawer replacing the former shelf workspace. */
+.zs-collection-modal__cart-toggle .svg-wrapper{width:32.8125px;height:32.8125px}
+.zs-collection-modal__cart-toggle{min-height:48px;min-width:68px}
+
+/* Give both collection shelves enough vertical room for enlarged two-line labels. */
+@media(max-width:749px){
+ .zs-collection-modal__merch{height:160px;padding:6px 10px 12px;align-items:flex-start}
+ .zs-collection-modal__merch-item{height:142px;min-height:142px}
+ .zs-collection-modal__merch-title{height:auto;min-height:34px;max-height:none;margin-top:7px;line-height:1.3;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+ .zs-collection-modal__explore{padding:10px 0 12px}
+ .zs-collection-modal__explore-options{padding:6px 10px 10px;align-items:flex-start}
+ .zs-collection-modal__pathway-item{height:142px;min-height:142px}
+ .zs-collection-modal__pathway-item .zs-collection-modal__merch-title{min-height:34px}
+}
+
+/* Overlay shelves: slide above the product scroller without changing its layout or scroll position. */
+@media(max-width:749px){
+ .zs-collection-modal__shell{position:relative}
+ .zs-collection-modal__bar{position:relative;z-index:5}
+ .zs-collection-modal__merch-region{
+  position:absolute;top:var(--zs-catalog-bar-height,60px);left:0;right:0;
+  z-index:4;max-height:none;transform:translate3d(0,0,0);
+  opacity:1;visibility:visible;
+  transition:transform .48s cubic-bezier(.25,.65,.3,1);
+  will-change:transform;
+  box-shadow:0 5px 12px rgba(58,35,44,.06)
+ }
+ .zs-collection-modal--shelves-hidden .zs-collection-modal__merch-region{
+  transform:translate3d(0,calc(-100% - var(--zs-catalog-bar-height,60px)),0);
+  opacity:1;visibility:visible;pointer-events:none;
+  transition:transform .48s cubic-bezier(.25,.65,.3,1);
+ }
+ .zs-collection-modal__products{min-height:0}
+ @media(prefers-reduced-motion:reduce){
+  .zs-collection-modal__merch-region,.zs-collection-modal--shelves-hidden .zs-collection-modal__merch-region{transition:none}
+ }
+}
+
+/* Keep an initial landing space beneath the floating shelves, while allowing cards to scroll underneath them. */
+@media(max-width:749px){
+ .zs-collection-modal__products{
+  padding-top:var(--zs-catalog-shelf-height,220px);
+  scroll-padding-top:var(--zs-catalog-shelf-height,220px);
+ }
+}
+
+/* Amazon-style in-card quantity control, synchronized to Shopify cart. */
+@media(max-width:749px){
+ .zs-collection-modal__actions .zs-collection-modal__add[hidden],.zs-collection-modal__qty[hidden]{display:none!important}
+ .zs-collection-modal__qty{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;min-height:36px;border:2px solid #7D5867;border-radius:22px;color:#654451;background:#fff;font-size:13.75px;font-weight:450}
+ .zs-collection-modal__qty button{display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;padding:7px;border:0;background:transparent;color:#654451;cursor:pointer}
+ .zs-collection-modal__qty button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .zs-collection-modal__qty button:disabled{opacity:.45}
+ .zs-collection-modal__qty [data-zs-modal-qty-label]{white-space:nowrap;text-align:center;font-size:12.5px}
+}
+
+/* One unified cart pill: add state or embedded quantity actions, never a second Remove button. */
+@media(max-width:749px){
+ .zs-collection-modal__actions{width:100%;min-width:0}
+ .zs-collection-modal__actions>.zs-collection-modal__add,
+ .zs-collection-modal__actions>.zs-collection-modal__qty{width:100%;flex:1 1 100%;box-sizing:border-box;margin:0}
+ .zs-collection-modal__actions>.zs-collection-modal__add{min-height:38px;border-radius:22px}
+ .zs-collection-modal__actions>.zs-collection-modal__qty{min-height:38px;border-radius:22px}
+ .zs-collection-modal__actions>.zs-collection-modal__add[hidden],
+ .zs-collection-modal__actions>.zs-collection-modal__qty[hidden]{display:none!important}
+}
+
+/* Magic Wishlist: approved collection-style white circle and mauve heart. */
+.zs-collection-modal__card { position: relative; }
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart {
+  position: absolute;
+  top: 10px;
+  right: calc(46% + 10px);
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 9px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #654451;
+  cursor: pointer;
+  touch-action: manipulation;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart svg {
+  width: 26px;
+  height: 26px;
+  color: #654451;
+  pointer-events: none;
+}
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart svg path { stroke: #654451; }
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart,
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart:hover,
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart:focus,
+.zs-collection-modal__card > button.wishlist-heart-btn.zs-wishlist-test-heart:active {
+  background: #fff !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  border-radius: 50% !important;
+  opacity: 1 !important;
+  box-shadow: 0 1px 3px rgba(40,25,30,.12) !important;
+}
+
+/* Match storefront discovery typography without changing catalog geometry. */
+.zs-collection-modal,.zs-collection-modal :is(h1,h2,h3,h4,h5,h6,p,a,button,span,label,li,small,strong,em,div,input,select){letter-spacing:-.025em}
+.zs-collection-modal{font-family:var(--font-body-family);font-style:var(--font-body-style)}
+.zs-collection-modal :is(button,input,select){font-family:inherit}
+.zs-collection-modal :is(h1,h2,h3,h4,h5,h6),.zs-collection-modal__title,.zs-collection-modal__chapter-title,.zs-collection-modal__merch-heading{font-family:var(--font-heading-family);font-style:var(--font-heading-style)}
+@media(max-width:749px){
+.zs-collection-modal__bar,.zs-collection-modal__explore-toggle,.zs-collection-modal__merch-item.is-explore .zs-collection-modal__merch-image-wrap{background:#a08391;border-color:#947585;color:#fff}
+.zs-collection-modal__bar :is(button,a,span,svg),.zs-collection-modal__title,.zs-collection-modal__nav,.zs-collection-modal__merch-explore-label,.zs-collection-modal__explore-chevron{color:#fff}
+.zs-collection-modal__cart-toggle[aria-pressed=true],.zs-collection-modal__cart-toggle.is-cart-open{background:#896a79;color:#fff}
+}
+
+/* Storefront header palette and mauve catalog outlines. */
+.zs-collection-modal__bar,.zs-collection-modal__explore-toggle,.zs-collection-modal__merch-item.is-explore .zs-collection-modal__merch-image-wrap{background:#EBD3DC;border-color:#654451;color:#654451}
+.zs-collection-modal__bar :is(button,a,span,svg),.zs-collection-modal__title,.zs-collection-modal__nav,.zs-collection-modal__merch-explore-label,.zs-collection-modal__explore-chevron{color:#654451}
+.zs-collection-modal__card,.zs-collection-modal__merch-image-wrap,.zs-collection-modal__merch-region,.zs-collection-modal__explore,.zs-collection-modal__remove,.zs-collection-modal__cart-item button{border-color:#654451}
+.zs-collection-modal__merch-item.is-active .zs-collection-modal__merch-image-wrap{border-color:#654451;box-shadow:0 0 0 1px #7D5867}
+.zs-collection-modal__cart-toggle[aria-pressed=true],.zs-collection-modal__cart-toggle.is-cart-open{background:#7D5867;color:#fff}
+
+/* Keep the flower image unobstructed; save is secondary to cart actions. */
+.zs-collection-modal__actions>.wishlist-heart-btn.zs-wishlist-test-heart{position:static!important;inset:auto!important;flex:0 0 36px;width:36px!important;height:38px!important;min-width:36px!important;min-height:38px!important;margin:0!important;padding:7px!important;display:grid!important;place-items:center;border:1px solid #7D5867!important;border-radius:12px!important;background:#fff!important;color:#654451!important;box-shadow:none!important;cursor:pointer;box-sizing:border-box}
+.zs-collection-modal__actions>.wishlist-heart-btn.zs-wishlist-test-heart svg{width:21px!important;height:21px!important;pointer-events:none;color:#654451!important}
+.zs-collection-modal__actions>.wishlist-heart-btn.zs-wishlist-test-heart svg path{stroke:#654451}
+.zs-collection-modal__actions>.zs-collection-modal__add,.zs-collection-modal__actions>.zs-collection-modal__qty{flex:1 1 0;min-width:0;width:auto}
+.zs-collection-modal__actions>.zs-collection-modal__add{padding-inline:4px;white-space:nowrap}
+.zs-collection-modal__actions>.zs-collection-modal__qty button{flex:0 0 24px;width:24px;padding:4px}
+.zs-collection-modal__actions>.zs-collection-modal__qty [data-zs-modal-qty-label]{font-size:11px}
+
+/* Center collection chapter titles independently of the right-aligned count. */
+.zs-collection-modal__chapter-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:baseline;gap:4px}
+.zs-collection-modal__chapter-title{grid-column:2;text-align:center;min-width:0;overflow-wrap:anywhere}
+.zs-collection-modal__chapter-count{grid-column:3;justify-self:end}
+/* Unified dark mauve foreground; preserve white text on filled primary actions. */
+.zs-collection-modal__bar :is(button,a,span,svg),.zs-collection-modal__explore-chevron{color:#654451}
+.zs-collection-modal__cart-toggle:is([aria-pressed=true],.is-cart-open),.zs-collection-modal__cart-toggle:is([aria-pressed=true],.is-cart-open) :is(span,svg){color:#fff}
+/* Compact secondary collection shelf, preserving image dimensions. */
+.zs-collection-modal__explore{padding:6px 0 5px}
+.zs-collection-modal__explore-options{padding:4px 10px 3px;align-items:flex-start}
+.zs-collection-modal__pathway-item{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.zs-collection-modal__pathway-item .zs-collection-modal__merch-title{min-height:0}
+/* Equal outer spacing around the secondary shelf; no reserved label height. */
+.zs-collection-modal [data-zs-explore]:not([hidden]){padding:8px 0!important;height:auto!important;min-height:0!important}
+.zs-collection-modal [data-zs-explore-options]{padding:0 10px!important;height:auto!important;min-height:0!important;align-items:flex-start!important}
+.zs-collection-modal [data-zs-explore] .zs-collection-modal__explore-title{margin:0 10px 8px!important}
+.zs-collection-modal [data-zs-explore] .zs-collection-modal__pathway-item{height:auto!important;min-height:0!important;max-height:none!important;justify-content:flex-start!important}
+.zs-collection-modal [data-zs-explore] .zs-collection-modal__merch-title{height:auto!important;min-height:0!important;max-height:2.6em!important;overflow:hidden!important;margin:7px 0 0!important}
+
+/* Catalog entrance: expand upward from the Command Center. */
+@media(max-width:749px){
+ .zs-collection-modal.zs-catalog-enter[open]{animation:zsCatalogExpand .35s cubic-bezier(.2,.75,.25,1) both}
+ .zs-collection-modal.zs-catalog-enter::backdrop{background:transparent}
+ @keyframes zsCatalogExpand{
+  from{clip-path:inset(88% 4% 2% 4% round 22px);transform:translateY(12px)}
+  to{clip-path:inset(0 0 0 0 round 0);transform:translateY(0)}
+ }
+}
+@media(prefers-reduced-motion:reduce){.zs-collection-modal.zs-catalog-enter[open]{animation:none}}
+@media(max-width:749px){
+ .zs-collection-modal__bar{box-sizing:border-box;height:calc(48px + env(safe-area-inset-top,0px));min-height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0}
+ .zs-collection-modal__back{display:grid;place-items:center;width:44px;height:44px;padding:0}
+ .zs-collection-modal__back svg{display:block;width:24px;height:24px}
+}
+
+/* Command Center visual language: lighter catalog chrome. */
+@media(max-width:749px){
+ .zs-collection-modal__bar{background:#fff;border-color:#eee5e9}
+ .zs-collection-modal__merch{height:auto;min-height:0;padding:10px 10px 8px;align-items:flex-start}
+ .zs-collection-modal__merch-item{height:auto;min-height:0}
+ .zs-collection-modal__merch-title{height:2.6em;min-height:2.6em;max-height:2.6em;overflow:hidden;margin-bottom:2px}
+ .zs-collection-modal__card,.zs-collection-modal__merch-image-wrap,.zs-collection-modal__merch-region,.zs-collection-modal__explore,.zs-collection-modal__remove,.zs-collection-modal__cart-item button{border-color:#eee5e9}
+ .zs-collection-modal__merch-item.is-active .zs-collection-modal__merch-image-wrap{border-color:#a08391;box-shadow:0 0 0 1px #a08391}
+ .zs-collection-modal__merch-item.is-explore .zs-collection-modal__merch-image-wrap{background:#f6eff2;border-color:#eee5e9}
+ .zs-collection-modal__explore-toggle{width:56px;min-height:28px;margin:4px auto 7px;padding:4px 10px;border:0;border-radius:20px;background:#f6eff2}
+ .zs-collection-modal__actions>.wishlist-heart-btn.zs-wishlist-test-heart{border-color:#eee5e9!important;background:#f6eff2!important}
+}
+@media(max-width:749px){
+ .zs-collection-modal.zs-catalog-exit[open]{animation:zsCatalogRetreat .30s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
+ .zs-collection-modal.zs-catalog-exit::backdrop{background:transparent}
+ @keyframes zsCatalogRetreat{
+  from{clip-path:inset(0 0 0 0 round 0);transform:translateY(0)}
+  to{clip-path:inset(88% 4% 2% 4% round 22px);transform:translateY(12px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){.zs-collection-modal.zs-catalog-exit[open]{animation:none}}
+.zs-collection-modal__merch-item.is-featured .zs-collection-modal__merch-image-wrap{position:relative;border-color:#c3a17a;background:#fbf6ee;box-shadow:0 0 0 1px #e7d5b9}
+.zs-featured-label{position:absolute;top:4px;left:4px;right:4px;z-index:1;background:#fbf6ee;color:#79572d;border-radius:5px;font-size:10px;line-height:16px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.zs-collection-modal__merch-item.is-featured .zs-collection-modal__merch-title{color:#79572d;font-weight:450}
+
+/* Inline collection discovery, after the final product page. */
+.zs-catalog-discovery{margin:24px 0 18px;padding:16px 0 8px;border-top:1px solid #eee5e9;color:#654451}
+.zs-catalog-discovery h3{margin:0 2px 12px;font-size:19px;font-weight:500}
+.zs-catalog-discovery__rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 2px 8px;touch-action:pan-x pan-y}
+.zs-catalog-discovery__rail::-webkit-scrollbar{display:none}
+.zs-catalog-discovery__rail button{flex:0 0 38%;min-width:0;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.zs-catalog-discovery__rail img,.zs-catalog-discovery__placeholder{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#f6eff2}
+.zs-catalog-discovery__rail button>span:last-child{display:block;margin-top:7px;font-size:14px;line-height:1.3}
+
+/* Align discovery images and reserve equal caption space. */
+.zs-catalog-discovery__rail{align-items:flex-start}
+.zs-catalog-discovery__rail button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.zs-catalog-discovery__rail button>span:last-child{height:2.6em;min-height:2.6em;max-height:2.6em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.zs-catalog-discovery h3{color:#654451}
+
+.zs-catalog-discovery__group+.zs-catalog-discovery__group{margin-top:18px}
+.zs-catalog-discovery__group h4{margin:0 2px 10px;font-size:15px;font-weight:500;color:#654451}
+
+/* More Collections tile is the sole visible discovery toggle. */
+@media(max-width:749px){
+ .zs-collection-modal__explore-toggle{display:none!important}
+ .zs-collection-modal__merch{padding-bottom:5px}
+}
+
+/* Show the compact close tab only while More Collections is expanded. */
+@media(max-width:749px){
+ .zs-collection-modal__explore-toggle[aria-expanded="true"]{display:flex!important}
+}

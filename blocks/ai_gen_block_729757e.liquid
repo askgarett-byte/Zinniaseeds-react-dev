@@ -1,0 +1,250 @@
+{% doc %}
+  @prompt
+    Add a collapsible product description section with a "Read More" / "Read Less" toggle button. By default, the description should be truncated to a set number of lines (e.g. 3-4 lines), and clicking "Read More" expands it to show the full content. Clicking "Read Less" collapses it back. The button should be styled to match the store's existing theme colors and typography.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-product-description-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    color: {{ block.settings.text_color }};
+    font-family: inherit;
+    font-size: {{ block.settings.text_size }}px;
+    line-height: 1.6;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__content {
+    overflow: hidden;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__content:not([data-expanded="true"]) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: {{ block.settings.collapsed_lines }};
+    line-clamp: {{ block.settings.collapsed_lines }};
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__content p:first-child {
+    margin-top: 0;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_color }};
+    border-radius: {{ block.settings.button_radius }}px;
+    background: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    font: inherit;
+    font-size: 0.95em;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__toggle:hover {
+    opacity: 0.82;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__toggle:focus-visible {
+    outline: 3px solid {{ block.settings.focus_color }};
+    outline-offset: 3px;
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__icon {
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+
+  .ai-product-description-{{ ai_gen_id }}__toggle[aria-expanded="true"] .ai-product-description-{{ ai_gen_id }}__icon {
+    transform: rotate(225deg) translate(-1px, -1px);
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-product-description-{{ ai_gen_id }} {
+      width: 100%;
+    }
+  }
+{% endstyle %}
+
+<product-description-toggle-{{ ai_gen_id }}
+  class="ai-product-description-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div
+    id="ai-product-description-content-{{ ai_gen_id }}"
+    class="ai-product-description-{{ ai_gen_id }}__content"
+    data-expanded="false"
+  >
+    {{ product.description }}
+  </div>
+  <button
+    type="button"
+    class="ai-product-description-{{ ai_gen_id }}__toggle"
+    aria-expanded="false"
+    aria-controls="ai-product-description-content-{{ ai_gen_id }}"
+  >
+    <span class="ai-product-description-{{ ai_gen_id }}__label">{{ block.settings.read_more_label }}</span>
+    <span class="ai-product-description-{{ ai_gen_id }}__icon" aria-hidden="true"></span>
+  </button>
+</product-description-toggle-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ProductDescriptionToggle{{ ai_gen_id }} extends HTMLElement {
+      connectedCallback() {
+        this.content = this.querySelector('.ai-product-description-{{ ai_gen_id }}__content');
+        this.button = this.querySelector('.ai-product-description-{{ ai_gen_id }}__toggle');
+        this.label = this.querySelector('.ai-product-description-{{ ai_gen_id }}__label');
+        this.expandedLabel = {{ block.settings.read_less_label | json }};
+        this.collapsedLabel = {{ block.settings.read_more_label | json }};
+
+        if (!this.content || !this.button || !this.content.textContent.trim()) {
+          if (this.button) this.button.hidden = true;
+          return;
+        }
+
+        this.button.addEventListener('click', this.toggle.bind(this));
+        this.updateVisibility();
+      }
+
+      toggle() {
+        var expanded = this.button.getAttribute('aria-expanded') === 'true';
+        this.button.setAttribute('aria-expanded', String(!expanded));
+        this.content.setAttribute('data-expanded', String(!expanded));
+        this.label.textContent = expanded ? this.collapsedLabel : this.expandedLabel;
+      }
+
+      updateVisibility() {
+        requestAnimationFrame(function() {
+          var isOverflowing = this.content.scrollHeight > this.content.clientHeight + 1;
+          if (!isOverflowing) this.button.hidden = true;
+        }.bind(this));
+      }
+    }
+
+    if (!customElements.get('product-description-toggle-{{ ai_gen_id }}')) {
+      customElements.define('product-description-toggle-{{ ai_gen_id }}', ProductDescriptionToggle{{ ai_gen_id }});
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Collapsible description",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "range",
+      "id": "collapsed_lines",
+      "label": "Collapsed lines",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "text",
+      "id": "read_more_label",
+      "label": "Expand label",
+      "default": "Read More"
+    },
+    {
+      "type": "text",
+      "id": "read_less_label",
+      "label": "Collapse label",
+      "default": "Read Less"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Background",
+      "default": "#797068"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "focus_color",
+      "label": "Focus outline",
+      "default": "#001128"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collapsible description"
+    }
+  ],
+  "tag": null,
+  "class": "collapsible-description-block"
+}
+{% endschema %}

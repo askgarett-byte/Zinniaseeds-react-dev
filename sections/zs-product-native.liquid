@@ -1,0 +1,537 @@
+{% comment %} ZINNIASEEDS NATIVE PRODUCT TEMPLATE v08 - NO INSTANT RUNTIME {% endcomment %}
+{{ 'zs-product-native.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'zs-product-native.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign growing = product.metafields.custom.growing_info
+  assign flower_type = product.metafields.custom.flower_type
+  assign seed_color = product.metafields.custom.seed_color
+  assign bloom_form = product.metafields.custom.bloom_form
+  assign fact_sun = product.metafields.custom.sun.value | default: product.metafields.custom.sun
+  assign fact_germ = product.metafields.custom.germination.value | default: product.metafields.custom.germination
+  assign fact_maturity = product.metafields.custom.days_to_bloom.value | default: product.metafields.custom.days_to_bloom
+  assign fact_height = product.metafields.custom.height.value | default: product.metafields.custom.height
+  assign hero = product.selected_or_first_available_variant.featured_image | default: product.featured_image
+  assign main_form_id = 'zs-product-form-' | append: section.id
+-%}
+
+{% assign growing_items = '' | split: ',' %}
+{% if growing != blank %}
+  {% assign growing_raw = growing.value | newline_to_br %}
+  {% if growing_raw contains '•' %}
+    {% assign growing_items = growing_raw | replace: '<br />', ' ' | split: '•' %}
+  {% else %}
+    {% assign growing_items = growing_raw | split: '<br />' %}
+  {% endif %}
+{% endif %}
+
+{% assign pack_note = '' %}
+{% if product.description contains '<strong>' %}
+  {% assign desc_parts = product.description | split: '<strong>' %}
+  {% assign pack_note = desc_parts[1] | split: '</strong>' | first | strip_html | strip %}
+{% endif %}
+
+<section class="zs-pdp page-width" data-zs-product-section="{{ section.id }}" data-zs-default-variant="{{ product.selected_or_first_available_variant.id }}" data-zs-default-available="{{ product.selected_or_first_available_variant.available }}">
+  <div class="zs-mobile-back">
+    <a href="{{ routes.all_products_collection_url }}" data-zs-back class="zs-back">← Back to results</a>
+  </div>
+  <div class="zs-pdp__grid">
+    <div class="zs-pdp__media">
+      <div class="zs-gallery" data-zs-gallery>
+        <div class="zs-gallery__stage">
+          {% if hero %}
+            <img data-zs-hero src="{{ hero | image_url: width: 1600 }}" alt="{{ hero.alt | default: product.title | escape }}" width="{{ hero.width }}" height="{{ hero.height }}" fetchpriority="high">
+          {% endif %}
+          {% if product.compare_at_price_max > product.price %}<span class="zs-sale">Sale</span>{% endif %}
+        </div>
+        {% if product.images.size > 1 %}
+          <div class="zs-gallery__thumbs" aria-label="Product images">
+            {% if hero %}
+              <button type="button" class="zs-thumb is-active" data-zs-image="{{ hero | image_url: width: 1600 }}" data-zs-alt="{{ hero.alt | default: product.title | escape }}"><img src="{{ hero | image_url: width: 180 }}" alt="" width="90" height="90"></button>
+            {% endif %}
+            {% for image in product.images %}
+              {% if hero and image.id == hero.id %}{% continue %}{% endif %}
+              <button type="button" class="zs-thumb" data-zs-image="{{ image | image_url: width: 1600 }}" data-zs-alt="{{ image.alt | default: product.title | escape }}"><img src="{{ image | image_url: width: 180 }}" alt="" width="90" height="90" loading="lazy"></button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      <div data-zs-facts-desktop></div>
+
+    </div>
+
+    <div class="zs-pdp__info">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'back' %}
+            <div class="zs-back-block" {{ block.shopify_attributes }}><a href="{{ routes.all_products_collection_url }}" data-zs-back class="zs-back">{{ block.settings.label | escape }}</a></div>
+          {% when 'title' %}
+            <div {{ block.shopify_attributes }}><h1>{{ product.title }}</h1></div>
+          {% when 'price' %}
+            <div {{ block.shopify_attributes }}>
+              <div class="zs-price" data-zs-price>{{ product.selected_or_first_available_variant.price | money }}</div>
+              {% if block.settings.show_compare_at and product.compare_at_price_max > product.price %}<div class="zs-compare">{{ product.selected_or_first_available_variant.compare_at_price | money }}</div>{% endif %}
+            </div>
+          {% when 'description' %}
+            <div class="zs-description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+          {% when 'buy_buttons' %}
+            <div {{ block.shopify_attributes }}>
+              <product-form class="product-form" data-section-id="{{ section.id }}">
+                <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+                {% form 'product', product, id: main_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' %}
+                  <input class="product-variant-id" type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  {% unless product.has_only_default_variant %}
+                    <label class="zs-variant-label" for="ZsVariant-{{ section.id }}">Option</label>
+                    <select id="ZsVariant-{{ section.id }}" class="zs-variant" data-zs-variant>
+                      {% for variant in product.variants %}<option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-available="{{ variant.available }}" {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %}>{{ variant.title }}{% unless variant.available %} — Sold out{% endunless %}</option>{% endfor %}
+                    </select>
+                  {% endunless %}
+                  <div class="zs-buy-row">
+                    <button id="ProductSubmitButton-{{ section.id }}" type="submit" name="add" class="product-form__submit button button--primary zs-add" {% unless product.selected_or_first_available_variant.available %}disabled aria-disabled="true"{% endunless %}>
+                      <span>{% if product.selected_or_first_available_variant.available %}{{ block.settings.button_label | escape }}{% else %}Sold out{% endif %}</span>{% render 'loading-spinner' %}
+                    </button>
+                  </div>
+                {% endform %}
+              </product-form>
+            </div>
+          {% when 'service' %}
+            <ul class="zs-service" {{ block.shopify_attributes }}>{% if block.settings.text_1 != blank %}<li>{{ block.settings.text_1 | escape }}</li>{% endif %}{% if block.settings.text_2 != blank %}<li>{{ block.settings.text_2 | escape }}</li>{% endif %}</ul>
+          {% when 'pairs' %}
+            {% case block.settings.product_source %}
+              {% when 'more_like_this' %}
+                {% assign pair_source = product.metafields.custom.more_like_this.value %}
+              {% when 'pairs_well_with' %}
+                {% assign pair_source = product.metafields.custom.pairs_well_with.value %}
+              {% else %}
+                {% assign pair_source = block.settings.products %}
+                {% if pair_source == blank %}
+                  {% assign pair_source = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value %}
+                {% endif %}
+            {% endcase %}
+            {% if pair_source != blank %}
+              {% assign zs_grid_limit = block.settings.columns | times: block.settings.rows %}
+              {% if zs_grid_limit > block.settings.products_to_show %}{% assign zs_grid_limit = block.settings.products_to_show %}{% endif %}
+              {% if block.settings.collapsible %}
+                <details class="zs-pairs zs-pairs--{{ block.settings.card_size }} zs-pairs--collapsible" style="--zs-pair-columns: {{ block.settings.columns }}; --zs-pairs-pad-top: {{ block.settings.padding_top }}px; --zs-pairs-pad-bottom: {{ block.settings.padding_bottom }}px;" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary class="zs-pairs__summary"><span class="zs-eyebrow">{{ block.settings.heading | escape }}</span><span class="zs-pairs__toggle" aria-hidden="true">+</span></summary>
+                  <div class="zs-pairs__grid">
+              {% else %}
+                <div class="zs-pairs zs-pairs--{{ block.settings.card_size }}" style="--zs-pair-columns: {{ block.settings.columns }}; --zs-pairs-pad-top: {{ block.settings.padding_top }}px; --zs-pairs-pad-bottom: {{ block.settings.padding_bottom }}px;" {{ block.shopify_attributes }}>
+                  <p class="zs-eyebrow">{{ block.settings.heading | escape }}</p>
+                  <div class="zs-pairs__grid">
+              {% endif %}
+                  {% for pair_product in pair_source limit: zs_grid_limit %}
+                    {% if pair_product.available %}
+                      {% assign pv = pair_product.selected_or_first_available_variant %}
+                      <article class="zs-pair">
+                        <a href="{{ pair_product.url }}" class="zs-pair__image">{% if pair_product.featured_image %}<img src="{{ pair_product.featured_image | image_url: width: 440 }}" alt="{{ pair_product.featured_image.alt | default: pair_product.title | escape }}" width="220" height="220" loading="lazy">{% endif %}</a>
+                        <a href="{{ pair_product.url }}" class="zs-pair__title">{{ pair_product.title }}</a>
+                        <div class="zs-pair__footer">
+                          {% if block.settings.show_price %}<span class="zs-pair__price">{{ pv.price | money }}</span>{% endif %}
+                          {% if block.settings.show_quick_add %}
+                            {% assign pv_in_cart = false %}
+                            {% for cart_item in cart.items %}
+                              {% if cart_item.variant_id == pv.id %}{% assign pv_in_cart = true %}{% break %}{% endif %}
+                            {% endfor %}
+                            <button
+                              type="button"
+                              class="zs-pair__add{% if pv_in_cart %} is-added{% endif %}"
+                              data-zs-silent-add
+                              data-variant-id="{{ pv.id }}"
+                              data-add-label="+ {{ block.settings.add_label | escape }}"
+                              data-added-label="✓ Added"
+                              aria-label="{% if pv_in_cart %}{{ pair_product.title | escape }} is in cart{% else %}Add {{ pair_product.title | escape }} to cart{% endif %}"
+                              aria-pressed="{{ pv_in_cart }}"
+                            ><span>{% if pv_in_cart %}✓ Added{% else %}+ {{ block.settings.add_label | escape }}{% endif %}</span></button>
+                          {% endif %}
+                        </div>
+                      </article>
+                    {% endif %}
+                  {% endfor %}
+                  </div>
+                {% if block.settings.collapsible %}</details>{% else %}</div>{% endif %}
+            {% endif %}
+          {% when 'quick_facts' %}
+            <details class="zs-facts zs-facts--block zs-facts--responsive" data-zs-facts {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.heading | escape }} <span aria-hidden="true">+</span></summary>
+              <dl>
+                {% if block.settings.fact_flower and flower_type != blank %}<div><dt>Flower</dt><dd>{{ flower_type.value | join: ', ' }}</dd></div>{% endif %}
+                {% if block.settings.fact_color and seed_color != blank %}<div><dt>Color</dt><dd>{{ seed_color.value | join: ', ' }}</dd></div>{% endif %}
+                {% if block.settings.fact_bloom_form and bloom_form != blank %}<div><dt>Bloom Form</dt><dd>{{ bloom_form.value | join: ', ' }}</dd></div>{% endif %}
+                {% if block.settings.fact_days and fact_maturity != blank %}<div><dt>Days to Bloom</dt><dd>{{ fact_maturity }}</dd></div>{% endif %}
+                {% if block.settings.fact_sun and fact_sun != blank %}<div><dt>Sun</dt><dd>{{ fact_sun }}</dd></div>{% endif %}
+                {% if block.settings.fact_germination and fact_germ != blank %}<div><dt>Germination</dt><dd>{{ fact_germ }}</dd></div>{% endif %}
+                {% if block.settings.fact_height and fact_height != blank %}<div><dt>Height</dt><dd>{{ fact_height }}</dd></div>{% endif %}
+                {% if block.settings.fact_packet and pack_note != blank %}<div><dt>In the Packet</dt><dd>{{ pack_note }}</dd></div>{% endif %}
+                {% if block.settings.fact_category and product.type != blank %}<div><dt>Category</dt><dd>{{ product.type }}</dd></div>{% endif %}
+              </dl>
+            </details>
+
+          {% when 'growing' %}
+            {% if growing != blank %}
+              <details class="zs-growing" style="--zs-growing-space-top: {{ block.settings.padding_top }}px; --zs-growing-space-bottom: {{ block.settings.padding_bottom }}px;" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.heading | escape }} <span>+</span></summary>
+                <ul>{% for item in growing_items %}{% assign line = item | strip %}{% if line == blank %}{% continue %}{% endif %}{% if line contains ':' %}{% assign line_label = line | split: ':' | first | strip %}{% assign line_detail = line | remove_first: line_label | remove_first: ':' | strip %}<li><strong>{{ line_label }}</strong><span>{{ line_detail }}</span></li>{% else %}<li><span>{{ line }}</span></li>{% endif %}{% endfor %}</ul>
+              </details>
+            {% endif %}
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if section.settings.show_mobile_sticky %}
+  <div class="zs-mobile-buy" style="
+    --zs-float-width: {{ section.settings.float_width }}%;
+    --zs-float-height: {{ section.settings.float_height }}px;
+    --zs-float-radius: {{ section.settings.float_radius }}px;
+    --zs-float-bottom: {{ section.settings.float_bottom }}px;
+    --zs-float-side: {{ section.settings.float_side }}px;
+    --zs-float-bg: {{ section.settings.float_bg }};
+    --zs-float-text: {{ section.settings.float_text }};
+    --zs-float-border: {{ section.settings.float_border }};
+    --zs-float-opacity: {{ section.settings.float_opacity | divided_by: 100.0 }};
+    --zs-float-blur: {{ section.settings.float_blur }}px;
+    --zs-float-shadow: {% if section.settings.float_shadow %}0 6px 22px rgba(0,0,0,.18){% else %}none{% endif %};
+  ">
+    <button type="button" class="button button--primary" data-zs-sticky-add {% unless product.selected_or_first_available_variant.available %}disabled aria-disabled="true"{% endunless %}>{% if product.selected_or_first_available_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+  </div>
+  {% endif %}
+</section>
+
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "ZinniaSeeds Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_sticky",
+      "label": "Show sticky Add to Cart",
+      "default": true
+    },
+    { "type": "header", "content": "Floating mobile button" },
+    { "type": "color", "id": "float_bg", "label": "Button background HEX", "default": "#F9D9D9" },
+    { "type": "color", "id": "float_text", "label": "Button text HEX", "default": "#222222" },
+    { "type": "color", "id": "float_border", "label": "Button border HEX", "default": "#FFFFFF" },
+    { "type": "range", "id": "float_width", "label": "Button width (%)", "min": 50, "max": 100, "step": 5, "default": 100 },
+    { "type": "range", "id": "float_height", "label": "Button height (px)", "min": 40, "max": 80, "step": 2, "default": 52 },
+    { "type": "range", "id": "float_radius", "label": "Corner radius (px)", "min": 0, "max": 50, "step": 2, "default": 30 },
+    { "type": "range", "id": "float_bottom", "label": "Bottom spacing (px)", "min": 0, "max": 60, "step": 2, "default": 12 },
+    { "type": "range", "id": "float_side", "label": "Side spacing (px)", "min": 0, "max": 32, "step": 2, "default": 16 },
+    { "type": "range", "id": "float_opacity", "label": "Background opacity (%)", "min": 40, "max": 100, "step": 5, "default": 95 },
+    { "type": "range", "id": "float_blur", "label": "Glass blur (px)", "min": 0, "max": 24, "step": 2, "default": 8 },
+    { "type": "checkbox", "id": "float_shadow", "label": "Show button shadow", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "back",
+      "name": "Back to Results",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "\u2190 Back to results"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Product Title",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_compare_at",
+          "label": "Show compare-at price",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Add to Cart",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Add to cart"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "Service Messages",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Message 1",
+          "default": "Fast shipping"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Message 2",
+          "default": "Free shipping on orders $50+"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "name": "Recommendation group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "More Like This"
+        },
+        {
+          "type": "select",
+          "id": "product_source",
+          "label": "Product source",
+          "options": [
+            { "value": "manual", "label": "Manual" },
+            { "value": "more_like_this", "label": "More Like This" },
+            { "value": "pairs_well_with", "label": "Pairs Well With" }
+          ],
+          "default": "manual"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Manual products",
+          "limit": 12
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "label": "Products to show",
+          "default": 4
+        },
+        {
+          "type": "select",
+          "id": "card_size",
+          "label": "Card size",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "range",
+          "id": "columns",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "label": "Columns",
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "rows",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "label": "Rows",
+          "default": 2
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "Show price",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quick_add",
+          "label": "Show quick add",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "Quick-add label",
+          "default": "Add"
+        },
+        {
+          "type": "checkbox",
+          "id": "collapsible",
+          "label": "Collapsible",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "label": "Top padding",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "label": "Bottom padding",
+          "default": 24
+        }
+      ]
+    },
+    {
+      "type": "quick_facts",
+      "name": "Quick Facts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick Facts"
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_flower",
+          "label": "Show flower",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_color",
+          "label": "Show color",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_bloom_form",
+          "label": "Show bloom form",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_days",
+          "label": "Show days to bloom",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_sun",
+          "label": "Show sun",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_germination",
+          "label": "Show germination",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_height",
+          "label": "Show height",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_packet",
+          "label": "Show packet quantity",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "fact_category",
+          "label": "Show category",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "growing",
+      "name": "Growing Information",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Growing Information"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "label": "Top spacing",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "label": "Bottom spacing",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZinniaSeeds Product"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,43 @@
+<section class="zs-discovery zs-discovery--editorial page-width color-scheme-1 gradient" data-zs-personalized data-account="{% if customer %}true{% else %}false{% endif %}">
+  {% if customer %}
+  <div data-zs-personal-results hidden>
+    <div class="zs-discovery__heading"><h2>Picked for Your Garden</h2><div class="zs-discovery__controls"><button type="button" aria-label="Scroll left" data-shelf-step="-1">&#8249;</button><button type="button" aria-label="Scroll right" data-shelf-step="1">&#8250;</button></div></div>
+    <div class="zs-discovery__track" tabindex="0" role="region" aria-label="Picked for Your Garden"></div>
+  </div>
+  <p data-zs-personal-invite hidden>Tell us what you love growing. <button type="button" data-zs-personal-edit style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0">Choose your growing preferences</button></p>
+  {% assign mappings = 'Pastel zinnias:pastel-zinnias|Muted colorways:soft-neutrals|Muted colorways:romantic-blush|Breeding projects:breeding-mixes|Rare & unusual varieties:breeding-mixes|Cosmos:cosmos|Snapdragons:snapdragons' | split: '|' %}
+  {% for mapping in mappings %}
+    {% assign pair = mapping | split: ':' %}{% assign c = collections[pair[1]] %}
+    <template data-zs-personal-interest="{{ pair[0] | escape }}">
+      {% for p in c.products limit: 12 %}{% if p.available %}{% render 'zs-discovery-card', item: p, shelf_collection: c, kind: 'Seed selection', interest: pair[0], presentation: 'editorial' %}{% endif %}{% endfor %}
+    </template>
+  {% endfor %}
+  {% endif %}
+</section>
+<style>[data-zs-personalized] [hidden]{display:none!important}</style>
+<script>
+(function(){
+ const root=document.querySelector('[data-zs-personalized]');if(!root||root.dataset.account!=='true')return;
+ const results=root.querySelector('[data-zs-personal-results]'),track=results.querySelector('.zs-discovery__track'),invite=root.querySelector('[data-zs-personal-invite]');
+ let seq=0;
+ async function refresh(){
+ const v=++seq;
+ try{
+ const r=await fetch('/apps/zs-companion?mode=preferences',{credentials:'same-origin',cache:'no-store'}),data=await r.json();
+ if(!r.ok||!Array.isArray(data.interests)||v!==seq)return;
+ const groups=[...root.querySelectorAll('template[data-zs-personal-interest]')].filter(t=>data.interests.includes(t.dataset.zsPersonalInterest)).map(t=>[...t.content.children]);
+ const seen=new Set(),fragment=document.createDocumentFragment();
+ for(let i=0;i<12&&seen.size<12;i++){for(const group of groups){const card=group[i];if(!card||seen.has(card.dataset.contentId)||seen.size>=12)continue;seen.add(card.dataset.contentId);fragment.append(card.cloneNode(true));}}
+ track.replaceChildren(fragment);results.hidden=!seen.size;invite.hidden=data.interests.length>0;
+ }catch{}
+ }
+ root.querySelector('[data-zs-personal-edit]').addEventListener('click',()=>{
+ const trigger=document.querySelector('.zs-control-center [data-zs-control-you]'),drawer=document.getElementById('zs-you-drawer');
+ if(trigger&&drawer&&getComputedStyle(trigger.closest('.zs-control-center')).display!=='none'){if(drawer.hidden)trigger.click();drawer.querySelector('[data-zs-you-preferences]')?.click();}
+ else location.href={{ routes.account_url | json }};
+ });
+ document.addEventListener('zs:preferences-saved',refresh);
+ refresh();
+})();
+</script>
+<style>[data-zs-personalized]{padding-top:24px}</style>

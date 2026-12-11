@@ -1,0 +1,271 @@
+{% doc %}
+  @prompt
+    Create a site entry pop-up that appears when a visitor first lands on the store. The pop-up should display a shipping terms agreement message. When the visitor clicks the "I Agree" button, the overlay and pop-up must immediately hide and be removed from the page so the visitor can fully interact with the site. Use JavaScript to listen for the button click event, then set display:none on both the overlay and modal, and store the agreement in sessionStorage so the pop-up does not appear again during the same visit. Make sure the button click handler is correctly bound after the DOM loads. The pop-up should be mobile-friendly with a clean minimal design matching the store style.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-shipping-agreement-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(28, 34, 40, 0.72);
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__modal {
+    width: min(100%, 460px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 36px 32px;
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    box-shadow: 0 16px 40px rgba(0, 17, 40, 0.2);
+    text-align: center;
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__title {
+    margin: 0 0 14px;
+    color: {{ block.settings.text_color }};
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__message {
+    margin: 0 0 26px;
+    color: {{ block.settings.text_color }};
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid {{ block.settings.button_color }};
+    border-radius: {{ block.settings.button_radius }}px;
+    background: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__button:hover {
+    filter: brightness(0.92);
+  }
+
+  .ai-shipping-agreement-{{ ai_gen_id }}__button:focus-visible {
+    outline: 3px solid {{ block.settings.focus_color }};
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-shipping-agreement-{{ ai_gen_id }}__overlay {
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .ai-shipping-agreement-{{ ai_gen_id }}__modal {
+      padding: 28px 22px;
+      border-radius: {{ block.settings.border_radius }}px;
+    }
+
+    .ai-shipping-agreement-{{ ai_gen_id }}__title {
+      font-size: 22px;
+    }
+  }
+{% endstyle %}
+
+<shipping-agreement-{{ ai_gen_id }}
+  class="ai-shipping-agreement-{{ ai_gen_id }}"
+  data-storage-key="{{ block.settings.storage_key | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div
+    class="ai-shipping-agreement-{{ ai_gen_id }}__overlay"
+    data-shipping-overlay
+    role="presentation"
+  >
+    <section
+      class="ai-shipping-agreement-{{ ai_gen_id }}__modal"
+      data-shipping-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ai-shipping-title-{{ ai_gen_id }}"
+      aria-describedby="ai-shipping-message-{{ ai_gen_id }}"
+    >
+      <h2 id="ai-shipping-title-{{ ai_gen_id }}" class="ai-shipping-agreement-{{ ai_gen_id }}__title">
+        {{ block.settings.title | escape }}
+      </h2>
+      <div id="ai-shipping-message-{{ ai_gen_id }}" class="ai-shipping-agreement-{{ ai_gen_id }}__message">
+        {{ block.settings.message | escape | newline_to_br }}
+      </div>
+      <button type="button" class="ai-shipping-agreement-{{ ai_gen_id }}__button" data-shipping-agree>
+        {{ block.settings.button_label | escape }}
+      </button>
+    </section>
+  </div>
+</shipping-agreement-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ShippingAgreement{{ ai_gen_id }} extends HTMLElement {
+      connectedCallback() {
+        this.overlay = this.querySelector('[data-shipping-overlay]');
+        this.modal = this.querySelector('[data-shipping-modal]');
+        this.button = this.querySelector('[data-shipping-agree]');
+        this.storageKey = this.dataset.storageKey;
+
+        if (!this.overlay || !this.modal || !this.button) return;
+
+        try {
+          if (sessionStorage.getItem(this.storageKey) === 'agreed') {
+            this.remove();
+            return;
+          }
+        } catch (error) {}
+
+        this.button.addEventListener('click', this.handleAgreement.bind(this));
+      }
+
+      handleAgreement() {
+        try {
+          sessionStorage.setItem(this.storageKey, 'agreed');
+        } catch (error) {}
+
+        this.overlay.style.display = 'none';
+        this.modal.style.display = 'none';
+        this.remove();
+      }
+    }
+
+    if (!customElements.get('shipping-agreement-{{ ai_gen_id }}')) {
+      customElements.define('shipping-agreement-{{ ai_gen_id }}', ShippingAgreement{{ ai_gen_id }});
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Shipping terms popup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shipping terms"
+    },
+    {
+      "type": "textarea",
+      "id": "message",
+      "label": "Message",
+      "default": "Please review and agree to our shipping terms before continuing to shop."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "I Agree"
+    },
+    {
+      "type": "text",
+      "id": "storage_key",
+      "label": "Session key",
+      "default": "zinnia_shipping_terms_agreed"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#d9d5d1"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button",
+      "default": "#797068"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "focus_color",
+      "label": "Focus outline",
+      "default": "#001128"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Modal corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shipping terms popup"
+    }
+  ],
+  "tag": null,
+  "class": "shipping-terms-popup-block"
+}
+{% endschema %}

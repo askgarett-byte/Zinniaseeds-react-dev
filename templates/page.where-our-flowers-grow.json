@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "zs-customer-blooms-map",
+      "settings": {
+        "eyebrow": "ZINNIASEEDS.COM",
+        "heading": "Garden Community",
+        "intro": "<p>Welcome to our Garden Community. Discover what fellow growers are growing, share your own flowers, and follow along as gardens across the country come to life.</p>",
+        "map_heading": "Where Our Flowers Grow",
+        "map_hint": "Select a state to explore its gardens",
+        "map_caption": "Discover where our flowers are growing and the people growing them.",
+        "gallery_eyebrow": "GARDEN COMMUNITY",
+        "empty_title": "Explore the map",
+        "empty_text": "Select a state to discover its gardens.",
+        "ink": "#65565d",
+        "blush": "#f9d9d9",
+        "paper": "#fff9f9"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
+

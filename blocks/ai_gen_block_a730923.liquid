@@ -1,0 +1,405 @@
+{% doc %}
+  @prompt
+    Create a pop-up modal that appears when a customer clicks the checkout button in the cart drawer or cart page. The pop-up should display a customizable shipping terms agreement message that customers must acknowledge by clicking "I Agree" before proceeding to checkout. If the customer closes the pop-up without agreeing, they should stay on the cart. Include a close button, scrollable text area, and an "I Agree" button that redirects to checkout. This must intercept both the cart drawer checkout button and the cart page checkout button. Style to match the store theme.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-checkout-agreement-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__dialog[hidden] {
+    display: none;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__panel {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: min(90vh, 680px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 24px 12px;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__title {
+    margin: 0;
+    color: {{ block.settings.text_color }};
+    font-family: {{ block.settings.heading_font.family }}, sans-serif;
+    font-size: {{ block.settings.heading_size }}px;
+    line-height: 1.2;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__close {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: {{ block.settings.text_color }};
+    background: transparent;
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__close:hover,
+  .ai-checkout-agreement-{{ ai_gen_id }}__close:focus-visible {
+    background: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__content {
+    margin: 0 24px;
+    padding: 4px 16px 20px 0;
+    overflow-y: auto;
+    font-family: {{ block.settings.body_font.family }}, sans-serif;
+    font-size: {{ block.settings.body_size }}px;
+    line-height: 1.55;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__content p:first-child {
+    margin-top: 0;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 24px 24px;
+    border-top: 1px solid {{ block.settings.border_color }};
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__agree {
+    min-width: 130px;
+    padding: 13px 22px;
+    color: {{ block.settings.button_text_color }};
+    background: {{ block.settings.button_color }};
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_color }};
+    border-radius: {{ block.settings.button_radius }}px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__agree:hover,
+  .ai-checkout-agreement-{{ ai_gen_id }}__agree:focus-visible {
+    filter: brightness(0.9);
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__close:focus-visible,
+  .ai-checkout-agreement-{{ ai_gen_id }}__agree:focus-visible {
+    outline: 3px solid {{ block.settings.focus_color }};
+    outline-offset: 2px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-checkout-agreement-{{ ai_gen_id }}__dialog {
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .ai-checkout-agreement-{{ ai_gen_id }}__panel {
+      max-height: 88vh;
+    }
+  }
+{% endstyle %}
+
+<checkout-agreement-{{ ai_gen_id }}
+  class="ai-checkout-agreement-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div
+    class="ai-checkout-agreement-{{ ai_gen_id }}__dialog"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ai-checkout-agreement-title-{{ ai_gen_id }}"
+  >
+    <div class="ai-checkout-agreement-{{ ai_gen_id }}__panel">
+      <div class="ai-checkout-agreement-{{ ai_gen_id }}__header">
+        <h2 id="ai-checkout-agreement-title-{{ ai_gen_id }}" class="ai-checkout-agreement-{{ ai_gen_id }}__title">
+          {{ block.settings.title | escape }}
+        </h2>
+        <button type="button" class="ai-checkout-agreement-{{ ai_gen_id }}__close" aria-label="Close shipping terms">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="ai-checkout-agreement-{{ ai_gen_id }}__content" tabindex="0">
+        {{ block.settings.message }}
+      </div>
+      <div class="ai-checkout-agreement-{{ ai_gen_id }}__actions">
+        <button type="button" class="ai-checkout-agreement-{{ ai_gen_id }}__agree">
+          {{ block.settings.agree_label | escape }}
+        </button>
+      </div>
+    </div>
+  </div>
+</checkout-agreement-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CheckoutAgreement{{ ai_gen_id }} extends HTMLElement {
+      connectedCallback() {
+        if (this.initialized) return;
+        this.initialized = true;
+        this.dialog = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__dialog');
+        this.closeButton = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__close');
+        this.agreeButton = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__agree');
+        this.lastFocused = null;
+        this.checkoutUrl = '{{ routes.checkout_url }}';
+        this.handleClick = this.handleClick.bind(this);
+        this.handleKeydown = this.handleKeydown.bind(this);
+        document.addEventListener('click', this.handleClick, true);
+        this.closeButton.addEventListener('click', () => this.close());
+        this.dialog.addEventListener('click', (event) => {
+          if (event.target === this.dialog) this.close();
+        });
+        this.agreeButton.addEventListener('click', () => {
+          this.close();
+          window.location.href = this.checkoutUrl;
+        });
+      }
+
+      isCheckoutButton(element) {
+        if (!element || !element.closest) return false;
+        const button = element.closest('button, input[type="submit"], a');
+        if (!button) return false;
+        const form = button.form || button.closest('form');
+        const text = (button.textContent || button.value || button.getAttribute('aria-label') || '').toLowerCase();
+        const name = (button.name || '').toLowerCase();
+        const href = (button.getAttribute('href') || '').toLowerCase();
+        return !!(
+          (form && /checkout/.test(form.action || '') && !/cart\/add/.test(form.action || '')) ||
+          /checkout/.test(name) ||
+          /checkout/.test(text) ||
+          /\/checkout/.test(href)
+        );
+      }
+
+      handleClick(event) {
+        if (!this.isCheckoutButton(event.target)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.lastFocused = event.target.closest('button, input[type="submit"], a') || document.activeElement;
+        this.open();
+      }
+
+      open() {
+        this.dialog.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        this.closeButton.focus();
+        document.addEventListener('keydown', this.handleKeydown);
+      }
+
+      close() {
+        this.dialog.hidden = true;
+        document.documentElement.style.overflow = '';
+        document.removeEventListener('keydown', this.handleKeydown);
+        if (this.lastFocused && document.contains(this.lastFocused)) this.lastFocused.focus();
+      }
+
+      handleKeydown(event) {
+        if (event.key === 'Escape') this.close();
+      }
+    }
+
+    if (!customElements.get('checkout-agreement-{{ ai_gen_id }}')) {
+      customElements.define('checkout-agreement-{{ ai_gen_id }}', CheckoutAgreement{{ ai_gen_id }});
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Checkout agreement",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Agreement content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Please review shipping terms"
+    },
+    {
+      "type": "richtext",
+      "id": "message",
+      "label": "Message",
+      "default": "<p>Please review and acknowledge our shipping terms before continuing to checkout. Orders are shipped using the available service selected at checkout, and delivery dates are estimates.</p><p>By clicking I Agree, you confirm that you understand and accept these shipping terms.</p>"
+    },
+    {
+      "type": "text",
+      "id": "agree_label",
+      "label": "Agree button label",
+      "default": "I Agree"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "dm_sans_n5"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "jost_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 18,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors and shape"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button",
+      "default": "#797068"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#D8D2CE"
+    },
+    {
+      "type": "color",
+      "id": "focus_color",
+      "label": "Focus outline",
+      "default": "#001128"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Button border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Checkout agreement"
+    }
+  ],
+  "tag": null,
+  "class": "checkout-agreement-block"
+}
+{% endschema %}

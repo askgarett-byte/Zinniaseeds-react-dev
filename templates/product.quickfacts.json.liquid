@@ -1,0 +1,25 @@
+{%- liquid
+  assign flower_type = product.metafields.custom.flower_type
+  assign seed_color = product.metafields.custom.seed_color
+  assign bloom_form = product.metafields.custom.bloom_form
+  assign fact_sun = product.metafields.custom.sun.value | default: product.metafields.custom.sun
+  assign fact_germ = product.metafields.custom.germination.value | default: product.metafields.custom.germination
+  assign fact_maturity = product.metafields.custom.days_to_bloom.value | default: product.metafields.custom.days_to_bloom
+  assign fact_height = product.metafields.custom.height.value | default: product.metafields.custom.height
+  assign pack_note = ''
+  if product.description contains '<strong>'
+    assign desc_parts = product.description | split: '<strong>'
+    assign pack_note = desc_parts[1] | split: '</strong>' | first | strip_html | strip
+  endif
+-%}
+{
+  "flower": {{ flower_type.value | join: ', ' | json }},
+  "color": {{ seed_color.value | join: ', ' | json }},
+  "bloom_form": {{ bloom_form.value | join: ', ' | json }},
+  "days_to_bloom": {{ fact_maturity | json }},
+  "sun": {{ fact_sun | json }},
+  "germination": {{ fact_germ | json }},
+  "height": {{ fact_height | json }},
+  "packet": {{ pack_note | json }},
+  "category": {{ product.type | json }}
+}

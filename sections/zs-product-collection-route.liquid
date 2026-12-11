@@ -1,0 +1,11 @@
+{% if product %}
+  {% for chosen in product.collections %}
+    {% unless chosen.handle == 'all-seeds' or chosen.handle == 'all' %}
+      <a data-zs-product-route href="{{ chosen.url }}" data-image="{% if chosen.featured_image %}{{ chosen.featured_image | image_url: width: 400 }}{% endif %}">{{ chosen.title | escape }}</a>
+      {% break %}
+    {% endunless %}
+  {% endfor %}
+{% endif %}
+{% schema %}
+{"name":"ZS product route","settings":[]}
+{% endschema %}

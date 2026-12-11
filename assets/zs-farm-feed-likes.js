@@ -1,0 +1,16 @@
+/* Farm Feed hearts via verified Shopify app proxy and Supabase. */
+(function(){
+ if(window.zsFarmFeedLikesInitialized)return;window.zsFarmFeedLikesInitialized=true;
+ const api='/apps/zs-companion?mode=likes',states=new Map(),busy=new Set();
+ let session=null,pending=null;
+ function guest(){try{let id=localStorage.getItem('zsFarmFeedGuestV2');if(!id){id=crypto.randomUUID();localStorage.setItem('zsFarmFeedGuestV2',id);}return id;}catch{return null;}}
+ async function auth(){if(session&&session.until>Date.now())return session;if(!pending)pending=fetch(api,{credentials:'same-origin',cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();const d=await r.json();if(!d.token)throw Error();return session={...d,until:Date.now()+480000};}).finally(()=>pending=null);return pending;}
+ async function request(handle,action){const s=await auth();const r=await fetch(api,{method:'POST',keepalive:action==='share',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle,action,token:s.token,guest:s.signedIn?null:guest()})});if(!r.ok)throw Error("Farm Feed request failed: "+r.status);const d=await r.json();if(action==='share'){if(!Number.isFinite(d.shares))throw Error();return d;}if(typeof d.liked!=='boolean'||!Number.isFinite(d.likes))throw Error();return d;}
+ function paint(handle){const d=states.get(handle);document.querySelectorAll('[data-zsv-item][data-handle]').forEach(item=>{if(item.dataset.handle!==handle)return;const b=item.querySelector('[data-zsv-like]');if(!b)return;b.disabled=busy.has(handle)||!d;b.setAttribute('aria-busy',String(busy.has(handle)));if(!d)return;const sc=item.querySelector("[data-zsv-share-count]");if(sc){sc.textContent=d.shares?String(d.shares):"";sc.hidden=!d.shares;}b.setAttribute('aria-pressed',String(d.liked));b.setAttribute('aria-label',(d.liked?'Unlike ':'Like ')+(item.dataset.title||'Farm Feed post'));const c=b.querySelector('[data-zsv-like-count]');if(c){c.textContent=d.likes?String(d.likes):'';c.hidden=!d.likes;}});}
+ async function load(handle){if(states.has(handle)||busy.has(handle))return;busy.add(handle);paint(handle);try{states.set(handle,await request(handle,'read'));}catch{}finally{busy.delete(handle);paint(handle);}}
+ function init(){document.querySelectorAll('[data-zsv-item][data-handle]').forEach(item=>{const b=item.querySelector('[data-zsv-like]');if(!b||b.dataset.zsLikesReady)return;b.dataset.zsLikesReady='true';const h=item.dataset.handle;paint(h);load(h);});}
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-zsv-like]');if(!b)return;const h=b.closest('[data-zsv-item]')?.dataset.handle;if(!h||busy.has(h)||!states.has(h))return;busy.add(h);paint(h);try{states.set(h,await request(h,states.get(h).liked?'unlike':'like'));}catch{b.title='Unable to update like. Try again.';}finally{busy.delete(h);paint(h);}});
+ document.addEventListener("click",async e=>{const button=e.target.closest("[data-zsv-share]");if(!button)return;const h=button.closest("[data-zsv-item]")?.dataset.handle;if(!h)return;try{const d=await request(h,"share");const state=states.get(h);if(state){state.shares=d.shares;paint(h);}else await load(h);}catch(err){console.warn("Farm Feed share tracking",err);}},true)
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+

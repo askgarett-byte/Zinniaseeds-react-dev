@@ -1,0 +1,412 @@
+{% doc %}
+  @prompt
+    Create a pop-up modal that appears when a customer clicks the checkout button on the cart page. The pop-up should display a customizable agreement or notice message that customers must acknowledge by clicking an "I Agree" button before proceeding to checkout. If the customer dismisses or closes the pop-up without agreeing, they should remain on the cart page. The pop-up should include a close/cancel button, a scrollable text area for the message content, and an "I Agree" confirmation button that then redirects to checkout. Style it to match the store's theme.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-checkout-agreement-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__dialog[hidden] {
+    display: none;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, {{ block.settings.modal_width }}px);
+    max-height: min(90vh, 720px);
+    padding: 28px;
+    overflow: hidden;
+    color: {{ block.settings.text_color }};
+    background: {{ block.settings.background_color }};
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.corner_radius }}px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__heading {
+    margin: 0 42px 18px 0;
+    color: {{ block.settings.text_color }};
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__message {
+    flex: 1 1 auto;
+    min-height: 100px;
+    max-height: 45vh;
+    padding: 16px;
+    overflow-y: auto;
+    color: {{ block.settings.text_color }};
+    background: {{ block.settings.message_background }};
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.corner_radius }}px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__message p:first-child {
+    margin-top: 0;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__message p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__button {
+    min-height: 46px;
+    padding: 12px 22px;
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_color }};
+    border-radius: {{ block.settings.button_radius }}px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__button--cancel {
+    color: {{ block.settings.text_color }};
+    background: transparent;
+    border-color: {{ block.settings.border_color }};
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__button--agree {
+    color: {{ block.settings.button_text_color }};
+    background: {{ block.settings.button_color }};
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__button:focus-visible,
+  .ai-checkout-agreement-{{ ai_gen_id }}__close:focus-visible {
+    outline: 3px solid {{ block.settings.focus_color }};
+    outline-offset: 3px;
+  }
+
+  .ai-checkout-agreement-{{ ai_gen_id }}__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: {{ block.settings.text_color }};
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-checkout-agreement-{{ ai_gen_id }}__panel {
+      padding: 22px;
+    }
+
+    .ai-checkout-agreement-{{ ai_gen_id }}__actions {
+      flex-direction: column-reverse;
+    }
+
+    .ai-checkout-agreement-{{ ai_gen_id }}__button {
+      width: 100%;
+    }
+  }
+{% endstyle %}
+
+<checkout-agreement-{{ ai_gen_id }}
+  class="ai-checkout-agreement-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div
+    class="ai-checkout-agreement-{{ ai_gen_id }}__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ai-checkout-agreement-title-{{ ai_gen_id }}"
+    hidden
+  >
+    <div class="ai-checkout-agreement-{{ ai_gen_id }}__panel" role="document">
+      <button
+        type="button"
+        class="ai-checkout-agreement-{{ ai_gen_id }}__close"
+        aria-label="{{ block.settings.cancel_label | escape }}"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <h2 id="ai-checkout-agreement-title-{{ ai_gen_id }}" class="ai-checkout-agreement-{{ ai_gen_id }}__heading">
+        {{ block.settings.heading | escape }}
+      </h2>
+      <div class="ai-checkout-agreement-{{ ai_gen_id }}__message" tabindex="0">
+        {{ block.settings.message }}
+      </div>
+      <div class="ai-checkout-agreement-{{ ai_gen_id }}__actions">
+        <button type="button" class="ai-checkout-agreement-{{ ai_gen_id }}__button ai-checkout-agreement-{{ ai_gen_id }}__button--cancel">
+          {{ block.settings.cancel_label | escape }}
+        </button>
+        <button type="button" class="ai-checkout-agreement-{{ ai_gen_id }}__button ai-checkout-agreement-{{ ai_gen_id }}__button--agree">
+          {{ block.settings.agree_label | escape }}
+        </button>
+      </div>
+    </div>
+  </div>
+</checkout-agreement-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CheckoutAgreement{{ ai_gen_id }} extends HTMLElement {
+      connectedCallback() {
+        this.dialog = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__dialog');
+        this.closeButton = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__close');
+        this.cancelButton = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__button--cancel');
+        this.agreeButton = this.querySelector('.ai-checkout-agreement-{{ ai_gen_id }}__button--agree');
+        this.lastFocusedElement = null;
+        this.handleClick = this.handleClick.bind(this);
+        this.handleSubmit = this.handleSubmit.bind(this);
+        this.handleKeydown = this.handleKeydown.bind(this);
+        document.addEventListener('click', this.handleClick);
+        document.addEventListener('submit', this.handleSubmit, true);
+        this.closeButton.addEventListener('click', () => this.close());
+        this.cancelButton.addEventListener('click', () => this.close());
+        this.agreeButton.addEventListener('click', () => {
+          window.location.href = '/checkout';
+        });
+        this.dialog.addEventListener('click', (event) => {
+          if (event.target === this.dialog) this.close();
+        });
+      }
+
+      isCheckoutControl(element) {
+        if (!element) return false;
+        const label = (element.getAttribute('name') || '') + ' ' + (element.getAttribute('id') || '') + ' ' + (element.textContent || '');
+        return /checkout/i.test(label) && (element.matches('button, input[type="submit"], a') || element.closest('button, input[type="submit"], a'));
+      }
+
+      handleClick(event) {
+        const control = event.target.closest('button, input[type="submit"], a');
+        if (this.isCheckoutControl(control)) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.open(control);
+        }
+      }
+
+      handleSubmit(event) {
+        const submitter = event.submitter;
+        if (this.isCheckoutControl(submitter) || /checkout/i.test(event.target.action || '')) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.open(submitter || event.target);
+        }
+      }
+
+      open(focusedElement) {
+        this.lastFocusedElement = focusedElement;
+        this.dialog.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        this.closeButton.focus();
+        this.dialog.addEventListener('keydown', this.handleKeydown);
+      }
+
+      close() {
+        this.dialog.hidden = true;
+        document.documentElement.style.overflow = '';
+        this.dialog.removeEventListener('keydown', this.handleKeydown);
+        if (this.lastFocusedElement && document.contains(this.lastFocusedElement)) this.lastFocusedElement.focus();
+      }
+
+      handleKeydown(event) {
+        if (event.key === 'Escape') this.close();
+      }
+
+      disconnectedCallback() {
+        document.removeEventListener('click', this.handleClick);
+        document.removeEventListener('submit', this.handleSubmit, true);
+      }
+    }
+
+    if (!customElements.get('checkout-agreement-{{ ai_gen_id }}')) {
+      customElements.define('checkout-agreement-{{ ai_gen_id }}', CheckoutAgreement{{ ai_gen_id }});
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Checkout agreement",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Agreement content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Before you continue"
+    },
+    {
+      "type": "richtext",
+      "id": "message",
+      "label": "Agreement message",
+      "default": "<p>Please review and acknowledge this notice before proceeding to checkout.</p>"
+    },
+    {
+      "type": "text",
+      "id": "agree_label",
+      "label": "Agree button",
+      "default": "I Agree"
+    },
+    {
+      "type": "text",
+      "id": "cancel_label",
+      "label": "Cancel button",
+      "default": "Cancel"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "modal_width",
+      "label": "Modal width",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "message_background",
+      "label": "Message background",
+      "default": "#F4F4F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button",
+      "default": "#797068"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#D6D0CB"
+    },
+    {
+      "type": "color",
+      "id": "focus_color",
+      "label": "Focus outline",
+      "default": "#001128"
+    },
+    {
+      "type": "header",
+      "content": "Borders"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Button border width",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Checkout agreement"
+    }
+  ],
+  "tag": null,
+  "class": "checkout-agreement-block"
+}
+{% endschema %}

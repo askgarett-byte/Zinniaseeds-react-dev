@@ -1,0 +1,9 @@
+.zs-preview{position:fixed;inset:0;margin:auto;width:min(100%,680px);height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:rgb(var(--color-background));color:rgb(var(--color-foreground));overflow:hidden;box-sizing:border-box}
+.zs-preview[open]{display:flex;flex-direction:column}.zs-preview::backdrop{background:rgba(0,0,0,.48)}
+.zs-preview-media{flex:0 0 auto;height:clamp(190px,32dvh,340px);width:100%;overflow:hidden;background:rgb(var(--color-background))}.zs-preview-media img{width:100%;height:100%;object-fit:cover;display:block}
+.zs-preview-close{position:absolute;z-index:3;right:14px;top:max(14px,env(safe-area-inset-top));width:42px;height:42px;border:1px solid #ffffff80;border-radius:50%;background:#0007;color:white;font-size:30px;line-height:1;cursor:pointer}
+.zs-preview-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 20px max(32px,env(safe-area-inset-bottom));transition:opacity .15s;box-sizing:border-box}.zs-preview-body h2{margin:0 0 8px}.zs-preview-body .button{width:100%;margin:8px 0 18px}.zs-preview-description{white-space:pre-line;line-height:1.6}.zs-preview-extra{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0}.zs-preview-flight{position:fixed;z-index:10;object-fit:cover;transform-origin:top left;pointer-events:none;border-radius:12px;max-width:none!important;max-height:none!important}
+@media(prefers-reduced-motion:reduce){.zs-preview-body{transition:none}}
+@media (hover:none) and (pointer:coarse){.zs-discovery__card > a:focus:not(:focus-visible){outline:none;box-shadow:none}}
+/* Touch interaction must not inherit the theme's keyboard focus ring. */
+.zs-discovery.zs-touch-focus :focus,.zs-discovery.zs-touch-focus :focus-visible{outline:none!important;box-shadow:none!important}
