@@ -10,3 +10,5 @@ Current limitations: growing data and photos device-local; no cross-device persi
 Development rule: read this document, growing-workflow.md and design-standard.md before changes. Evaluate shared mechanisms and all affected screens, not just screenshot symptoms. Update specifications when decisions change; distinguish implemented, proposed and verified. Commit to dev, validate syntax and relevant behavior, report remaining checks. Never claim browser validation from syntax checks alone.
 
 Garden Space Control Center defaults to a single circular menu toggle on mobile. Expand the existing native dock on demand; retract on destination selection or outside interaction. Returning to shopping restores native controls. Do not create a second navigation system.
+
+Expanded Garden Space Control Center also retracts on scrolling, and stays collapsed until the menu icon is explicitly tapped. No separate chevron control.

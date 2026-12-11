@@ -18,3 +18,5 @@ Root organizer: compact secondary tabs immediately below shared navigation, no d
 Garden Space mobile dock: centered 56px circular control with white three-line menu icon and existing translucent mauve styling. Expanded dock exposes native destinations with full text labels; retract after selection or outside tap. Keep commerce-only product controls out of Garden Space.
 
 Expanded Garden Space dock uses the full storefront width and labeled destinations; outside tap or destination selection retracts it. The menu icon is distinct from the Catalog grid.
+
+Expanded Garden Space Control Center also retracts on scrolling, and stays collapsed until the menu icon is explicitly tapped. No separate chevron control.
