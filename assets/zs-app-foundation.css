@@ -200,3 +200,6 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-space-feed-content .zs-app-feed-post{border-radius:0}
 #zs-app-foundation .zs-app-feed-media :is(video,img){display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important}
 
+
+#zs-app-foundation .zs-space-shell .zs-community select,#zs-app-foundation .zs-space-shell .zs-community-follow[aria-pressed=true]{background:#fff!important;color:#80596a!important;border:1px solid #e3d9df;box-shadow:0 1px 3px #35272d0c}
+#zs-app-foundation .zs-space-shell .zs-community-follow[aria-pressed=false]{background:#80596a!important;color:#fff!important;border:1px solid #80596a}
