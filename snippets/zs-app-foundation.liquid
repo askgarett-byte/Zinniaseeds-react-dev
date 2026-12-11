@@ -1,5 +1,16 @@
 {% if request.design_mode or theme.role == "unpublished" %}
 <div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}"><p style="padding:16px;text-align:center">Application foundation: loading React…</p></div>
+<template id="zs-app-feed-source">
+{% assign zs_feed = metaobjects.farm_feed_item.values | sort: 'farm_date' | reverse %}
+{% for item in zs_feed limit: 35 %}
+{% assign media = item.media.value %}
+{% assign destination = item.default_destination.value %}
+<article data-feed-handle="{{ item.system.handle | escape }}" data-feed-title="{{ item.internal_title.value | escape }}" data-feed-date="{{ item.farm_date.value | date: '%b %e, %Y' }}" data-feed-profile="{{ item.editorial_profile.value | default: 'From the Farm' | escape }}" data-feed-destination="{{ destination.url | default: destination | escape }}">
+{% if media.media_type == 'video' %}{{ media | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '1000x' }}{% elsif media.media_type == 'image' %}{{ media | image_url: width: 1200 | image_tag: loading: 'lazy', alt: item.accessibility_text.value }}{% endif %}
+<p>{{ item.kicker.value | escape }}</p>
+</article>
+{% endfor %}
+</template>
 {{ 'zs-app-foundation.css' | asset_url | stylesheet_tag }}
 <script type="module" src="{{ 'zs-app-foundation.js' | asset_url }}"></script>
 
