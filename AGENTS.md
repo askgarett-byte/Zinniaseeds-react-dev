@@ -1,0 +1,22 @@
+# Development standards
+
+Read RESUME.md for the current handoff, then inspect actual code and database state. These standards apply to theme, backend and integrations.
+
+## Build durable systems, not patches
+- Reuse before building; extend before replacing; design systems before accumulating patches.
+- Treat existing data, APIs, business rules and components as reusable capabilities across the storefront, Garden Space and ZS Studio.
+- Before implementation, trace the relevant existing capability end to end: source of truth, schema, API, authorization, consumers and UI. Check actual implementation rather than assuming a new endpoint or table is needed.
+- Distinguish a new view of existing information from a genuinely new capability. Prefer the existing read contract when it meets the need.
+- When repeated workarounds or duplicated logic reveal a missing abstraction, design a coherent shared system that supports the current requirement and foreseeable adjacent uses. Preserve existing behavior and plan compatibility/migration. Avoid speculative infrastructure.
+- Keep business logic independent of presentation where practical; use stable contracts, clear ownership, appropriate authorization and explicit failure states. Never weaken security to reuse a capability.
+- If blocked, identify the exact failing step, inspect supported alternatives and pursue a legitimate narrower approach. Do not repeat untested claims or circumvent safety controls.
+- Verify changes against actual data and runtime behavior where possible. Distinguish committed, deployed, tested and proposed. Record limitations and substantial changes in RESUME.md.
+
+Example: Farm Feed already records likes and shares and exposes per-post read counts. A new analytics view can consume that contract without a new tracking system. The current theme implementation is bounded to 50 published posts; if complete historical reporting or scale becomes necessary, design a reusable aggregate reporting contract rather than multiplying per-post requests or ad hoc counters.
+
+## Customer preferences
+Ask only for information that supports a real customer benefit we can deliver. Explain why each optional preference is requested and what the customer receives in return. Purposeful optional collection may precede service delivery when the intended benefit is defined and clearly described as future; do not expose arbitrary surveys. Preserve existing data and reusable capabilities when retiring an unused interface.
+
+
+## Code 5S after experimentation
+Experiment freely, but before declaring an experiment complete, perform Code 5S: Sort (remove abandoned code, CSS, listeners and unused assets after checking references); Set in order (organize and name retained code by its final purpose); Shine (remove temporary workarounds, duplicate logic and debugging artifacts); Standardize (reuse shared systems, preserve contracts and document the final architecture); Sustain (make this cleanup a completion requirement for every experiment). Inspect the final diff, verify retained behavior and disclose any untested paths or intentional leftovers. Do not remove shared functionality or data merely because one presentation no longer uses it. Record substantial changes in RESUME.md. An experiment is not complete until its code is cleaned up, verified and documented.
