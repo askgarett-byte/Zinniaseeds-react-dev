@@ -102,11 +102,11 @@
 /* Garden environment: retract the existing Control Center, not a second dock. */
 .zs-garden-dock-toggle{display:none}
 @media(max-width:749px){
-body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center{display:flex;flex-wrap:nowrap;gap:0;align-self:center}
+body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center{display:flex;flex-wrap:nowrap;gap:0;align-self:center;position:relative;overflow:hidden;transition:width .28s ease,padding .28s ease,border-radius .28s ease}
 body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center>:is([data-zs-control-buy],[data-zs-control-wish]){display:none!important}
-body.zs-app-immersive[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center{width:56px!important;max-width:56px;height:56px;padding:4px;border-radius:50%;justify-content:center}
-body.zs-app-immersive[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center>a{display:none!important}
-body.zs-app-immersive[data-zs-garden-dock] .zs-garden-dock-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:white;cursor:pointer}
+body.zs-app-immersive[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center{width:56px!important;max-width:none!important;height:56px;padding:4px;border-radius:28px;justify-content:center;transition:width .55s cubic-bezier(.22,.61,.36,1),padding .55s ease,border-radius .55s ease}
+body.zs-app-immersive[data-zs-garden-dock=collapsed] #zs-dock>.zs-control-center>a{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
+body.zs-app-immersive[data-zs-garden-dock] .zs-garden-dock-toggle{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:white;cursor:pointer;opacity:1;transition:opacity .18s ease .2s}
 body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center{width:100%;max-width:none}
 body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a>span{display:none}
 body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a::before{background:transparent!important}
@@ -115,7 +115,9 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 
 @media(max-width:749px){
 body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center{width:100%!important;max-width:none!important;padding:6px;border-radius:22px}
-body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a{min-height:52px;gap:3px}
+body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a{min-height:52px;gap:3px;opacity:1;transition:opacity .2s ease;overflow:hidden}
 body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>a>span{display:block;max-height:16px;opacity:1}
-body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>.zs-garden-dock-toggle{display:none}
+body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>.zs-garden-dock-toggle{opacity:0;visibility:hidden;pointer-events:none;transition:none}
 }
+
+@media(prefers-reduced-motion:reduce){body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center,body.zs-app-immersive[data-zs-garden-dock] #zs-dock>.zs-control-center>a,body.zs-app-immersive[data-zs-garden-dock] .zs-garden-dock-toggle{transition:none!important}}
