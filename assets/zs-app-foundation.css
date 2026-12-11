@@ -145,3 +145,22 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-profile-connections button{font:inherit;font-size:13px;color:inherit;background:transparent;border:0;border-radius:0;box-shadow:none;padding:5px 0;min-height:32px;min-width:44px;text-align:left}
 #zs-app-foundation .zs-profile-connections button span{font-weight:500}
 #zs-app-foundation .zs-profile-connections button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+
+/* Garden Space notification center */
+#zs-app-foundation .zs-notification-header{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px}
+#zs-app-foundation .zs-notification-bell{position:absolute;right:0;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#80596a;box-shadow:var(--zs-control-lift)}
+#zs-app-foundation .zs-notification-dot{display:block;width:8px;height:8px;border-radius:50%;background:#a94e74;flex-shrink:0}
+#zs-app-foundation .zs-notification-bell .zs-notification-dot{position:absolute;right:8px;top:7px;border:1px solid white}
+#zs-app-foundation .zs-notification-center{padding:12px 4px}
+#zs-app-foundation .zs-notification-heading{display:flex;align-items:center;gap:16px}
+#zs-app-foundation .zs-notification-heading h2{font-size:21px;font-weight:500;margin:8px 0}
+#zs-app-foundation .zs-notification-actions{display:flex;gap:16px;flex-wrap:wrap}
+#zs-app-foundation .zs-notification-actions button,#zs-app-foundation .zs-notification-heading button{font:inherit;font-size:13px;font-weight:400;color:#80596a;border:0;background:transparent;padding:8px 0;min-height:36px}
+#zs-app-foundation .zs-notification-actions button:disabled{opacity:.45}
+#zs-app-foundation .zs-notification-row{display:flex;align-items:flex-start;gap:12px;padding:14px 10px;border-bottom:1px solid #eee6e9}
+#zs-app-foundation .zs-notification-row.is-unread{background:#fbf4f7;border-radius:10px}
+#zs-app-foundation .zs-notification-avatar{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:50%;object-fit:cover;background:#f2e6eb;color:#80596a;font-size:22px}
+#zs-app-foundation .zs-notification-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+#zs-app-foundation .zs-notification-title{font-weight:500;font-size:15px}
+#zs-app-foundation .zs-notification-copy p{margin:3px 0;font-size:14px;line-height:1.4}
+#zs-app-foundation .zs-notification-copy small{color:#806b74;font-size:12px}
