@@ -31,3 +31,8 @@
 #zs-app-foundation input:not([type='checkbox']):not([type='radio']),
 #zs-app-foundation select,
 #zs-app-foundation textarea { font-size: max(16px, 1em) !important; }
+
+/* Garden Space typography: one mauve foreground across all React workspaces. */
+#zs-app-foundation .zs-space-shell { --zs-space-ink:#80596a; color:var(--zs-space-ink); }
+#zs-app-foundation .zs-space-shell :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,summary,a,button,input,select,option,textarea,legend,li,time,figcaption) { color:var(--zs-space-ink) !important; }
+#zs-app-foundation .zs-space-shell :is(input,textarea)::placeholder { color:var(--zs-space-ink); opacity:.65; }
