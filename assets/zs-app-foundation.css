@@ -173,3 +173,17 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{background:#fff}
 #zs-app-foundation .zs-space-garden-content,#zs-app-foundation .zs-space-feed-content{background:transparent!important;box-sizing:border-box;padding:10px 12px 0}
 #zs-app-foundation .zs-space-garden-content>:is(section,div),#zs-app-foundation .zs-space-feed-content>:is(section,div){background:#fff;border-radius:12px;padding:14px;box-sizing:border-box}
+
+/* Shared white work cards on the tinted Garden Space canvas. */
+#zs-app-foundation .zs-space-shell{--zs-work-surface:#fff;--zs-work-radius:12px;--zs-work-gap:12px}
+#zs-app-foundation .zs-space-garden-content>.zs-growing-workspace,#zs-app-foundation .zs-space-feed-content>:is(.zs-app-feed,.zs-community),#zs-app-foundation .zs-space-garden-content>.zs-notification-center{background:transparent!important;padding:0!important}
+#zs-app-foundation .zs-space-shell :is(.zs-work-record,.zs-growing-summary,.zs-growing-history,.zs-app-feed-post,.zs-community-card,.zs-community-profile,.zs-notification-row){background:var(--zs-work-surface)!important;border:0!important;border-radius:var(--zs-work-radius);box-sizing:border-box;box-shadow:0 1px 3px #35272d09}
+#zs-app-foundation .zs-space-shell .zs-work-record{padding:9px!important;min-width:0}
+#zs-app-foundation .zs-space-shell .zs-growing-workspace>section{background:#fff;border-radius:12px;padding:14px}
+#zs-app-foundation .zs-space-shell .zs-growing-workspace input[type=search]{background:#fff}
+#zs-app-foundation .zs-space-shell .zs-app-feed-post{margin:0 0 var(--zs-work-gap);overflow:hidden}
+#zs-app-foundation .zs-space-shell .zs-community-card{padding:8px}
+#zs-app-foundation .zs-space-shell .zs-community-profile{padding:14px}
+#zs-app-foundation .zs-space-shell .zs-notification-row{margin-bottom:8px;padding:14px}
+#zs-app-foundation .zs-space-shell .zs-notification-row.is-unread{box-shadow:inset 3px 0 #bd7793}
+#zs-app-foundation .zs-space-shell .zs-garden-icon-control .zs-notification-dot{color:#fff!important}
