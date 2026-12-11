@@ -22,6 +22,7 @@
 {% endfor %}
 </template>
 {{ 'zs-app-foundation.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'zs-app-foundation.js' | asset_url }}&amp;zs_rev=cb4d1ac7"></script>
+<style>body.zs-picker-open #zs-dock{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
+<script type="module" src="{{ 'zs-app-foundation.js' | asset_url }}&amp;zs_rev=20261211dock2"></script>
 
 {% endif %}
