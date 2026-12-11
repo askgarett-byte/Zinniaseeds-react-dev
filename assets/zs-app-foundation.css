@@ -56,3 +56,8 @@
 #zs-app-foundation .zs-growing-history .zs-seed-event {border:0;border-top:1px solid #eee4e8;margin:0;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;}
 #zs-app-foundation .zs-growing-history .zs-seed-event p {margin:0;font-size:12px;}
 #zs-app-foundation .zs-growing-history>p {border-top:1px solid #eee4e8;padding:9px 0;margin:0;font-size:13px;}
+
+/* Botanical semantic accents, scoped to Growing. */
+#zs-app-foundation .zs-space-shell .zs-botanical .zs-botanical-status,#zs-app-foundation .zs-space-shell .zs-botanical .zs-botanical-action{color:var(--zs-botanical-ink)!important;}
+.zs-botanical-status{display:inline-block;padding:3px 9px;border-radius:6px;font-size:.85em;font-weight:600;}
+.zs-botanical-action{border-radius:8px;}
