@@ -61,3 +61,25 @@
 #zs-app-foundation .zs-space-shell .zs-botanical .zs-botanical-status,#zs-app-foundation .zs-space-shell .zs-botanical .zs-botanical-action{color:var(--zs-botanical-ink)!important;}
 .zs-botanical-status{display:inline-block;padding:3px 9px;border-radius:6px;font-size:.85em;font-weight:600;}
 .zs-botanical-action{border-radius:8px;}
+
+/* Field utility typography: shared scale, compact rhythm, readable outdoors. */
+#zs-app-foundation .zs-space-shell{--zs-type-body:17px;--zs-type-meta:15px;--zs-type-title:26px;--zs-type-section:20px;font-size:var(--zs-type-body);line-height:1.35;letter-spacing:normal}
+#zs-app-foundation .zs-space-shell h1{font-size:24px;line-height:1.15;letter-spacing:-.025em}
+#zs-app-foundation .zs-space-shell h2{font-size:var(--zs-type-title);line-height:1.15;letter-spacing:-.025em;margin:8px 0 5px}
+#zs-app-foundation .zs-space-shell h3{font-size:var(--zs-type-section);line-height:1.2;letter-spacing:-.015em;margin:10px 0 5px}
+#zs-app-foundation .zs-space-shell :is(p,li,label,summary){font-size:var(--zs-type-body);line-height:1.35;letter-spacing:normal}
+#zs-app-foundation .zs-space-shell p{margin:4px 0 6px}
+#zs-app-foundation .zs-space-shell :is(small,time,figcaption,.zs-feed-like-count){font-size:var(--zs-type-meta)!important;line-height:1.25}
+#zs-app-foundation .zs-space-shell :is(button,.zs-seed-link,.zs-seed-primary,.zs-community-follow){font-size:17px;line-height:1.2;letter-spacing:-.01em}
+#zs-app-foundation .zs-space-shell :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:18px!important;line-height:1.3}
+#zs-app-foundation .zs-space-shell .zs-space-switch{max-width:420px}
+#zs-app-foundation .zs-space-shell .zs-space-switch button{font-size:15px;min-height:44px;padding-inline:3px;white-space:normal}
+#zs-app-foundation .zs-growing-workspace button[aria-pressed]{font-size:15px!important;min-height:44px!important}
+#zs-app-foundation .zs-growing-workspace :is(.zs-seed-link,.zs-seed-primary){font-size:17px;min-height:44px;margin-block:3px}
+#zs-app-foundation .zs-growing-workspace label{margin:8px 0}
+#zs-app-foundation .zs-growing-workspace :is(.zs-growing-summary,.zs-growing-history){margin:8px 0;padding:12px}
+#zs-app-foundation .zs-growing-history summary{min-height:44px}
+#zs-app-foundation .zs-growing-stats strong{font-size:24px;line-height:1.15}
+#zs-app-foundation .zs-growing-workspace button>strong{font-size:15px!important;overflow-wrap:anywhere}
+#zs-app-foundation .zs-growing-workspace .zs-botanical-status{font-size:15px;line-height:1.2}
+#zs-app-foundation .zs-growing-history :is(.zs-seed-event,.zs-seed-event p,p){font-size:15px;line-height:1.3}
