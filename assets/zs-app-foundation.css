@@ -187,3 +187,9 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-space-shell .zs-notification-row{margin-bottom:8px;padding:14px}
 #zs-app-foundation .zs-space-shell .zs-notification-row.is-unread{box-shadow:inset 3px 0 #bd7793}
 #zs-app-foundation .zs-space-shell .zs-garden-icon-control .zs-notification-dot{color:#fff!important}
+
+/* Navigation is a working surface, not part of the tinted canvas. */
+#zs-app-foundation .zs-space-shell .zs-space-switch,#zs-app-foundation .zs-space-shell .zs-growing-navigation{background:#fff;border-radius:12px;padding:4px;gap:4px;box-sizing:border-box;box-shadow:0 1px 4px #35272d12}
+#zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{background:#eee5ea;box-shadow:none}
+#zs-app-foundation .zs-space-shell .zs-growing-navigation button{min-width:0;min-height:44px;white-space:normal;font-size:14px;line-height:1.2}
+#zs-app-foundation .zs-space-shell .zs-growing-navigation button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #527c5020}
