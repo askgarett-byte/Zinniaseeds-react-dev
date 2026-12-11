@@ -1,0 +1,16 @@
+# Garden Space design standard
+Living specification — 2026-12-11.
+
+Field utility first: readable outdoors, compact rhythm, generous touch targets, warm botanical character. Avoid oversized empty space and blog-like layouts. Shared Garden Space navigation and mauve framework; Growing has a recognizable botanical semantic palette across every screen.
+
+## Typography
+Page title 24px; record title 26px; section heading 20px; body and action text 17px; inputs 18px; navigation and metadata 15px; key counts 24px. Tight heading letter spacing, body line height 1.35, paragraph margins roughly 4–6px. Minimum 44px touch targets; do not shrink controls to save space. Verify mobile wrapping and outdoor readability.
+
+## Semantic colors
+Mauve #80596A framework and commerce. Growing: water blue #386887 / #E8F2F8; active growth green #42683F / #E8F1E4; bloom pink #984569 / #F9E7EF; tag/breeding lavender #70538E / #EFE8F7; harvest gold #865A22 / #F8EDD7; stored earth #755C47 / #EFE8DF. Ink / background pairs. Color conveys meaning, never sole status indicator. Keep text labels and accessible icon names.
+
+## Buttons
+Growing primary confirmation fern green #527C50 with white semibold text; full width when guiding a required decision. Commerce primary remains mauve. Secondary optional actions hug content, wrap as needed, semantic pastel colors. Routine field actions use compact 44px icon controls (water, deadhead, cut). Record rows remain full width. Consistent 10px rounding, subtle edge definition and shadow, pressed feedback, visible focus, reduced-motion support. Do not promote optional activities into primary progression.
+
+## Layout
+Root organizer: compact secondary tabs immediately below shared navigation, no duplicate title/back. Three-column file-style thumbnails, search rather than unnecessary filters. Detail screens have one chevron back; identity and metadata together, status visible, contextual actions, collapsed history. Photos become identity thumbnails when available. Keep content clear of floating dock. Apply changes across shared components and check every affected screen.
