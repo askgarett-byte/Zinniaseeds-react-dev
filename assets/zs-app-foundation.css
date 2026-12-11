@@ -166,7 +166,10 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-react-garden button.zs-garden-icon-control{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;border:1px solid #eee6e9!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 2px 4px #35272d17!important;line-height:1!important}
 #zs-app-foundation .zs-react-garden button.zs-garden-icon-control>svg{display:block!important;width:22px!important;height:22px!important;flex:none!important;margin:0!important;padding:0!important}
 
-/* White workspace canvas; retain color only for controls and semantic accents. */
-#zs-app-foundation .zs-app-surface:has(.zs-space-shell),#zs-app-foundation .zs-space-shell,#zs-app-foundation .zs-space-garden-content,#zs-app-foundation .zs-space-feed-content{background-color:#fff!important}
-#zs-app-foundation .zs-space-shell .zs-space-switch{background:#fff;box-shadow:inset 0 0 0 1px #eee6e9}
-#zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{background:#f5eff2}
+/* Garden Space: tinted canvas, white working surfaces. */
+#zs-app-foundation .zs-app-surface:has(.zs-space-shell),#zs-app-foundation .zs-space-shell{background:#f3eff1!important}
+#zs-app-foundation .zs-space-shell>.zs-app-page-heading{background:#f3eff1!important;border-bottom:0}
+#zs-app-foundation .zs-space-shell .zs-space-switch{background:#eae4e8;box-shadow:none}
+#zs-app-foundation .zs-space-shell .zs-space-switch button[aria-pressed=true]{background:#fff}
+#zs-app-foundation .zs-space-garden-content,#zs-app-foundation .zs-space-feed-content{background:transparent!important;box-sizing:border-box;padding:10px 12px 0}
+#zs-app-foundation .zs-space-garden-content>:is(section,div),#zs-app-foundation .zs-space-feed-content>:is(section,div){background:#fff;border-radius:12px;padding:14px;box-sizing:border-box}
