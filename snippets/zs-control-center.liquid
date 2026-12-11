@@ -587,3 +587,14 @@ body.zs-buy-integrated #zs-dock>.zs-control-center.zs-more-open>.zs-control-buy{
 <style>
 .zs-control-center>[data-zs-more-toggle][aria-current=page]{background:rgba(255,255,255,.22)!important}
 </style>
+
+<style>
+#zs-dock .zs-control-center :is([data-zs-workspace-unread],[data-zs-cart-count-badge],.zs-global-unread){
+background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.10))!important;
+-webkit-backdrop-filter:blur(12px) saturate(145%);backdrop-filter:blur(12px) saturate(145%);
+border:1px solid rgba(255,255,255,.48)!important;
+box-shadow:inset 0 1px 2px rgba(255,255,255,.25),0 2px 5px rgba(53,39,45,.12);
+color:#fff!important;box-sizing:border-box;font-weight:600;
+}
+#zs-dock .zs-control-center [aria-current=page] :is([data-zs-workspace-unread],[data-zs-cart-count-badge],.zs-global-unread){color:#503740!important;background:rgba(255,255,255,.36)!important}
+</style>
