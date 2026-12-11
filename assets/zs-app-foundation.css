@@ -200,9 +200,9 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 #zs-app-foundation .zs-space-feed-content .zs-app-feed-post{border-radius:0}
 #zs-app-foundation .zs-app-feed-media :is(video,img){display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important}
 
-#zs-app-foundation .zs-feed-scrub{display:block;appearance:none;-webkit-appearance:none;width:100%;height:22px;margin:0;padding:0;border:0;border-radius:0;background:#171317;touch-action:none;cursor:pointer;--zs-progress:0%}
-#zs-app-foundation .zs-feed-scrub::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#fff var(--zs-progress),#ffffff55 var(--zs-progress))}
-#zs-app-foundation .zs-feed-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;margin-top:-3.5px}
-#zs-app-foundation .zs-feed-scrub::-moz-range-track{height:3px;background:#ffffff55}
-#zs-app-foundation .zs-feed-scrub::-moz-range-progress{height:3px;background:#fff}
-#zs-app-foundation .zs-feed-scrub::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#fff}
+#zs-app-foundation .zs-feed-scrub{display:block;appearance:none;-webkit-appearance:none;position:absolute;left:0;bottom:-10px;z-index:3;width:100%;height:20px;margin:0;padding:0;border:0;border-radius:0;background:transparent;touch-action:none;cursor:pointer;--zs-progress:0%}
+#zs-app-foundation .zs-feed-scrub::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#80596a var(--zs-progress),#ffffff88 var(--zs-progress))}
+#zs-app-foundation .zs-feed-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:7px;height:7px;border-radius:50%;background:#80596a;margin-top:-2.5px}
+#zs-app-foundation .zs-feed-scrub::-moz-range-track{height:2px;background:#ffffff88}
+#zs-app-foundation .zs-feed-scrub::-moz-range-progress{height:2px;background:#80596a}
+#zs-app-foundation .zs-feed-scrub::-moz-range-thumb{width:7px;height:7px;border:0;border-radius:50%;background:#80596a}
