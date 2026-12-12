@@ -1,5 +1,5 @@
 {% if request.design_mode or theme.role == "unpublished" %}
-<div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}" data-customer-key="{{ customer.id }}"><p style="padding:16px;text-align:center">Application foundation: loading React…</p></div>
+<div id="zs-app-foundation" data-root="{{ routes.root_url }}" data-account="{{ routes.account_url }}" data-login="{{ routes.storefront_login_url }}" data-signed-in="{% if customer %}yes{% else %}no{% endif %}" data-cart-count="{{ cart.item_count }}" data-customer-key="{{ customer.id }}" data-farm-access="{% if customer and customer.tags contains 'flowerglance-owner' %}yes{% else %}no{% endif %}"><p style="padding:16px;text-align:center">Application foundation: loading React…</p></div>
 {% if customer %}
 <script type="application/json" id="zs-seed-purchases">[
 {% assign zs_first = true %}
