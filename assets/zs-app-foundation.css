@@ -237,3 +237,7 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 /* Consistent action selection text, including iOS Safari. */
 #zs-app-foundation .zs-growing-action-screen button[aria-pressed=false]{color:var(--grow-muted,#80596a)!important;-webkit-text-fill-color:currentColor;appearance:none;-webkit-appearance:none}
 #zs-app-foundation .zs-growing-action-screen button[aria-pressed=true]{color:#385a35!important;-webkit-text-fill-color:currentColor;appearance:none;-webkit-appearance:none}
+
+/* Keep the QR launch label and icon white against the green action surface. */
+#zs-app-foundation button.zs-seed-link[style*="82, 118, 78"],#zs-app-foundation button.zs-seed-link[style*="#52764e"]{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#52764e!important;}
+#zs-app-foundation button.zs-seed-link[style*="82, 118, 78"] svg,#zs-app-foundation button.zs-seed-link[style*="#52764e"] svg{color:#fff!important;stroke:#fff!important;}
