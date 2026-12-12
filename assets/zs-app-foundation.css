@@ -233,3 +233,7 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 .zs-growing-picker-portal button[aria-label="Close picker"]{font-size:26px!important;width:48px!important;height:48px!important}
 .zs-growing-picker-portal :is(input,select){font-size:17px!important;min-height:48px;max-width:100%;box-sizing:border-box}
 @media(max-height:600px){#zs-app-foundation .zs-growing-action-screen .zs-growing-variety{font-size:25px!important;margin:4px 0 8px}}
+
+/* Consistent action selection text, including iOS Safari. */
+#zs-app-foundation .zs-growing-action-screen button[aria-pressed=false]{color:var(--grow-muted,#80596a)!important;-webkit-text-fill-color:currentColor;appearance:none;-webkit-appearance:none}
+#zs-app-foundation .zs-growing-action-screen button[aria-pressed=true]{color:#385a35!important;-webkit-text-fill-color:currentColor;appearance:none;-webkit-appearance:none}
