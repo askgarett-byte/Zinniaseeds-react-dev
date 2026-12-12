@@ -25,4 +25,33 @@
 <style>body.zs-picker-open #zs-dock{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
 <script type="module" src="{{ 'zs-app-foundation.js' | asset_url }}&amp;zs_rev=20261211dock2"></script>
 
+{% if theme.role == "unpublished" and request.design_mode == false %}
+<meta name="zs-dev-build" content="{{ theme.id }}|{{ 'zs-app-foundation.js' | asset_url | escape }}|{{ 'zs-app-foundation.css' | asset_url | escape }}|{{ 'base.css' | asset_url | escape }}">
+<script>(function(){
+const marker=document.querySelector('meta[name="zs-dev-build"]');
+if(!marker||window.Shopify?.designMode||window.top!==window.self)return;
+const current=marker.content;
+const chip=document.createElement('button');
+chip.type='button';chip.textContent='DEV · '+(new URLSearchParams(current.split('|')[1]||'').get('v')||'preview').slice(-8);
+chip.style.cssText='position:fixed;top:env(safe-area-inset-top,0px);right:8px;z-index:2147483646;border:0;border-radius:0 0 8px 8px;padding:5px 9px;background:#80596a;color:white;font:11px system-ui;cursor:pointer';
+chip.title='Check for development updates';document.body.appendChild(chip);
+let busy=false,available=false;
+async function check(){
+if(busy||document.hidden||available)return;
+busy=true;
+try{
+const url=new URL(location.href);url.searchParams.set('_zs_dev_check',Date.now().toString());
+const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+if(!response.ok)return;
+const html=new DOMParser().parseFromString(await response.text(),'text/html');
+const next=html.querySelector('meta[name="zs-dev-build"]');
+if(next&&next.content.split('|')[0]===current.split('|')[0]&&next.content!==current){
+available=true;chip.textContent='Update available · tap';chip.style.background='#597953';chip.title='Reload preview when ready';
+}
+}catch(e){}finally{busy=false}
+}
+chip.addEventListener('click',()=>{if(available){const url=new URL(location.href);url.searchParams.set('_zs_dev_reload',Date.now().toString());location.replace(url.href)}else check()});
+setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});window.addEventListener('focus',check);
+})();</script>
+{% endif %}
 {% endif %}
