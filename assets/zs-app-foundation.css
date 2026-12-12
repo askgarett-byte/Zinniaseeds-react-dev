@@ -328,3 +328,13 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
 #zs-app-foundation .farmflow-shell .ff-nav button{color:#63716b!important;}
 #zs-app-foundation .farmflow-shell .ff-nav button[aria-pressed=true]{color:#176449!important;}
 #zs-app-foundation .farmflow-shell .ff-queue [role=alert]{color:#a13b28!important;}
+
+#zs-app-foundation .farmflow-shell .ff-pick-progress{display:grid;gap:10px;margin:0 0 16px;}
+#zs-app-foundation .farmflow-shell .ff-pick-progress progress{width:100%;height:9px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#e0e8e3;accent-color:#176449;}
+#zs-app-foundation .farmflow-shell .ff-pick-progress progress::-webkit-progress-bar{background:#e0e8e3;border-radius:20px;}
+#zs-app-foundation .farmflow-shell .ff-pick-progress progress::-webkit-progress-value{background:#176449;border-radius:20px;}
+#zs-app-foundation .farmflow-shell .ff-pick-row{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 10px;border-bottom:1px solid #dce4df;cursor:pointer;border-radius:10px;}
+#zs-app-foundation .farmflow-shell .ff-pick-row.is-picked{background:#e5f0e9;border-color:transparent;}
+#zs-app-foundation .farmflow-shell .ff-pick-row.is-picked strong{color:#176449!important;}
+#zs-app-foundation .farmflow-shell .ff-pick-row input{flex:none;}
+#zs-app-foundation .farmflow-shell .ff-pick-row + .zs-seed-primary{margin-top:16px;}
