@@ -319,3 +319,12 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
 #zs-app-foundation .farmflow-shell .ff-nav button{color:var(--ff-muted)!important;font-size:13px;font-weight:650;border-radius:12px;min-height:54px;background:transparent;}
 #zs-app-foundation .farmflow-shell .ff-nav button[aria-pressed=true]{color:var(--ff-accent)!important;background:#e5f0e9!important;}
 #zs-app-foundation .farmflow-shell input[type=checkbox]{accent-color:#176449;width:24px;height:24px;}
+
+/* FarmFlow typography isolation from storefront theme */
+#zs-app-foundation .farmflow-shell .ff-workspace :is(h1,h2,h3,p,button,b,strong,span,small,label){color:#182823!important;-webkit-text-fill-color:currentColor!important;}
+#zs-app-foundation .farmflow-shell .ff-workspace :is(.ff-eyebrow,small){color:#63716b!important;}
+#zs-app-foundation .farmflow-shell .ff-metrics .ff-card:first-child :is(strong,span){color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;}
+#zs-app-foundation .farmflow-shell .ff-queue .zs-seed-primary{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;}
+#zs-app-foundation .farmflow-shell .ff-nav button{color:#63716b!important;}
+#zs-app-foundation .farmflow-shell .ff-nav button[aria-pressed=true]{color:#176449!important;}
+#zs-app-foundation .farmflow-shell .ff-queue [role=alert]{color:#a13b28!important;}
