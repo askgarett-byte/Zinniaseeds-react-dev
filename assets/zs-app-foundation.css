@@ -241,3 +241,13 @@ body.zs-app-immersive[data-zs-garden-dock=expanded] #zs-dock>.zs-control-center>
 /* Keep the QR launch label and icon white against the green action surface. */
 #zs-app-foundation button.zs-seed-link[style*="82, 118, 78"],#zs-app-foundation button.zs-seed-link[style*="#52764e"]{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#52764e!important;}
 #zs-app-foundation button.zs-seed-link[style*="82, 118, 78"] svg,#zs-app-foundation button.zs-seed-link[style*="#52764e"] svg{color:#fff!important;stroke:#fff!important;}
+
+/* FlowerGlance professional shell, scoped to Growing. */
+#zs-app-foundation .flowerglance-shell{background:#f6f7f3;color:#29352c;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));}
+#zs-app-foundation .flowerglance-shell .zs-app-page-heading{background:#f6f7f3;}
+#zs-app-foundation .flowerglance-shell .zs-app-page-heading h1{color:#36563c!important;font-weight:700;}
+#zs-app-foundation .flowerglance-workspace{--grow-ink:#29352c;--grow-muted:#59675b;--grow-canvas:#f6f7f3;--grow-line:#dce3d9;color:#29352c!important;background:#f6f7f3;}
+#zs-app-foundation .flowerglance-dock{position:fixed;bottom:0;left:0;right:0;z-index:2147483000;display:flex;justify-content:space-evenly;background:#fff;border-top:1px solid #dce3d9;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 16px #263c2510;}
+#zs-app-foundation .flowerglance-dock button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;border:0;border-radius:12px;background:transparent;color:#59675b!important;font-size:12px!important;box-shadow:none;}
+#zs-app-foundation .flowerglance-dock button[aria-pressed=true]{background:#e5ede0;color:#36563c!important;font-weight:700;}
+body:has(.flowerglance-shell) #zs-dock{display:none!important;}
