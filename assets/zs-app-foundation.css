@@ -338,3 +338,8 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
 #zs-app-foundation .farmflow-shell .ff-pick-row.is-picked strong{color:#176449!important;}
 #zs-app-foundation .farmflow-shell .ff-pick-row input{flex:none;}
 #zs-app-foundation .farmflow-shell .ff-pick-row + .zs-seed-primary{margin-top:16px;}
+
+#zs-app-foundation .farmflow-shell .ff-shipment{display:flex;flex-direction:column;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #dce4df;}
+#zs-app-foundation .farmflow-shell .ff-shipment :is(h2,p,small){margin:0;}
+#zs-app-foundation .farmflow-shell .ff-shipment a.zs-seed-primary{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:48px;text-align:center;text-decoration:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;white-space:normal;}
+#zs-app-foundation .farmflow-shell .ff-shipment button{min-height:48px;width:100%;}
