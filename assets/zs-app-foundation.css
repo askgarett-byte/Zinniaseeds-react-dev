@@ -492,3 +492,6 @@ html:has(.flowerglance-shell[data-fg-theme=dark]){--fg-bg:#181818;--fg-card:#262
 #zs-app-foundation .flowerglance-shell .fg-quick-sheet{max-height:calc(var(--fg-visible-height,100dvh) - 32px);overscroll-behavior:contain}
 #zs-app-foundation .flowerglance-shell input.fg-quick-name{font-size:18px!important;scroll-margin:0}
 html:has(.fg-quick-layer),body:has(.fg-quick-layer){overscroll-behavior:none}
+
+#zs-app-foundation .flowerglance-shell .fg-quick-layer.fg-quick-stationary{align-items:flex-start;padding-top:clamp(16px,calc(20svh - var(--fg-visible-top,0px)),180px);padding-bottom:12px}
+#zs-app-foundation .flowerglance-shell .fg-quick-stationary .fg-quick-sheet{max-height:calc(var(--fg-visible-height,100dvh) - 32px - clamp(16px,calc(20svh - var(--fg-visible-top,0px)),180px))}
