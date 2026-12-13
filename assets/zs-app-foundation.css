@@ -495,3 +495,7 @@ html:has(.fg-quick-layer),body:has(.fg-quick-layer){overscroll-behavior:none}
 
 #zs-app-foundation .flowerglance-shell .fg-quick-layer.fg-quick-stationary{align-items:flex-start;padding-top:clamp(16px,calc(20svh - var(--fg-visible-top,0px)),180px);padding-bottom:12px}
 #zs-app-foundation .flowerglance-shell .fg-quick-stationary .fg-quick-sheet{max-height:calc(var(--fg-visible-height,100dvh) - 32px - clamp(16px,calc(20svh - var(--fg-visible-top,0px)),180px))}
+
+/* Stationary composer: explicit top anchor, independent of flex alignment. */
+#zs-app-foundation .flowerglance-shell .fg-quick-layer.fg-quick-stationary{display:block!important;position:fixed!important;inset:0!important;height:100lvh!important;padding:0!important}
+#zs-app-foundation .flowerglance-shell .fg-quick-layer.fg-quick-stationary>section.fg-quick-sheet{position:absolute!important;top:clamp(72px,20svh,180px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;width:calc(100% - 24px)!important;box-sizing:border-box!important;max-height:max(120px,calc(var(--fg-visible-height,100svh) - clamp(72px,20svh,180px) - 12px))!important;overflow:auto!important}
