@@ -271,7 +271,7 @@ body:has(.flowerglance-shell) #zs-dock{display:none!important;}
 #zs-app-foundation .fg-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 #zs-app-foundation .fg-metric{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:13px 10px;border-radius:16px;min-width:0;background:#e5ede0;color:#36563c!important;}
 #zs-app-foundation .fg-metric-1{background:#e8ecef;color:#405766!important;}
-#zs-app-foundation .fg-metric-2{background:#f0e8ed;color:#80596a!important;}
+
 #zs-app-foundation .flowerglance-shell .fg-metric strong{font-size:30px!important;font-weight:750;line-height:1;color:inherit!important;font-variant-numeric:tabular-nums;}
 #zs-app-foundation .fg-metric span{font-size:12px!important;line-height:1.3;color:inherit!important;font-weight:600;}
 #zs-app-foundation .flowerglance-shell .fg-attention{margin:14px 0;padding:15px!important;border:1px solid #dce3d9;border-radius:16px!important;background:#fff!important;}
@@ -363,7 +363,7 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
 #zs-app-foundation .flowerglance-shell .zs-space-switch button[aria-pressed=true]{background:#193D30!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 #zs-app-foundation .flowerglance-shell .zs-seed-primary :is(span,strong,small){color:#fff!important}
 #zs-app-foundation .flowerglance-shell .zs-seed-link{background:#EDF2ED!important;border-color:#D8E1DA!important;color:#193D30!important}
-#zs-app-foundation .flowerglance-shell :is(.fg-stage-flowering,.fg-stage-tagged,.fg-metric-2){background:#E4EBE5!important;color:#193D30!important}
+#zs-app-foundation .flowerglance-shell :is(.fg-stage-flowering,.fg-stage-tagged){background:#E4EBE5!important;color:#193D30!important}
 #zs-app-foundation .flowerglance-shell .zs-growing-history{background:#fff;border-color:#D8E1DA}
 #zs-app-foundation .flowerglance-shell button[data-tray-cell]{min-height:0!important}
 body:has(.flowerglance-shell) .zs-growing-picker-portal :is(button,label,p,input,select){font-size:19px!important}
@@ -383,7 +383,7 @@ body:has(.flowerglance-shell) .zs-growing-picker-portal :is(button,label,p,input
 #zs-app-foundation .flowerglance-shell .fg-sowing-step.active{background:#DCECE0!important;border-color:#246B45!important}
 #zs-app-foundation .flowerglance-shell .fg-sowing-step.upcoming{background:#F5F7F5!important;border-color:#E0E6E1!important}
 #zs-app-foundation .flowerglance-shell button[data-tray-cell][aria-pressed=true]{background:#35A66B!important;border-color:#9CDBB6!important}
-#zs-app-foundation .flowerglance-shell :is(.fg-metric-2,.fg-stage-flowering,.fg-stage-tagged){background:#DCECE0!important;color:#102B21!important}
+#zs-app-foundation .flowerglance-shell :is(.fg-stage-flowering,.fg-stage-tagged){background:#DCECE0!important;color:#102B21!important}
 
 /* Keep the underlying storefront covered during iOS keyboard viewport changes. */
 html:has(.flowerglance-shell),body:has(.flowerglance-shell){background:#102B21!important}
