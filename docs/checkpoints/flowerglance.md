@@ -33,3 +33,6 @@ Commit 77a59b420179e29ae844128b0faad4db054d2684 introduces shared ProductionIcon
 
 ## New planting progressive disclosure
 Commit 297183d0ae8bca4a763e45a85f18fb1283e70bf0 uses shared inline GrowingPicker for new planting seed and tray selection, collapses location selector unless explicitly opened or autoOpen, reveals tray/ground fields after variety selection, preserves allocations and cell diagram, adds disabled sowing guidance. Syntax parsed; mobile runtime, scanner and multi-variety flow require verification. Existing tray cell select-all checkbox retained rather than introducing a separate button. No storage changes.
+
+## Germinating card and mixed trays
+Commit fc58079a090d6f28d1aca8fbe169aa07fbe9690e moves optional germination into shared action grid with reminder, moves sowing correction to header overflow, places tray history after reminder, and makes existing mixed allocation action explicit with remaining empty cell count and allocated total. Existing pendingGroup prevents overlapping cells. Syntax parsed; mobile mixed variety workflow and direct ground layout remain unverified. Undo germination overflow remains outstanding.
