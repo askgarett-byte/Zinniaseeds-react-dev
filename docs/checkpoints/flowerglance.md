@@ -39,3 +39,6 @@ Commit fc58079a090d6f28d1aca8fbe169aa07fbe9690e moves optional germination into 
 
 ## Completion card
 Commit fda718bd95c2e65631ba93d95cf9441e245bb946 introduces shared ProductionCompletion and final transplant completion for single and mixed trays, with transfer summaries, per-group printing and navigation, history and Done. Existing tray reuse and active inventory filtering retained. Syntax parsed; mobile runtime and print/navigation need testing. Sowing, harvest and seed collection completion integrations remain future work.
+
+## Completion card
+31037c0a9f3e142d2b6b41678de221039d392966 polishes existing shared ProductionCompletion and final transplant completion state. AGENTS.md rule recorded in 9fe65b13e33e960776c58e84ffc283a2d5c82041. Partial transplants remain active; completed trays are reusable; destination records retained. Syntax parsed; mobile verification pending. Sowing, harvest and seed collection integration remains future work.
