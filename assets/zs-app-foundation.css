@@ -285,9 +285,9 @@ body:has(.flowerglance-shell) #zs-dock{display:none!important;}
 #zs-app-foundation .flowerglance-shell .fg-attention.fg-overdue{border-left:4px solid #b54b4b;}
 #zs-app-foundation .fg-location{display:block;font-size:14px!important;color:#59675b!important;margin:3px 0 7px;}
 #zs-app-foundation .fg-record-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:#59675b!important;}
-#zs-app-foundation .fg-stage{background:var(--fg-stage-bg,#e5ede0);color:var(--fg-stage-fg,#36563c)!important;font-size:12px;font-weight:650;padding:3px 8px;border-radius:7px;}
+#zs-app-foundation .fg-stage{background:var(--fg-stage-bg,#e5ede0);color:var(--fg-stage-fg,#36563c)!important;-webkit-text-fill-color:currentColor;font-size:12px;font-weight:650;padding:3px 8px;border-radius:7px;}
 
-#zs-app-foundation :is(.fg-stage-harvesting,.fg-stage-harvested){background:#f4ecdc;color:#795c2c!important;}
+
 #zs-app-foundation .flowerglance-shell .flowerglance-dock{padding-inline:max(12px,calc((100vw - 560px)/2));z-index:1000;}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock button{min-height:56px;font-size:12px!important;gap:5px;}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock button:last-child svg{background:#426b46;color:#fff;border-radius:12px;padding:7px;box-sizing:content-box;}
@@ -395,5 +395,13 @@ body:has(.flowerglance-shell :is(input:not([type=checkbox]):not([type=radio]):no
 #zs-app-foundation .flowerglance-shell .fg-stage-rail button { --fg-filter-bg:#102B21; --fg-filter-fg:#fff; background:var(--fg-filter-bg); color:var(--fg-filter-fg); -webkit-text-fill-color:var(--fg-filter-fg); }
 #zs-app-foundation .flowerglance-shell .fg-stage-rail button[aria-pressed="true"] { --fg-filter-bg:#fff; --fg-filter-fg:#102B21; }
 
-#zs-app-foundation .fg-stage-flowering{--fg-stage-bg:#FBE5C6;--fg-stage-fg:#78470D;}
-#zs-app-foundation .fg-stage-tagged{--fg-stage-bg:#E4EBE5;--fg-stage-fg:#193D30;}
+
+
+
+/* Production status palette: semantic colors, independent of navigation. */
+#zs-app-foundation :is(.fg-stage-waiting,.fg-stage-seedlings){--fg-stage-bg:#BAE6FD;--fg-stage-fg:#075985;}
+#zs-app-foundation .fg-stage-growing{--fg-stage-bg:#86EFAC;--fg-stage-fg:#14532D;}
+#zs-app-foundation .fg-stage-flowering{--fg-stage-bg:#F9A8D4;--fg-stage-fg:#831843;}
+#zs-app-foundation :is(.fg-stage-harvesting,.fg-stage-harvested){--fg-stage-bg:#FCD34D;--fg-stage-fg:#78350F;}
+#zs-app-foundation .fg-stage-tagged{--fg-stage-bg:#C4B5FD;--fg-stage-fg:#4C1D95;}
+#zs-app-foundation .fg-stage-empty{--fg-stage-bg:#E5E7EB;--fg-stage-fg:#374151;}
