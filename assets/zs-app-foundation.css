@@ -350,7 +350,7 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
  --zs-type-body:19px; --zs-type-meta:17px; --zs-type-title:30px; --zs-type-section:23px;
  font-size:19px; color:var(--zs-space-ink);
 }
-#zs-app-foundation .flowerglance-shell :is(p,small,time,figcaption,summary,label,span,a,li,button,input,select,option,textarea){color:var(--zs-space-ink)!important;-webkit-text-fill-color:currentColor!important}
+#zs-app-foundation .flowerglance-shell :is(p,small,time,figcaption,summary,label,span,a,li,button,input,select,option,textarea):not(.fg-stage-rail *){color:var(--zs-space-ink)!important;-webkit-text-fill-color:currentColor!important}
 #zs-app-foundation .flowerglance-shell :is(p,label,summary,li){font-size:19px!important;line-height:1.4}
 #zs-app-foundation .flowerglance-shell :is(small,time,figcaption){font-size:17px!important}
 #zs-app-foundation .flowerglance-shell h1{font-size:28px!important}
@@ -371,7 +371,7 @@ body:has(.flowerglance-shell) .zs-growing-picker-portal :is(button,label,p,input
 /* FlowerGlance high contrast field theme */
 #zs-app-foundation .zs-space-shell.flowerglance-shell,#zs-app-foundation .zs-app-surface:has(.flowerglance-shell),#zs-app-foundation .flowerglance-shell .flowerglance-workspace{--zs-space-ink:#142019;--grow-ink:#142019;--grow-muted:#46594C;--grow-canvas:#FFFFFF;--grow-line:#BCCBC0;--grow-action:#102B21;background:#fff!important}
 #zs-app-foundation .flowerglance-shell>.zs-app-page-heading,#zs-app-foundation .flowerglance-shell .zs-notification-header{background:#102B21!important;border-color:#102B21!important;--zs-space-ink:#fff;--grow-ink:#fff;color:#fff!important}
-#zs-app-foundation .flowerglance-shell .zs-app-page-heading :is(h1,button,span,svg),#zs-app-foundation .flowerglance-shell .zs-notification-header :is(h1,button,span,svg){color:#fff!important;-webkit-text-fill-color:currentColor!important}
+#zs-app-foundation .flowerglance-shell .zs-app-page-heading :is(h1,button,span,svg):not(.fg-stage-rail *),#zs-app-foundation .flowerglance-shell .zs-notification-header :is(h1,button,span,svg):not(.fg-stage-rail *){color:#fff!important;-webkit-text-fill-color:currentColor!important}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock{background:#102B21!important;border-color:#102B21!important;--zs-space-ink:#fff;--grow-ink:#fff}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock button,#zs-app-foundation .flowerglance-shell .flowerglance-dock button[aria-pressed=true]{color:#fff!important;-webkit-text-fill-color:#fff!important}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock button[aria-pressed=true],#zs-app-foundation .flowerglance-shell .flowerglance-dock button:last-child svg{background:#246B45!important}
@@ -390,3 +390,7 @@ html:has(.flowerglance-shell),body:has(.flowerglance-shell){background:#102B21!i
 body:has(.flowerglance-shell) #zs-app-foundation .zs-app-surface:has(.flowerglance-shell){box-shadow:0 0 0 200vmax #fff;overscroll-behavior:contain}
 body:has(.flowerglance-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea):focus) #zs-app-foundation .flowerglance-dock{display:none!important}
 body:has(.flowerglance-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea):focus) #zs-app-foundation .zs-app-surface:has(.flowerglance-shell){padding-bottom:24px!important;scroll-padding-bottom:24px}
+
+/* Stage filters own their foreground and background as a single state. */
+#zs-app-foundation .flowerglance-shell .fg-stage-rail button { --fg-filter-bg:#102B21; --fg-filter-fg:#fff; background:var(--fg-filter-bg); color:var(--fg-filter-fg); -webkit-text-fill-color:var(--fg-filter-fg); }
+#zs-app-foundation .flowerglance-shell .fg-stage-rail button[aria-pressed="true"] { --fg-filter-bg:#fff; --fg-filter-fg:#102B21; }
