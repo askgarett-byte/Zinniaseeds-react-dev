@@ -384,3 +384,9 @@ body:has(.flowerglance-shell) .zs-growing-picker-portal :is(button,label,p,input
 #zs-app-foundation .flowerglance-shell .fg-sowing-step.upcoming{background:#F5F7F5!important;border-color:#E0E6E1!important}
 #zs-app-foundation .flowerglance-shell button[data-tray-cell][aria-pressed=true]{background:#35A66B!important;border-color:#9CDBB6!important}
 #zs-app-foundation .flowerglance-shell :is(.fg-metric-2,.fg-stage-flowering,.fg-stage-tagged){background:#DCECE0!important;color:#102B21!important}
+
+/* Keep the underlying storefront covered during iOS keyboard viewport changes. */
+html:has(.flowerglance-shell),body:has(.flowerglance-shell){background:#102B21!important}
+body:has(.flowerglance-shell) #zs-app-foundation .zs-app-surface:has(.flowerglance-shell){box-shadow:0 0 0 200vmax #fff;overscroll-behavior:contain}
+body:has(.flowerglance-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea):focus) #zs-app-foundation .flowerglance-dock{display:none!important}
+body:has(.flowerglance-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea):focus) #zs-app-foundation .zs-app-surface:has(.flowerglance-shell){padding-bottom:24px!important;scroll-padding-bottom:24px}
