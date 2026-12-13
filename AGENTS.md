@@ -39,3 +39,6 @@ Every meaningful operation deserves a clear finish. Reuse ProductionCompletion f
 
 ### Completion cards
 Every meaningful operation deserves a clear finish. Reuse ProductionCompletion for a checkmark, accomplishment, meaningful summary, relevant next actions and Done. Partial tray transplants retain the active tray; final transplants show completion, preserve lineage and history, and release the physical tray for reuse. Do not archive destination plant records with the tray.
+
+### FlowerGlance appearance
+Use shared scoped appearance tokens for Light, Dark and System. Preserve layout, semantic stage colors and action placement across themes. Dark palette is Shopify-inspired charcoal with light primary actions; light mode retains dark green primary actions. Verify contrast, inline controls, selected states, scanner overlays and mobile navigation in both themes. Do not theme the consumer storefront.
