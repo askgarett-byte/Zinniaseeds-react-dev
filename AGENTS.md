@@ -20,3 +20,13 @@ Ask only for information that supports a real customer benefit we can deliver. E
 
 ## Code 5S after experimentation
 Experiment freely, but before declaring an experiment complete, perform Code 5S: Sort (remove abandoned code, CSS, listeners and unused assets after checking references); Set in order (organize and name retained code by its final purpose); Shine (remove temporary workarounds, duplicate logic and debugging artifacts); Standardize (reuse shared systems, preserve contracts and document the final architecture); Sustain (make this cleanup a completion requirement for every experiment). Inspect the final diff, verify retained behavior and disclose any untested paths or intentional leftovers. Do not remove shared functionality or data merely because one presentation no longer uses it. Record substantial changes in RESUME.md. An experiment is not complete until its code is cleaned up, verified and documented.
+
+## FlowerGlance — Global growing card design truth
+The plant evolves; the interface stays familiar.
+- Reuse the global ProductionCard and shared action components across all growing stages and tagged selections. Do not create stage-specific page layouts. Actions expand and resolve in place, preserving identity and thumb position where practical.
+- Keep header, stage indicator, metrics, primary action, secondary action panel and history in predictable regions. Show variety as title and location/tag as identity metadata.
+- Use a consistent stage icon, text label and botanical color across cards, lists, search and reminders; never rely on color alone. Keep biological stage separate from conditions and activity history.
+- Use one dark green primary action style with consistent icon placement, sizing and typography. Use shared icon tiles for secondary actions; preserve semantic positions for Record activity and Reminder across stages. Only expose applicable actions; do not fill slots with irrelevant actions.
+- One icon means one operation throughout FlowerGlance. Keep labels visible. Use consistent transfer, tag, activity, reminder, transplant, flowering, harvest, notes and history icons.
+- Keep history at the bottom; collapse optional notes and selection lists where appropriate. Put print and corrective/undo actions in the overflow menu. Avoid duplicate metrics and redundant status labels. Communicate storage limitations clearly at application level before removing repeated notices.
+- Audit each lifecycle state against these rules before declaring the shared card complete. Verify mobile rendering, inline transitions, action placement and preserved functionality. Extend shared components rather than applying per-stage styling patches.
