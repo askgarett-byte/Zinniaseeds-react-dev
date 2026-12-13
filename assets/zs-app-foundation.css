@@ -420,3 +420,30 @@ html:has(.flowerglance-shell[data-fg-theme=dark]){--fg-bg:#181818;--fg-card:#262
 #zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .flowerglance-workspace>section.fg-overview{background:transparent!important}
 #zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .fg-empty,#zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .fg-empty strong{color:var(--fg-success)!important;-webkit-text-fill-color:currentColor!important}
 #zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .fg-empty small{color:var(--fg-muted)!important}
+
+/* Shared elevation system: canvas (0), cards (1), tactile controls (2). */
+#zs-app-foundation .flowerglance-shell{
+ --fg-elevation-card:0 2px 5px rgba(20,35,28,.07),0 8px 20px rgba(20,35,28,.045),inset 0 1px 0 rgba(255,255,255,.85);
+ --fg-elevation-action:0 1px 2px rgba(20,35,28,.12),inset 0 1px 0 rgba(255,255,255,.22);
+ --fg-elevation-pressed:inset 0 2px 4px rgba(20,35,28,.15);
+ --fg-elevation-dock:0 -4px 18px rgba(20,35,28,.10);
+ --fg-surface-light:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.025));
+}
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark]{
+ --fg-elevation-card:0 3px 8px rgba(0,0,0,.24),0 10px 24px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.075);
+ --fg-elevation-action:0 2px 3px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);
+ --fg-elevation-pressed:inset 0 2px 5px rgba(0,0,0,.42);
+ --fg-elevation-dock:0 -4px 18px rgba(0,0,0,.3);
+ --fg-surface-light:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.045));
+}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] :is(.fg-production-card,.flowerglance-workspace>section:not(.fg-overview),.zs-growing-summary,.zs-growing-history):not(.fg-clear){
+ box-shadow:var(--fg-elevation-card)!important;background-image:var(--fg-surface-light)!important;
+}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] :is(.fg-production-action,.zs-seed-primary,.zs-seed-link,.flowerglance-workspace>section>button:not(.fg-metric)):not([data-tray-cell]){
+ box-shadow:var(--fg-elevation-action)!important;background-image:var(--fg-surface-light)!important;
+}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] :is(.fg-production-action,.zs-seed-primary,.zs-seed-link,.flowerglance-workspace>section>button:not(.fg-metric)):not([data-tray-cell]):active{
+ box-shadow:var(--fg-elevation-pressed)!important;
+}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-dock{box-shadow:var(--fg-elevation-dock)!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .fg-clear{box-shadow:none!important;background-image:none!important}
