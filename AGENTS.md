@@ -36,3 +36,6 @@ When an action is active, hide everything that does not support completing it. P
 
 ### Completion cards
 Every meaningful operation deserves a clear finish. Reuse ProductionCompletion for completed operations: checkmark, accomplishment, meaningful summary, relevant next actions and Done. Partial transfers retain the active inventory card; final transfers show completion without deleting lineage. Never archive destination plants merely to release a tray.
+
+### Completion cards
+Every meaningful operation deserves a clear finish. Reuse ProductionCompletion for a checkmark, accomplishment, meaningful summary, relevant next actions and Done. Partial tray transplants retain the active tray; final transplants show completion, preserve lineage and history, and release the physical tray for reuse. Do not archive destination plant records with the tray.
