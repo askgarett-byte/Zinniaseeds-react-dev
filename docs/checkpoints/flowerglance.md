@@ -36,3 +36,6 @@ Commit 297183d0ae8bca4a763e45a85f18fb1283e70bf0 uses shared inline GrowingPicker
 
 ## Germinating card and mixed trays
 Commit fc58079a090d6f28d1aca8fbe169aa07fbe9690e moves optional germination into shared action grid with reminder, moves sowing correction to header overflow, places tray history after reminder, and makes existing mixed allocation action explicit with remaining empty cell count and allocated total. Existing pendingGroup prevents overlapping cells. Syntax parsed; mobile mixed variety workflow and direct ground layout remain unverified. Undo germination overflow remains outstanding.
+
+## Completion card
+Commit fda718bd95c2e65631ba93d95cf9441e245bb946 introduces shared ProductionCompletion and final transplant completion for single and mixed trays, with transfer summaries, per-group printing and navigation, history and Done. Existing tray reuse and active inventory filtering retained. Syntax parsed; mobile runtime and print/navigation need testing. Sowing, harvest and seed collection completion integrations remain future work.
