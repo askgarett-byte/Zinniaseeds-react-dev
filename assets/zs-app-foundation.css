@@ -447,3 +447,11 @@ html:has(.flowerglance-shell[data-fg-theme=dark]){--fg-bg:#181818;--fg-card:#262
 }
 #zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-dock{box-shadow:var(--fg-elevation-dock)!important}
 #zs-app-foundation .flowerglance-shell[data-fg-theme] .fg-clear{box-shadow:none!important;background-image:none!important}
+
+/* Selection is a paired semantic foreground/background, not a surface tint alone. */
+#zs-app-foundation .flowerglance-shell{--fg-choice-bg:#E5F1E8;--fg-choice-ink:#164B31;--fg-choice-line:#236844}
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark]{--fg-choice-bg:#303F37;--fg-choice-ink:#A7F3C5;--fg-choice-line:#65B68A}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button[aria-pressed=true]:not([data-tray-cell]):not(.flowerglance-dock *):not(.fg-stage-rail *){
+ background:var(--fg-choice-bg)!important;color:var(--fg-choice-ink)!important;border-color:var(--fg-choice-line)!important;-webkit-text-fill-color:currentColor!important;
+}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button[aria-pressed=true]:not([data-tray-cell]):not(.flowerglance-dock *):not(.fg-stage-rail *) *{color:var(--fg-choice-ink)!important;-webkit-text-fill-color:currentColor!important}
