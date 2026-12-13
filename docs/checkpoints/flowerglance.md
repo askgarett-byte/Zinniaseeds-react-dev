@@ -30,3 +30,6 @@ Commit 77a59b420179e29ae844128b0faad4db054d2684 introduces shared ProductionIcon
 
 ## Inline action refinements
 364326b1886423c909cf376d61cebf8134ac03ad replaces floating activity picker with inline list; 9dbc9216f179d9d3206c612193762dedafe81789 replaces shared location picker with inline choices, removes redundant transplant identification and print checkbox, hides tray history and undo during actions. Printing remains available from group menu. Syntax validated; mobile runtime pending. Full action panel replacement, post-transplant print prompt, undo overflow and other lifecycle consistency work remain outstanding.
+
+## New planting progressive disclosure
+Commit 297183d0ae8bca4a763e45a85f18fb1283e70bf0 uses shared inline GrowingPicker for new planting seed and tray selection, collapses location selector unless explicitly opened or autoOpen, reveals tray/ground fields after variety selection, preserves allocations and cell diagram, adds disabled sowing guidance. Syntax parsed; mobile runtime, scanner and multi-variety flow require verification. Existing tray cell select-all checkbox retained rather than introducing a separate button. No storage changes.
