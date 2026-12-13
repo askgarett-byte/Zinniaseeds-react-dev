@@ -27,3 +27,6 @@ Implemented tagged selection reuse of ProductionCard in commit d62bec6e0271a03b7
 
 ## Global visual standardization
 Commit 77a59b420179e29ae844128b0faad4db054d2684 introduces shared ProductionIcon, stage icons on ProductionCard, dark GrowingNext buttons, primary action icons, duplicate tray metric suppression, compact tray reminder and collapsible tagged selections. Syntax parsed; mobile runtime unverified. Remaining: normalize action panel positions across all states, move germination correction into overflow, history placement, stage icons in other views, and inline reminder/activity audit. Do not claim complete until verified against AGENTS.md.
+
+## Inline action refinements
+364326b1886423c909cf376d61cebf8134ac03ad replaces floating activity picker with inline list; 9dbc9216f179d9d3206c612193762dedafe81789 replaces shared location picker with inline choices, removes redundant transplant identification and print checkbox, hides tray history and undo during actions. Printing remains available from group menu. Syntax validated; mobile runtime pending. Full action panel replacement, post-transplant print prompt, undo overflow and other lifecycle consistency work remain outstanding.
