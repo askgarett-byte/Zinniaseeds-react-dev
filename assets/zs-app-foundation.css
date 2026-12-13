@@ -499,3 +499,16 @@ html:has(.fg-quick-layer),body:has(.fg-quick-layer){overscroll-behavior:none}
 /* Stationary composer: explicit top anchor, independent of flex alignment. */
 #zs-app-foundation .flowerglance-shell .fg-quick-layer.fg-quick-stationary{display:block!important;position:fixed!important;inset:0!important;height:100lvh!important;padding:0!important}
 #zs-app-foundation .flowerglance-shell .fg-quick-layer.fg-quick-stationary>section.fg-quick-sheet{position:absolute!important;top:clamp(72px,20svh,180px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;width:calc(100% - 24px)!important;box-sizing:border-box!important;max-height:max(120px,calc(var(--fg-visible-height,100svh) - clamp(72px,20svh,180px) - 12px))!important;overflow:auto!important}
+
+#zs-app-foundation .flowerglance-shell .fg-task-history{border-top:1px solid var(--fg-border,#D8E1DA);margin-top:12px;padding-top:8px}
+#zs-app-foundation .flowerglance-shell .fg-task-history:not([open])>:not(summary),#zs-app-foundation .flowerglance-shell .fg-task-menu:not([open])>:not(summary){display:none!important}
+#zs-app-foundation .flowerglance-shell .fg-task-history>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 0;font-size:14px;list-style:none}
+#zs-app-foundation .flowerglance-shell .fg-task-history summary::-webkit-details-marker{display:none}
+#zs-app-foundation .flowerglance-shell .fg-task-history-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--fg-border,#D8E1DA)}
+#zs-app-foundation .flowerglance-shell .fg-task-check{color:var(--fg-success,#426b46)}
+#zs-app-foundation .flowerglance-shell .fg-task-history-copy{flex:1;min-width:0;display:grid;gap:3px;font-size:14px;overflow-wrap:anywhere}
+#zs-app-foundation .flowerglance-shell .fg-task-history-copy small{font-size:12px;color:var(--fg-muted,#46564D)}
+#zs-app-foundation .flowerglance-shell .fg-task-menu{position:relative}
+#zs-app-foundation .flowerglance-shell .fg-task-menu>summary{list-style:none;cursor:pointer;padding:8px 12px;font-size:20px}
+#zs-app-foundation .flowerglance-shell .fg-task-menu>div{position:absolute;right:0;top:100%;z-index:5;background:var(--fg-card,#fff);border:1px solid var(--fg-border,#D8E1DA);border-radius:10px;padding:5px;box-shadow:var(--fg-elevation-card);min-width:110px}
+#zs-app-foundation .flowerglance-shell .fg-task-menu button{display:block;width:100%;font-size:13px;padding:8px;text-align:left}
