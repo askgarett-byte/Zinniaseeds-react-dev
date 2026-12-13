@@ -1,6 +1,6 @@
 # Development standards
 
-Read RESUME.md for the current handoff, then inspect actual code and database state. These standards apply to theme, backend and integrations.
+At the start of every project session, read this AGENTS.md, then open the central checkpoint register on the dev branch at docs/checkpoints/README.md and read the relevant project checkpoint. Inspect actual code and database state before changes. The dev branch is the canonical development handoff; read its AGENTS.md for current project-specific rules even when starting from main. These standards apply to theme, backend and integrations.
 
 ## Build durable systems, not patches
 - Reuse before building; extend before replacing; design systems before accumulating patches.
@@ -10,7 +10,7 @@ Read RESUME.md for the current handoff, then inspect actual code and database st
 - When repeated workarounds or duplicated logic reveal a missing abstraction, design a coherent shared system that supports the current requirement and foreseeable adjacent uses. Preserve existing behavior and plan compatibility/migration. Avoid speculative infrastructure.
 - Keep business logic independent of presentation where practical; use stable contracts, clear ownership, appropriate authorization and explicit failure states. Never weaken security to reuse a capability.
 - If blocked, identify the exact failing step, inspect supported alternatives and pursue a legitimate narrower approach. Do not repeat untested claims or circumvent safety controls.
-- Verify changes against actual data and runtime behavior where possible. Distinguish committed, deployed, tested and proposed. Record limitations and substantial changes in RESUME.md.
+- Verify changes against actual data and runtime behavior where possible. Distinguish committed, deployed, tested and proposed. Record limitations and substantial changes in the relevant central project checkpoint.
 
 Example: Farm Feed already records likes and shares and exposes per-post read counts. A new analytics view can consume that contract without a new tracking system. The current theme implementation is bounded to 50 published posts; if complete historical reporting or scale becomes necessary, design a reusable aggregate reporting contract rather than multiplying per-post requests or ad hoc counters.
 
@@ -19,4 +19,4 @@ Ask only for information that supports a real customer benefit we can deliver. E
 
 
 ## Code 5S after experimentation
-Experiment freely, but before declaring an experiment complete, perform Code 5S: Sort (remove abandoned code, CSS, listeners and unused assets after checking references); Set in order (organize and name retained code by its final purpose); Shine (remove temporary workarounds, duplicate logic and debugging artifacts); Standardize (reuse shared systems, preserve contracts and document the final architecture); Sustain (make this cleanup a completion requirement for every experiment). Inspect the final diff, verify retained behavior and disclose any untested paths or intentional leftovers. Do not remove shared functionality or data merely because one presentation no longer uses it. Record substantial changes in RESUME.md. An experiment is not complete until its code is cleaned up, verified and documented.
+Experiment freely, but before declaring an experiment complete, perform Code 5S: Sort (remove abandoned code, CSS, listeners and unused assets after checking references); Set in order (organize and name retained code by its final purpose); Shine (remove temporary workarounds, duplicate logic and debugging artifacts); Standardize (reuse shared systems, preserve contracts and document the final architecture); Sustain (make this cleanup a completion requirement for every experiment). Inspect the final diff, verify retained behavior and disclose any untested paths or intentional leftovers. Do not remove shared functionality or data merely because one presentation no longer uses it. Record substantial changes in the relevant central project checkpoint. An experiment is not complete until its code is cleaned up, verified and documented.
