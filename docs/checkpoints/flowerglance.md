@@ -24,3 +24,6 @@ Evidence expansion, pattern recognition, CI cards and outcome measurement are no
 
 ## Global card audit — 2026-12-12
 Implemented tagged selection reuse of ProductionCard in commit d62bec6e0271a03b71d71d0c3bc67a51894a4b69. Keep identity and card shell stationary; adapt information and actions in place. Biological stage, conditions and activity history are independent. Bagging now requires inline confirmation and does not advance biological stage. Print moved to menu, notes collapsed, existing reminder capability retained. JavaScript parsed successfully; mobile runtime and deployment not verified. Reminder editor still uses its existing workspace; full lifecycle audit and photo action refinement remain outstanding.
+
+## Global visual standardization
+Commit 77a59b420179e29ae844128b0faad4db054d2684 introduces shared ProductionIcon, stage icons on ProductionCard, dark GrowingNext buttons, primary action icons, duplicate tray metric suppression, compact tray reminder and collapsible tagged selections. Syntax parsed; mobile runtime unverified. Remaining: normalize action panel positions across all states, move germination correction into overflow, history placement, stage icons in other views, and inline reminder/activity audit. Do not claim complete until verified against AGENTS.md.
