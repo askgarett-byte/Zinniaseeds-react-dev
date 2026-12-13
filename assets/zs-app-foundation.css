@@ -455,3 +455,9 @@ html:has(.flowerglance-shell[data-fg-theme=dark]){--fg-bg:#181818;--fg-card:#262
  background:var(--fg-choice-bg)!important;color:var(--fg-choice-ink)!important;border-color:var(--fg-choice-line)!important;-webkit-text-fill-color:currentColor!important;
 }
 #zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button[aria-pressed=true]:not([data-tray-cell]):not(.flowerglance-dock *):not(.fg-stage-rail *) *{color:var(--fg-choice-ink)!important;-webkit-text-fill-color:currentColor!important}
+
+#zs-app-foundation .flowerglance-shell{--fg-overlay-bg:#F8FAF8;--fg-overlay-ink:#172720}
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark]{--fg-overlay-bg:#262626;--fg-overlay-ink:#F1F1F1}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button.fg-tray-overlay:not([data-tray-cell]){background:var(--fg-overlay-bg)!important;color:var(--fg-overlay-ink)!important;border-color:var(--fg-border,#BCCBC0)!important;box-shadow:0 2px 5px #0005!important;-webkit-text-fill-color:currentColor!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button.fg-tray-overlay:not([data-tray-cell]) span{color:var(--fg-overlay-ink)!important;-webkit-text-fill-color:currentColor!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button.fg-tray-overlay[aria-pressed=true]:not([data-tray-cell]){border-color:var(--fg-choice-line)!important}
