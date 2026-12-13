@@ -30,3 +30,6 @@ The plant evolves; the interface stays familiar.
 - One icon means one operation throughout FlowerGlance. Keep labels visible. Use consistent transfer, tag, activity, reminder, transplant, flowering, harvest, notes and history icons.
 - Keep history at the bottom; collapse optional notes and selection lists where appropriate. Put print and corrective/undo actions in the overflow menu. Avoid duplicate metrics and redundant status labels. Communicate storage limitations clearly at application level before removing repeated notices.
 - Audit each lifecycle state against these rules before declaring the shared card complete. Verify mobile rendering, inline transitions, action placement and preserved functionality. Extend shared components rather than applying per-stage styling patches.
+
+### Focused action workspace
+When an action is active, hide everything that does not support completing it. Prefer inline shared selectors over floating menus for routine choices. Preserve scanning, creation and validation. Restore the normal card after completion or cancellation; keep printing and correction available without requiring them during unrelated operations.
