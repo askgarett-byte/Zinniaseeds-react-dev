@@ -42,3 +42,6 @@ Commit fda718bd95c2e65631ba93d95cf9441e245bb946 introduces shared ProductionComp
 
 ## Completion card
 31037c0a9f3e142d2b6b41678de221039d392966 polishes existing shared ProductionCompletion and final transplant completion state. AGENTS.md rule recorded in 9fe65b13e33e960776c58e84ffc283a2d5c82041. Partial transplants remain active; completed trays are reusable; destination records retained. Syntax parsed; mobile verification pending. Sowing, harvest and seed collection integration remains future work.
+
+## Dark appearance
+2cd63831059014aa4c99a74931b02be471578c45 adds scoped dark CSS tokens, header Light/Dark/System selector and device-local preference. JS syntax parsed. Mobile rendering, contrast, legacy inline styles and portal controls need verification; no data changes. Light remains default.
