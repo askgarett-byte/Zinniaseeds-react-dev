@@ -486,3 +486,9 @@ html:has(.flowerglance-shell[data-fg-theme=dark]){--fg-bg:#181818;--fg-card:#262
 #zs-app-foundation .flowerglance-shell .fg-quick-save{margin-left:auto;background:var(--fg-choice-bg,#E5F1E8)!important;color:var(--fg-choice-ink,#164B31)!important}
 #zs-app-foundation .flowerglance-shell .fg-quick-save:disabled{opacity:.4}
 #zs-app-foundation .flowerglance-shell input.fg-quick-name{font-size:18px;padding:12px 4px;background:transparent!important;border:0!important;box-shadow:none!important;width:100%}
+
+/* Keyboard-aware floating composer, independent of document scroll. */
+#zs-app-foundation .flowerglance-shell .fg-quick-layer{inset:auto 0 auto 0;top:var(--fg-visible-top,0px);height:var(--fg-visible-height,100dvh);box-sizing:border-box;padding-bottom:calc(12px + (1 - var(--fg-keyboard-open,0)) * (72px + env(safe-area-inset-bottom)));overscroll-behavior:contain}
+#zs-app-foundation .flowerglance-shell .fg-quick-sheet{max-height:calc(var(--fg-visible-height,100dvh) - 32px);overscroll-behavior:contain}
+#zs-app-foundation .flowerglance-shell input.fg-quick-name{font-size:18px!important;scroll-margin:0}
+html:has(.fg-quick-layer),body:has(.fg-quick-layer){overscroll-behavior:none}
