@@ -461,3 +461,13 @@ html:has(.flowerglance-shell[data-fg-theme=dark]){--fg-bg:#181818;--fg-card:#262
 #zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button.fg-tray-overlay:not([data-tray-cell]){background:var(--fg-overlay-bg)!important;color:var(--fg-overlay-ink)!important;border-color:var(--fg-border,#BCCBC0)!important;box-shadow:0 2px 5px #0005!important;-webkit-text-fill-color:currentColor!important}
 #zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button.fg-tray-overlay:not([data-tray-cell]) span{color:var(--fg-overlay-ink)!important;-webkit-text-fill-color:currentColor!important}
 #zs-app-foundation .flowerglance-shell[data-fg-theme] .flowerglance-workspace button.fg-tray-overlay[aria-pressed=true]:not([data-tray-cell]){border-color:var(--fg-choice-line)!important}
+
+/* Segmented selectors and focused form surfaces use distinct semantic roles. */
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .zs-space-switch{background:var(--fg-card)!important;border:1px solid var(--fg-border)!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .zs-space-switch button[aria-pressed=false]{background:transparent!important;color:var(--fg-text)!important;-webkit-text-fill-color:currentColor!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .fg-sowing-step.active{background:var(--fg-card)!important;border-color:var(--fg-border)!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme=dark] .fg-sowing-step.upcoming{background:var(--fg-bg)!important;border-color:var(--fg-border)!important}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .zs-notification-header{display:grid!important;grid-template-columns:44px minmax(0,1fr) 76px;align-items:center;gap:6px}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .zs-notification-header>button{position:static!important;grid-column:1}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .zs-notification-header>h1{grid-column:2;min-width:0;font-size:clamp(17px,5vw,22px)!important;margin:0!important;text-align:center}
+#zs-app-foundation .flowerglance-shell[data-fg-theme] .zs-notification-header>.fg-appearance{position:static!important;grid-column:3;width:76px!important;min-width:0!important;font-size:12px!important;margin:0!important}
