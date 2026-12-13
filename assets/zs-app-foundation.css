@@ -285,8 +285,8 @@ body:has(.flowerglance-shell) #zs-dock{display:none!important;}
 #zs-app-foundation .flowerglance-shell .fg-attention.fg-overdue{border-left:4px solid #b54b4b;}
 #zs-app-foundation .fg-location{display:block;font-size:14px!important;color:#59675b!important;margin:3px 0 7px;}
 #zs-app-foundation .fg-record-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:#59675b!important;}
-#zs-app-foundation .fg-stage{background:#e5ede0;color:#36563c!important;font-size:12px;font-weight:650;padding:3px 8px;border-radius:7px;}
-#zs-app-foundation :is(.fg-stage-flowering,.fg-stage-tagged){background:#f0e8ed;color:#80596a!important;}
+#zs-app-foundation .fg-stage{background:var(--fg-stage-bg,#e5ede0);color:var(--fg-stage-fg,#36563c)!important;font-size:12px;font-weight:650;padding:3px 8px;border-radius:7px;}
+
 #zs-app-foundation :is(.fg-stage-harvesting,.fg-stage-harvested){background:#f4ecdc;color:#795c2c!important;}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock{padding-inline:max(12px,calc((100vw - 560px)/2));z-index:1000;}
 #zs-app-foundation .flowerglance-shell .flowerglance-dock button{min-height:56px;font-size:12px!important;gap:5px;}
@@ -350,7 +350,7 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
  --zs-type-body:19px; --zs-type-meta:17px; --zs-type-title:30px; --zs-type-section:23px;
  font-size:19px; color:var(--zs-space-ink);
 }
-#zs-app-foundation .flowerglance-shell :is(p,small,time,figcaption,summary,label,span,a,li,button,input,select,option,textarea):not(.fg-stage-rail *){color:var(--zs-space-ink)!important;-webkit-text-fill-color:currentColor!important}
+#zs-app-foundation .flowerglance-shell :is(p,small,time,figcaption,summary,label,span,a,li,button,input,select,option,textarea):not(.fg-stage-rail *):not(.fg-stage){color:var(--zs-space-ink)!important;-webkit-text-fill-color:currentColor!important}
 #zs-app-foundation .flowerglance-shell :is(p,label,summary,li){font-size:19px!important;line-height:1.4}
 #zs-app-foundation .flowerglance-shell :is(small,time,figcaption){font-size:17px!important}
 #zs-app-foundation .flowerglance-shell h1{font-size:28px!important}
@@ -363,7 +363,7 @@ body:has(.farmflow-shell) #zs-dock{display:none!important}.farmflow-shell{backgr
 #zs-app-foundation .flowerglance-shell .zs-space-switch button[aria-pressed=true]{background:#193D30!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 #zs-app-foundation .flowerglance-shell .zs-seed-primary :is(span,strong,small){color:#fff!important}
 #zs-app-foundation .flowerglance-shell .zs-seed-link{background:#EDF2ED!important;border-color:#D8E1DA!important;color:#193D30!important}
-#zs-app-foundation .flowerglance-shell :is(.fg-stage-flowering,.fg-stage-tagged){background:#E4EBE5!important;color:#193D30!important}
+
 #zs-app-foundation .flowerglance-shell .zs-growing-history{background:#fff;border-color:#D8E1DA}
 #zs-app-foundation .flowerglance-shell button[data-tray-cell]{min-height:0!important}
 body:has(.flowerglance-shell) .zs-growing-picker-portal :is(button,label,p,input,select){font-size:19px!important}
@@ -383,7 +383,7 @@ body:has(.flowerglance-shell) .zs-growing-picker-portal :is(button,label,p,input
 #zs-app-foundation .flowerglance-shell .fg-sowing-step.active{background:#DCECE0!important;border-color:#246B45!important}
 #zs-app-foundation .flowerglance-shell .fg-sowing-step.upcoming{background:#F5F7F5!important;border-color:#E0E6E1!important}
 #zs-app-foundation .flowerglance-shell button[data-tray-cell][aria-pressed=true]{background:#35A66B!important;border-color:#9CDBB6!important}
-#zs-app-foundation .flowerglance-shell :is(.fg-stage-flowering,.fg-stage-tagged){background:#DCECE0!important;color:#102B21!important}
+
 
 /* Keep the underlying storefront covered during iOS keyboard viewport changes. */
 html:has(.flowerglance-shell),body:has(.flowerglance-shell){background:#102B21!important}
@@ -394,3 +394,6 @@ body:has(.flowerglance-shell :is(input:not([type=checkbox]):not([type=radio]):no
 /* Stage filters own their foreground and background as a single state. */
 #zs-app-foundation .flowerglance-shell .fg-stage-rail button { --fg-filter-bg:#102B21; --fg-filter-fg:#fff; background:var(--fg-filter-bg); color:var(--fg-filter-fg); -webkit-text-fill-color:var(--fg-filter-fg); }
 #zs-app-foundation .flowerglance-shell .fg-stage-rail button[aria-pressed="true"] { --fg-filter-bg:#fff; --fg-filter-fg:#102B21; }
+
+#zs-app-foundation .fg-stage-flowering{--fg-stage-bg:#FBE5C6;--fg-stage-fg:#78470D;}
+#zs-app-foundation .fg-stage-tagged{--fg-stage-bg:#E4EBE5;--fg-stage-fg:#193D30;}
