@@ -33,3 +33,6 @@ The plant evolves; the interface stays familiar.
 
 ### Focused action workspace
 When an action is active, hide everything that does not support completing it. Prefer inline shared selectors over floating menus for routine choices. Preserve scanning, creation and validation. Restore the normal card after completion or cancellation; keep printing and correction available without requiring them during unrelated operations.
+
+### Completion cards
+Every meaningful operation deserves a clear finish. Reuse ProductionCompletion for completed operations: checkmark, accomplishment, meaningful summary, relevant next actions and Done. Partial transfers retain the active inventory card; final transfers show completion without deleting lineage. Never archive destination plants merely to release a tray.
